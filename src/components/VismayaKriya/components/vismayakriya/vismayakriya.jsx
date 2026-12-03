@@ -22,7 +22,6 @@ import { OrmawaModalVismayakriya } from './modals/ormawamodalvismayakriya.jsx';
 import { cabinetInfo } from '../../../../data/VismayaKriya/organization.js';
 import { ormawaData } from '../../../../data/VismayaKriya/ormawa.js';
 import { api } from './utils/api.js';
-import { initCosmicParticles } from './utils/particles.js';
 import { getStatusBadgeClass, scrollToTop, resolveAsset } from './utils/helpers.js';
 
 export default function Vismayakriya({ initialPath = '/' }) {
@@ -51,7 +50,6 @@ export default function Vismayakriya({ initialPath = '/' }) {
   const [selectedOrmawa, setSelectedOrmawa] = useState(null);
   const [ormawaModalOpen, setOrmawaModalOpen] = useState(false);
 
-  const heroCanvasRef = useRef(null);
   const statsRef = useRef(null);
 
   useEffect(() => {
@@ -75,16 +73,6 @@ export default function Vismayakriya({ initialPath = '/' }) {
     }
     loadHomeData();
   }, []);
-
-  // Hero Canvas Particles Hook
-  useEffect(() => {
-    if (activeTab === 'beranda' && heroCanvasRef.current) {
-      const instance = initCosmicParticles(heroCanvasRef.current);
-      return () => {
-        if (instance && instance.destroy) instance.destroy();
-      };
-    }
-  }, [activeTab]);
 
   // Animated Counter for Stats
   useEffect(() => {
@@ -169,7 +157,7 @@ export default function Vismayakriya({ initialPath = '/' }) {
   };
 
   return (
-    <div className="vismayakriya-page vismayakriya-app-root" style={{ background: 'var(--bg-dark-base)', minHeight: '100vh', color: '#fff', width: '100%', overflowX: 'hidden' }}>
+    <div className="vismayakriya-page vismayakriya-app-root" style={{ background: 'var(--vk-surface)', minHeight: '100vh', color: 'var(--vk-navy)', width: '100%', overflowX: 'hidden' }}>
       <NavbarVismayakriya
         activeTab={activeTab}
         onTabChange={(tab, slug) => {
@@ -199,25 +187,30 @@ export default function Vismayakriya({ initialPath = '/' }) {
             {activeTab === 'beranda' && (
               <div className="homepage">
                 {/* HERO SECTION */}
-                <section className="hero-section" id="hero" style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: 'var(--bg-dark-base)' }}>
-                  {/* Canvas Star Particles */}
-                  <canvas ref={heroCanvasRef} id="hero-particles" className="hero-canvas"></canvas>
-
-                  {/* Background Image with Lightened Overlay for Clarity */}
-                  <div style={{ position: 'absolute', inset: 0, backgroundImage: `url('${resolveAsset(info.heroTeamImage)}')`, backgroundSize: 'cover', backgroundPosition: 'center top', filter: 'saturate(1.05)', opacity: 0.85 }}></div>
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7, 12, 24, 0.2) 0%, rgba(7, 12, 24, 0.55) 100%)' }}></div>
-
-                  {/* Atmospheric Glows */}
-                  <div className="cosmic-glow-blob glow-blue" style={{ width: '500px', height: '500px', top: '15%', left: '10%' }}></div>
-                  <div className="cosmic-glow-blob glow-navy" style={{ width: '600px', height: '600px', bottom: '10%', right: '10%' }}></div>
+                <section className="hero-section" id="hero" style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: 'var(--vk-navy)' }}>
+                  {/* Full-bleed Team Photo */}
+                  <img
+                    src={resolveAsset(info.heroTeamImage)}
+                    alt="Kabinet Vismayakriya BEM KM FTI UNAND"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center 55%',
+                      filter: 'saturate(0.95)'
+                    }}
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(31, 51, 71, 0.34) 0%, rgba(31, 51, 71, 0.65) 100%)' }}></div>
 
                   {/* Hero Content */}
-                  <div className="container" style={{ position: 'relative', zIndex: 10, textAlign: 'center', paddingTop: '6rem', paddingBottom: '4rem' }}>
-                    <div className="section-tag" style={{ marginBottom: '1.25rem' }}>
+                  <div className="container" style={{ position: 'relative', zIndex: 10, textAlign: 'center', paddingTop: '6.5rem', paddingBottom: '4rem' }}>
+                    <div className="section-tag" style={{ marginBottom: '1.25rem', background: 'rgba(220, 232, 244, 0.22)', color: '#FFFFFF', border: '1px solid rgba(191, 214, 236, 0.5)' }}>
                       <span>FTI &bull; Universitas Andalas</span>
                     </div>
 
-                    <h1 className="hero-title">
+                    <h1 className="hero-title" style={{ color: '#FFFFFF' }}>
                       BEM KM FTI<br />
                       <span className="hero-title-gradient">
                         VISMAYAKRIYA
@@ -231,10 +224,10 @@ export default function Vismayakriya({ initialPath = '/' }) {
                     )}
 
                     {/* Dual Call to Action Buttons */}
-                    <div className="hero-cta-group" style={{ display: 'flex', gap: '1.25rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                    <div className="hero-cta-group" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                       <a
                         href="#quick-intro"
-                        className="btn btn-primary btn-lg btn-glow"
+                        className="btn btn-primary btn-lg"
                         id="hero-explore-btn"
                         onClick={(e) => {
                           e.preventDefault();
@@ -310,9 +303,9 @@ export default function Vismayakriya({ initialPath = '/' }) {
                 </section>
 
                 {/* LEADERSHIP EDITORIAL SECTION (Kata Sambutan Gubernur & Wagub - Unboxed Clean Layout) */}
-                <section className="section section-dark-alt" style={{ background: '#f8fafc', padding: '5rem 0' }}>
+                <section className="section section-dark-alt" style={{ background: 'var(--vk-surface-alt)', padding: '5rem 0' }}>
                   <div className="container">
-                    <div className="section-header" style={{ marginBottom: '4rem' }}>
+                    <div className="section-header" style={{ marginBottom: '3.5rem' }}>
                       <div className="section-tag">PIMPINAN EKSEKUTIF</div>
                       <h2 className="section-title">Kata Sambutan Pimpinan</h2>
                       <p className="section-subtitle">
@@ -322,28 +315,28 @@ export default function Vismayakriya({ initialPath = '/' }) {
                     </div>
 
                     {/* Governor Editorial Block */}
-                    <div className="leadership-editorial-item" style={{ display: 'flex', flexDirection: 'row', gap: '3.5rem', alignItems: 'center', marginBottom: '5rem', flexWrap: 'wrap' }}>
+                    <div className="leadership-editorial-item" style={{ display: 'flex', flexDirection: 'row', gap: '3.5rem', alignItems: 'center', marginBottom: '4.5rem', flexWrap: 'wrap' }}>
                       <div className="editorial-text-content" style={{ flex: '1 1 500px' }}>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 800, fontFamily: 'var(--font-editorial)', color: '#0f172a', margin: 0, lineHeight: 1.2 }}>
+                        <h2 style={{ fontSize: '2.25rem', fontWeight: 700, fontFamily: 'var(--font-sans)', color: 'var(--vk-navy)', margin: 0, lineHeight: 1.2 }}>
                           {info.leaders.governor.name}
                         </h2>
-                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '0.5rem' }}>
+                        <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--vk-primary-dark)', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
                           {info.leaders.governor.title} &bull; {info.leaders.governor.jurusan}
                         </div>
-                        <div style={{ width: '100px', height: '4px', background: '#d97706', borderRadius: '2px', margin: '0.75rem 0 1.75rem' }}></div>
+                        <div style={{ width: '72px', height: '3px', background: 'var(--vk-sand)', borderRadius: '2px', margin: '0.75rem 0 1.5rem' }}></div>
 
-                        <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#1e293b', marginBottom: '1.25rem' }}>
+                        <p style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '1rem' }}>
                           Assalamualaikum Warahmatullahi Wabarakatuh
                         </p>
 
-                        <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#334155', fontStyle: 'italic', lineHeight: '1.7', marginBottom: '1.5rem', paddingLeft: '1rem', borderLeft: '3px solid #2563eb' }}>
+                        <div style={{ fontSize: '0.95rem', fontWeight: 500, color: 'var(--vk-body-text)', lineHeight: '1.7', marginBottom: '1.5rem', paddingLeft: '1rem', borderLeft: '3px solid var(--vk-soft-blue)' }}>
                           "Hidup Mahasiswa"<br />
                           "Hidup Rakyat Indonesia"<br />
                           "Hidup Perempuan Indonesia"<br />
                           "Hidup FTI"
                         </div>
 
-                        <p style={{ fontSize: '1.05rem', color: '#334155', lineHeight: '1.8', margin: 0 }}>
+                        <p style={{ fontSize: '1rem', color: 'var(--vk-body-text)', lineHeight: '1.7', margin: 0 }}>
                           {info.leaders.governor.message || info.leaders.governor.quote}
                         </p>
                       </div>
@@ -352,7 +345,7 @@ export default function Vismayakriya({ initialPath = '/' }) {
                         <img
                           src={info.leaders.governor.foto_fullbody || info.leaders.governor.image}
                           alt={info.leaders.governor.name}
-                          style={{ maxHeight: '380px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.12))' }}
+                          style={{ maxHeight: '380px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 8px 18px rgba(31, 51, 71, 0.1))' }}
                         />
                       </div>
                     </div>
@@ -360,26 +353,26 @@ export default function Vismayakriya({ initialPath = '/' }) {
                     {/* Vice Governor Editorial Block */}
                     <div className="leadership-editorial-item" style={{ display: 'flex', flexDirection: 'row', gap: '3.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                       <div className="editorial-text-content" style={{ flex: '1 1 500px' }}>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 800, fontFamily: 'var(--font-editorial)', color: '#0f172a', margin: 0, lineHeight: 1.2 }}>
+                        <h2 style={{ fontSize: '2.25rem', fontWeight: 700, fontFamily: 'var(--font-sans)', color: 'var(--vk-navy)', margin: 0, lineHeight: 1.2 }}>
                           {info.leaders.viceGovernor.name}
                         </h2>
-                        <div style={{ fontSize: '1rem', fontWeight: 800, color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '0.5rem' }}>
+                        <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--vk-primary-dark)', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
                           {info.leaders.viceGovernor.title} &bull; {info.leaders.viceGovernor.jurusan}
                         </div>
-                        <div style={{ width: '100px', height: '4px', background: '#d97706', borderRadius: '2px', margin: '0.75rem 0 1.75rem' }}></div>
+                        <div style={{ width: '72px', height: '3px', background: 'var(--vk-sand)', borderRadius: '2px', margin: '0.75rem 0 1.5rem' }}></div>
 
-                        <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#1e293b', marginBottom: '1.25rem' }}>
+                        <p style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '1rem' }}>
                           Assalamualaikum Warahmatullahi Wabarakatuh
                         </p>
 
-                        <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#334155', fontStyle: 'italic', lineHeight: '1.7', marginBottom: '1.5rem', paddingLeft: '1rem', borderLeft: '3px solid #2563eb' }}>
+                        <div style={{ fontSize: '0.95rem', fontWeight: 500, color: 'var(--vk-body-text)', lineHeight: '1.7', marginBottom: '1.5rem', paddingLeft: '1rem', borderLeft: '3px solid var(--vk-soft-blue)' }}>
                           "Hidup Mahasiswa"<br />
                           "Hidup Rakyat Indonesia"<br />
                           "Hidup Perempuan Indonesia"<br />
                           "Hidup FTI"
                         </div>
 
-                        <p style={{ fontSize: '1.05rem', color: '#334155', lineHeight: '1.8', margin: 0 }}>
+                        <p style={{ fontSize: '1rem', color: 'var(--vk-body-text)', lineHeight: '1.7', margin: 0 }}>
                           {info.leaders.viceGovernor.message || info.leaders.viceGovernor.quote}
                         </p>
                       </div>
@@ -388,7 +381,7 @@ export default function Vismayakriya({ initialPath = '/' }) {
                         <img
                           src={info.leaders.viceGovernor.foto_fullbody || info.leaders.viceGovernor.image}
                           alt={info.leaders.viceGovernor.name}
-                          style={{ maxHeight: '380px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.12))' }}
+                          style={{ maxHeight: '380px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 8px 18px rgba(31, 51, 71, 0.1))' }}
                         />
                       </div>
                     </div>
@@ -428,7 +421,7 @@ export default function Vismayakriya({ initialPath = '/' }) {
                             <p className="proker-desc">{p.summary}</p>
                             <div className="proker-footer">
                               <span>{p.date}</span>
-                              <span style={{ color: '#2563eb', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <span style={{ color: 'var(--vk-primary-dark)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 Detail &rarr;
                               </span>
                             </div>
@@ -437,7 +430,7 @@ export default function Vismayakriya({ initialPath = '/' }) {
                       ))}
                     </div>
 
-                    <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
+                    <div style={{ textAlign: 'center', marginTop: '3rem' }}>
                       <a
                         href="#/program-kerja"
                         className="btn btn-secondary btn-lg"
@@ -453,7 +446,7 @@ export default function Vismayakriya({ initialPath = '/' }) {
                 </section>
 
                 {/* LATEST NEWS & INFORMASI TERKINI */}
-                <section className="section section-dark-alt" style={{ background: '#f8fafc' }}>
+                <section className="section section-dark-alt" style={{ background: 'var(--vk-surface-alt)' }}>
                   <div className="container">
                     <div className="section-header">
                       <div className="section-tag">Warta Kampus</div>
@@ -464,7 +457,7 @@ export default function Vismayakriya({ initialPath = '/' }) {
                       <div className="section-divider"></div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
                       {newsList.map(n => (
                         <div
                           key={n.id}
@@ -473,17 +466,17 @@ export default function Vismayakriya({ initialPath = '/' }) {
                           style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column' }}
                           onClick={() => handleOpenNewsModal(n.id)}
                         >
-                          <div style={{ position: 'relative', width: '100%', height: '210px', overflow: 'hidden', background: '#f1f5f9' }}>
+                          <div style={{ position: 'relative', width: '100%', height: '210px', overflow: 'hidden', background: 'var(--vk-surface-alt)' }}>
                             <img src={n.thumbnail} alt={n.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform var(--transition-smooth)' }} className="news-thumb" />
-                            <span className="badge" style={{ position: 'absolute', top: '1rem', left: '1rem', background: 'rgba(37, 99, 235, 0.15)', color: '#2563eb', border: '1px solid rgba(37, 99, 235, 0.3)', fontWeight: 700 }}>
+                            <span className="badge" style={{ position: 'absolute', top: '0.85rem', left: '0.85rem', background: 'var(--vk-primary-light)', color: 'var(--vk-primary-dark)', border: '1px solid var(--vk-border)', fontWeight: 600 }}>
                               {n.category}
                             </span>
                           </div>
-                          <div style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                            <div style={{ fontSize: '0.8rem', color: '#2563eb', fontWeight: 700, marginBottom: '0.5rem' }}>{n.date} &bull; {n.readTime}</div>
-                            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.75rem', lineHeight: 1.4 }}>{n.title}</h3>
-                            <p style={{ fontSize: '0.875rem', color: '#334155', lineHeight: 1.6, marginBottom: '1.25rem', flexGrow: 1, fontWeight: 500 }}>{n.excerpt}</p>
-                            <div style={{ color: '#2563eb', fontWeight: 700, fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+                            <div style={{ fontSize: '0.8rem', color: 'var(--vk-primary-dark)', fontWeight: 600, marginBottom: '0.5rem' }}>{n.date} &bull; {n.readTime}</div>
+                            <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '0.65rem', lineHeight: 1.4 }}>{n.title}</h3>
+                            <p style={{ fontSize: '0.875rem', color: 'var(--vk-body-text)', lineHeight: 1.65, marginBottom: '1.25rem', flexGrow: 1, fontWeight: 400 }}>{n.excerpt}</p>
+                            <div style={{ color: 'var(--vk-primary-dark)', fontWeight: 600, fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
                               Baca Selengkapnya &rarr;
                             </div>
                           </div>
@@ -494,19 +487,19 @@ export default function Vismayakriya({ initialPath = '/' }) {
                 </section>
 
                 {/* ASPIRASI MAHASISWA QUICK BANNER */}
-                <section className="section section-dark" style={{ background: '#ffffff' }}>
+                <section className="section section-dark" style={{ background: 'var(--vk-surface)' }}>
                   <div className="container">
-                    <div style={{ background: 'rgba(240, 246, 255, 0.85)', backdropFilter: 'blur(12px)', border: '1px solid rgba(59, 130, 246, 0.25)', borderRadius: 'var(--radius-xl)', padding: '3.5rem 2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '2.5rem', flexWrap: 'wrap', boxShadow: '0 8px 30px rgba(37, 99, 235, 0.08)' }}>
+                    <div style={{ background: 'var(--vk-card)', border: '1px solid var(--vk-border)', borderLeft: '4px solid var(--vk-sand)', borderRadius: '12px', padding: '2.75rem 2.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '2rem', flexWrap: 'wrap', boxShadow: '0 2px 8px rgba(31, 51, 71, 0.04)' }}>
                       <div style={{ maxWidth: '600px' }}>
                         <span className="badge badge-status-ongoing" style={{ marginBottom: '0.75rem' }}>Ruang Aspirasi Mahasiswa</span>
-                        <h2 style={{ fontSize: '2rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.2, marginBottom: '0.75rem' }}>Punya Aspirasi atau Keluhan Perkuliahan?</h2>
-                        <p style={{ color: '#334155', fontSize: '0.95rem', lineHeight: 1.7, fontWeight: 500 }}>
+                        <h2 style={{ fontSize: '1.75rem', fontWeight: 600, color: 'var(--vk-navy)', lineHeight: 1.25, marginBottom: '0.75rem' }}>Punya Aspirasi atau Keluhan Perkuliahan?</h2>
+                        <p style={{ color: 'var(--vk-body-text)', fontSize: '0.95rem', lineHeight: 1.7, fontWeight: 400 }}>
                           BEM KM FTI menyediakan kanal terbuka dan aman untuk mendengar aspirasimu. Kamu dapat memilih untuk mengirimkannya secara anonim. Mari bersama kita wujudkan kampus yang lebih baik.
                         </p>
                       </div>
                       <div>
                         <button
-                          className="btn btn-primary btn-lg btn-glow"
+                          className="btn btn-primary btn-lg"
                           id="cta-open-aspirasi-btn"
                           type="button"
                           onClick={() => setAspirationModalOpen(true)}
@@ -520,35 +513,35 @@ export default function Vismayakriya({ initialPath = '/' }) {
                 </section>
 
                 {/* ORMAWA PARTNERS SHOWCASE (Klik Membuka Modal Detail Ormawa) */}
-                <section className="section section-dark-alt" style={{ padding: '3.5rem 0', borderTop: '1px solid var(--border-dark)' }}>
+                <section className="section section-dark-alt" style={{ padding: '3.5rem 0', borderTop: '1px solid var(--vk-border)' }}>
                   <div className="container" style={{ textAlign: 'center' }}>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#94a3b8', marginBottom: '2rem' }}>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--vk-primary-dark)', marginBottom: '2rem' }}>
                       Sinergi Lembaga Kemahasiswaan Fakultas Teknologi Informasi (Klik logo untuk profil)
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '3rem', flexWrap: 'wrap', opacity: 0.9 }}>
+                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '3rem', flexWrap: 'wrap' }}>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="Himpunan Mahasiswa Informatika" onClick={() => handleOpenOrmawaModalById('hmif')}>
                         <img src={resolveAsset('/vismayakriya/himpunan/hmif.webp')} alt="HMIF UNAND" style={{ height: '48px', objectFit: 'contain' }} />
-                        <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>HMIF</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600 }}>HMIF</span>
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="Himpunan Mahasiswa Sistem Informasi" onClick={() => handleOpenOrmawaModalById('hmsi')}>
                         <img src={resolveAsset('/vismayakriya/himpunan/hmsi.webp')} alt="HMSI UNAND" style={{ height: '48px', objectFit: 'contain' }} />
-                        <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>HMSI</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600 }}>HMSI</span>
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="Himpunan Mahasiswa Teknik Komputer" onClick={() => handleOpenOrmawaModalById('himatekom')}>
                         <img src={resolveAsset('/vismayakriya/himpunan/himatekom.webp')} alt="HIMATEKOM UNAND" style={{ height: '48px', objectFit: 'contain' }} />
-                        <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>HIMATEKOM</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600 }}>HIMATEKOM</span>
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="Dewan Perwakilan Mahasiswa FTI" onClick={() => handleOpenOrmawaModalById('dpm')}>
                         <img src={resolveAsset('/vismayakriya/ukm/dpm.webp')} alt="DPM FTI" style={{ height: '48px', objectFit: 'contain' }} />
-                        <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>DPM FTI</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600 }}>DPM FTI</span>
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="Forum Studi Islam FTI" onClick={() => handleOpenOrmawaModalById('fsi')}>
                         <img src={resolveAsset('/vismayakriya/ukm/fsi.webp')} alt="FSI FTI" style={{ height: '48px', objectFit: 'contain' }} />
-                        <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>FSI FTI</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600 }}>FSI FTI</span>
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="Tectona FTI" onClick={() => handleOpenOrmawaModalById('tectona')}>
                         <img src={resolveAsset('/vismayakriya/ukm/tectona.webp')} alt="TECTONA FTI" style={{ height: '48px', objectFit: 'contain' }} />
-                        <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>TECTONA</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600 }}>TECTONA</span>
                       </div>
                     </div>
                   </div>

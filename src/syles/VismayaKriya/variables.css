@@ -1,99 +1,117 @@
 /** ==========================================================================
-   BEM KM FTI - KABINET NEXUS INSPIRASI DESIGN SYSTEM
-   Visual Identity: Deep Navy, Icy Blue, White, and Subtle Cosmic Accent
+   BEM KM FTI UNAND - VISMAYAKRIYA ACADEMIC CALM DESIGN SYSTEM
+   Visual Identity: Soft Blue (#4976A6), Primary Dark (#355C85),
+   Warm Off-White (#F3F6FA), Surface Alt (#E8EEF5), Warm Sand (#E3B873)
    ========================================================================== */
 
 :root {
-  /* --- Primary Palettes (Clean White & Navy Text) --- */
-  --color-navy-darkest: #0f172a;
-  --color-navy-950: #1e293b;
-  --color-navy-900: #334155;
-  --color-navy-850: #475569;
-  --color-navy-800: #64748b;
-  --color-navy-700: #94a3b8;
-  --color-navy-600: #cbd5e1;
+  /* --- Canonical Academic Calm Tokens --- */
+  --vk-soft-blue: #4976A6;
+  --vk-primary-dark: #355C85;
+  --vk-primary-light: #DCE8F4;
+  --vk-hero-blue: #BFD6EC;
+  --vk-sand: #E3B873;
+  --vk-pure-white: #FFFFFF;
+  --vk-navy: #1F3347;
+  --vk-body-text: #3D5166;
+  --vk-surface: #F3F6FA;
+  --vk-surface-alt: #E8EEF5;
+  --vk-card: #FBFCFE;
+  --vk-border: #D5DFEA;
+  --vk-border-hover: #B6C6D8;
 
-  /* --- Secondary & Mid Tones (Vibrant Blues) --- */
-  --color-blue-600: #1d4ed8;
-  --color-blue-500: #2563eb;
-  --color-blue-400: #3b82f6;
-  --color-blue-300: #60a5fa;
-  --color-icy-300: #93c5fd;
-  --color-icy-200: #bfdbfe;
-  --color-icy-100: #dbeafe;
-  --color-icy-50: #eff6ff;
+  /* --- Primary Palettes --- */
+  --color-navy-darkest: #1F3347;
+  --color-navy-950: #1F3347;
+  --color-navy-900: #3D5166;
+  --color-navy-850: #3D5166;
+  --color-navy-800: #3D5166;
+  --color-navy-700: #B6C6D8;
+  --color-navy-600: #D5DFEA;
 
-  /* --- Light Content & Backgrounds --- */
-  --bg-light-primary: #ffffff;
-  --bg-light-surface: #f8fafc;
-  --bg-light-muted: #f1f5f9;
-  --border-light: #e2e8f0;
+  /* --- Soft Blue & Primary Scales --- */
+  --color-blue-600: #355C85;
+  --color-blue-500: #4976A6;
+  --color-blue-400: #4976A6;
+  --color-blue-300: #BFD6EC;
+  --color-icy-300: #BFD6EC;
+  --color-icy-200: #DCE8F4;
+  --color-icy-100: #DCE8F4;
+  --color-icy-50: #F3F6FA;
 
-  /* --- Main Backgrounds & Surfaces (Clean White Theme) --- */
-  --bg-dark-base: #ffffff;
-  --bg-dark-surface: #f8fafc;
-  --bg-dark-elevated: #f1f5f9;
-  --bg-dark-card: rgba(240, 246, 255, 0.75);
-  --border-dark: rgba(59, 130, 246, 0.2);
-  --border-dark-hover: rgba(37, 99, 235, 0.45);
+  /* --- Light Content & Surfaces --- */
+  --bg-light-primary: #F3F6FA;
+  --bg-light-surface: #E8EEF5;
+  --bg-light-muted: #E8EEF5;
+  --border-light: #D5DFEA;
 
-  /* --- Glassmorphism Surfaces (Light Transparan Glasses) --- */
-  --glass-bg-primary: rgba(240, 246, 255, 0.75);
-  --glass-bg-hover: rgba(224, 238, 255, 0.92);
-  --glass-backdrop: blur(12px);
-  --glass-border: 1px solid rgba(59, 130, 246, 0.22);
-  --glass-border-hover: 1px solid rgba(37, 99, 235, 0.45);
-  --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
-  --glass-shadow-hover: 0 12px 36px rgba(37, 99, 235, 0.12);
+  /* --- Main Backgrounds & Card Surfaces --- */
+  --bg-dark-base: #F3F6FA;
+  --bg-dark-surface: #E8EEF5;
+  --bg-dark-elevated: #FBFCFE;
+  --bg-dark-card: #FBFCFE;
+  --border-dark: #D5DFEA;
+  --border-dark-hover: #B6C6D8;
 
-  /* --- Button Active & Transition Effects --- */
-  --btn-blue-active: #2563eb;
-  --btn-blue-glow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  /* --- Surface Elevation (No Heavy Glassmorphism) --- */
+  --glass-bg-primary: #FBFCFE;
+  --glass-bg-hover: #FFFFFF;
+  --glass-backdrop: none;
+  --glass-border: 1px solid #D5DFEA;
+  --glass-border-hover: 1px solid #B6C6D8;
+  --glass-shadow: 0 2px 8px rgba(31, 51, 71, 0.04);
+  --glass-shadow-hover: 0 6px 16px rgba(31, 51, 71, 0.07);
 
-  /* --- Text Colors & High Contrast Font Accents --- */
-  --text-dark-primary: #0f172a;
-  --text-dark-secondary: #334155;
-  --text-dark-muted: #64748b;
+  /* --- Button Active & Hover Effects --- */
+  --btn-blue-active: #355C85;
+  --btn-blue-glow: 0 2px 8px rgba(31, 51, 71, 0.08);
 
-  --text-light-primary: #0f172a;
-  --text-light-secondary: #334155;
-  --text-light-muted: #64748b;
-  --text-accent-blue: #2563eb;
+  /* --- Text Colors (WCAG AA High Contrast) --- */
+  --text-dark-primary: #1F3347;
+  --text-dark-secondary: #3D5166;
+  --text-dark-muted: #3D5166;
+
+  --text-light-primary: #1F3347;
+  --text-light-secondary: #3D5166;
+  --text-light-muted: #3D5166;
+  --text-accent-blue: #355C85;
 
   /* --- Status Colors --- */
-  --status-success: #10b981;
-  --status-success-bg: rgba(16, 185, 129, 0.15);
-  --status-ongoing: #38bdf8;
-  --status-ongoing-bg: rgba(56, 189, 248, 0.15);
-  --status-upcoming: #f59e0b;
-  --status-upcoming-bg: rgba(245, 158, 11, 0.15);
+  --status-success: #166534;
+  --status-success-bg: #DCFCE7;
+  --status-ongoing: #355C85;
+  --status-ongoing-bg: #DCE8F4;
+  --status-upcoming: #92400E;
+  --status-upcoming-bg: #FEF3C7;
 
-  /* --- Glows & Shadows --- */
-  --glow-subtle: 0 0 25px rgba(111, 143, 203, 0.2);
-  --glow-intense: 0 0 35px rgba(56, 189, 248, 0.35);
-  --shadow-sm: 0 2px 8px rgba(7, 12, 24, 0.06);
-  --shadow-md: 0 8px 24px rgba(7, 12, 24, 0.12);
-  --shadow-lg: 0 16px 36px rgba(7, 12, 24, 0.18);
-  --shadow-card-dark: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
+  /* --- Subtle Shadows --- */
+  --glow-subtle: none;
+  --glow-intense: none;
+  --shadow-sm: 0 2px 8px rgba(31, 51, 71, 0.04);
+  --shadow-md: 0 4px 14px rgba(31, 51, 71, 0.06);
+  --shadow-lg: 0 8px 24px rgba(31, 51, 71, 0.08);
+  --shadow-card-dark: 0 2px 8px rgba(31, 51, 71, 0.04);
 
-  /* --- Typography --- */
+  /* --- Typography (Consistent Poppins) --- */
   --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Poppins', sans-serif;
-  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-editorial: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* --- Borders & Transitions --- */
-  --radius-sm: 8px;
+  /* --- Shapes & Borders --- */
+  --radius-sm: 6px;
+  --radius-default: 10px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* --- Minimalist Motion --- */
+  --transition-fast: 200ms ease-out;
+  --transition-normal: 200ms ease-out;
+  --transition-smooth: 300ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* --- Layout Constrains --- */
-  --max-width-site: 1280px;
+  /* --- Layout Constraints --- */
+  --max-width-site: 1200px;
   --max-width-prose: 768px;
-  --navbar-height: 80px;
+  --navbar-height: 76px;
 }

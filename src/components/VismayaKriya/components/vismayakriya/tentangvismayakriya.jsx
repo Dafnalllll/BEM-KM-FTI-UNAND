@@ -86,11 +86,11 @@ export function TentangVismayakriya() {
   return (
     <div className="about-page">
       {/* Sub-Hero Banner */}
-      <section className="section section-dark" style={{ paddingTop: '7rem', paddingBottom: '3.5rem', background: 'linear-gradient(180deg, #eff6ff 0%, #ffffff 100%)' }}>
+      <section className="section subhero-banner">
         <div className="container text-center" style={{ textAlign: 'center' }}>
           <div className="section-tag">Mengenal Lebih Dekat</div>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', color: '#0f172a' }}>Tentang {info.cabinet}</h1>
-          <p className="section-subtitle" style={{ color: '#334155' }}>
+          <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', color: 'var(--vk-navy)' }}>Tentang {info.cabinet}</h1>
+          <p className="section-subtitle" style={{ color: 'var(--vk-body-text)' }}>
             Merajut potensi mahasiswa, menghidupkan percikan inspirasi, dan menakhodai transformasi Fakultas Teknologi Informasi Universitas Andalas.
           </p>
           <div className="section-divider"></div>
@@ -98,15 +98,15 @@ export function TentangVismayakriya() {
       </section>
 
       {/* PROFIL & FILOSOFI LOGO */}
-      <section className="section section-dark-alt" style={{ background: '#f8fafc' }}>
+      <section className="section section-dark-alt" style={{ background: 'var(--vk-surface-alt)' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'center' }}>
             {/* Logo Visual Showcase */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
-              <div style={{ width: '280px', height: '280px', borderRadius: '50%', background: '#ffffff', border: '2px solid #2563eb', padding: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 30px rgba(37, 99, 235, 0.15)', position: 'relative', zIndex: 2 }}>
+              <div style={{ width: '260px', height: '260px', borderRadius: '12px', background: 'var(--vk-card)', border: '1px solid var(--vk-border)', padding: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'var(--shadow-sm)', position: 'relative', zIndex: 2 }}>
                 <img src={resolveAsset(info.logo)} alt="Logo Vismayakriya" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               </div>
-              <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+              <div style={{ marginTop: '1.25rem', textAlign: 'center' }}>
                 <span className="badge badge-status-ongoing" style={{ fontSize: '0.85rem', padding: '0.4rem 1rem' }}>
                   Logo Resmi {info.cabinet}
                 </span>
@@ -116,18 +116,18 @@ export function TentangVismayakriya() {
             {/* Narasi Filosofi */}
             <div>
               <div className="section-tag" style={{ marginBottom: '0.75rem' }}>Identitas & Landasan Filosofis</div>
-              <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', marginBottom: '1.25rem', lineHeight: 1.2 }}>
+              <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--vk-navy)', marginBottom: '1rem', lineHeight: 1.25 }}>
                 {info.philosophy?.title || "Simpul Pertemuan, Percikan Perubahan"}
               </h2>
-              <p style={{ color: '#334155', fontSize: '1rem', lineHeight: 1.8, marginBottom: '1.5rem', fontWeight: 500 }}>
+              <p style={{ color: 'var(--vk-body-text)', fontSize: '1rem', lineHeight: 1.7, marginBottom: '1.5rem', fontWeight: 400 }}>
                 {info.philosophy?.concept}
               </p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                 {info.philosophy?.symbolism?.map((sym, idx) => (
-                  <div key={idx} style={{ padding: '1rem 1.25rem', background: 'rgba(240, 246, 255, 0.85)', backdropFilter: 'blur(12px)', borderLeft: '4px solid #2563eb', borderRadius: '0 10px 10px 0', borderTop: '1px solid rgba(59,130,246,0.2)', borderRight: '1px solid rgba(59,130,246,0.2)', borderBottom: '1px solid rgba(59,130,246,0.2)' }}>
-                    <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem', marginBottom: '0.25rem' }}>{sym.element}</div>
-                    <div style={{ fontSize: '0.88rem', color: '#334155', lineHeight: 1.5, fontWeight: 500 }}>{sym.meaning}</div>
+                  <div key={idx} style={{ padding: '1rem 1.25rem', background: 'var(--vk-card)', borderLeft: '3px solid var(--vk-soft-blue)', borderRadius: '12px', borderTop: '1px solid var(--vk-border)', borderRight: '1px solid var(--vk-border)', borderBottom: '1px solid var(--vk-border)', boxShadow: 'var(--shadow-sm)' }}>
+                    <div style={{ fontWeight: 600, color: 'var(--vk-navy)', fontSize: '0.95rem', marginBottom: '0.25rem' }}>{sym.element}</div>
+                    <div style={{ fontSize: '0.88rem', color: 'var(--vk-body-text)', lineHeight: 1.6, fontWeight: 400 }}>{sym.meaning}</div>
                   </div>
                 )) || null}
               </div>
@@ -137,12 +137,12 @@ export function TentangVismayakriya() {
       </section>
 
       {/* VISI KABINET */}
-      <section className="section section-dark" style={{ background: '#ffffff' }}>
+      <section className="section section-dark" style={{ background: 'var(--vk-surface)' }}>
         <div className="container">
-          <div style={{ maxWidth: '920px', margin: '0 auto', textAlign: 'center', background: 'rgba(240, 246, 255, 0.85)', backdropFilter: 'blur(12px)', border: '1px solid rgba(59,130,246,0.25)', borderRadius: 'var(--radius-xl)', padding: '3.5rem 2.5rem', boxShadow: '0 8px 30px rgba(37,99,235,0.06)', position: 'relative', overflow: 'hidden' }}>
-            <div className="section-tag" style={{ marginBottom: '1.25rem' }}>Visi Besar</div>
-            <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', marginBottom: '1.5rem' }}>VISI KABINET</h2>
-            <blockquote style={{ fontFamily: 'var(--font-editorial)', fontSize: 'clamp(1.2rem, 2.5vw, 1.65rem)', color: '#1e3a8a', lineHeight: 1.6, fontStyle: 'italic', fontWeight: 600, position: 'relative' }}>
+          <div style={{ maxWidth: '920px', margin: '0 auto', textAlign: 'center', background: 'var(--vk-card)', border: '1px solid var(--vk-border)', borderTop: '3px solid var(--vk-sand)', borderRadius: '12px', padding: '3rem 2.25rem', boxShadow: 'var(--shadow-sm)', position: 'relative', overflow: 'hidden' }}>
+            <div className="section-tag" style={{ marginBottom: '1rem' }}>Visi Besar</div>
+            <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--vk-navy)', marginBottom: '1.25rem' }}>VISI KABINET</h2>
+            <blockquote style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.1rem, 2.2vw, 1.375rem)', color: 'var(--vk-primary-dark)', lineHeight: 1.65, fontWeight: 600, position: 'relative', margin: 0 }}>
               "{info.vision}"
             </blockquote>
           </div>
@@ -189,78 +189,78 @@ export function TentangVismayakriya() {
           </div>
 
           {/* Interactive Hierarchy Tree Container */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.75rem' }}>
             {/* Top: Governor & Vice Governor */}
-            <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <div
-                style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'rgba(240, 246, 255, 0.85)', backdropFilter: 'blur(12px)', border: '2px solid #3b82f6', borderRadius: '16px', padding: '1.25rem 2rem', boxShadow: '0 4px 16px rgba(37, 99, 235, 0.08)', minWidth: '280px', cursor: 'pointer' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'var(--vk-card)', border: '1px solid var(--vk-border)', borderRadius: '12px', padding: '1.25rem 1.75rem', boxShadow: 'var(--shadow-sm)', minWidth: '280px', cursor: 'pointer' }}
                 onClick={() => handleMemberClick(info.leaders.governor)}
               >
-                <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '2px solid #3b82f6', flexShrink: 0, background: '#eff6ff' }}>
+                <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--vk-soft-blue)', flexShrink: 0, background: 'var(--vk-primary-light)' }}>
                   <img src={resolveAsset(info.leaders.governor.image)} alt={info.leaders.governor.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 800, textTransform: 'uppercase' }}>Gubernur Mahasiswa</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{info.leaders.governor.name}</div>
-                  <div style={{ fontSize: '0.72rem', color: '#334155', fontWeight: 600, marginTop: '2px' }}>{info.leaders.governor.jurusan} &bull; {info.leaders.governor.angkatan}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Gubernur Mahasiswa</div>
+                  <div style={{ fontSize: '1.0625rem', fontWeight: 600, color: 'var(--vk-navy)' }}>{info.leaders.governor.name}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--vk-body-text)', fontWeight: 400, marginTop: '2px' }}>{info.leaders.governor.jurusan} &bull; {info.leaders.governor.angkatan}</div>
                 </div>
               </div>
 
               <div
-                style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'rgba(240, 246, 255, 0.85)', backdropFilter: 'blur(12px)', border: '2px solid #3b82f6', borderRadius: '16px', padding: '1.25rem 2rem', boxShadow: '0 4px 16px rgba(37, 99, 235, 0.08)', minWidth: '280px', cursor: 'pointer' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'var(--vk-card)', border: '1px solid var(--vk-border)', borderRadius: '12px', padding: '1.25rem 1.75rem', boxShadow: 'var(--shadow-sm)', minWidth: '280px', cursor: 'pointer' }}
                 onClick={() => handleMemberClick(info.leaders.viceGovernor)}
               >
-                <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '2px solid #3b82f6', flexShrink: 0, background: '#eff6ff' }}>
+                <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--vk-soft-blue)', flexShrink: 0, background: 'var(--vk-primary-light)' }}>
                   <img src={resolveAsset(info.leaders.viceGovernor.image)} alt={info.leaders.viceGovernor.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 800, textTransform: 'uppercase' }}>Wakil Gubernur</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{info.leaders.viceGovernor.name}</div>
-                  <div style={{ fontSize: '0.72rem', color: '#334155', fontWeight: 600, marginTop: '2px' }}>{info.leaders.viceGovernor.jurusan} &bull; {info.leaders.viceGovernor.angkatan}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Wakil Gubernur</div>
+                  <div style={{ fontSize: '1.0625rem', fontWeight: 600, color: 'var(--vk-navy)' }}>{info.leaders.viceGovernor.name}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--vk-body-text)', fontWeight: 400, marginTop: '2px' }}>{info.leaders.viceGovernor.jurusan} &bull; {info.leaders.viceGovernor.angkatan}</div>
                 </div>
               </div>
             </div>
 
             {/* Connector Line Down */}
-            <div style={{ width: '2px', height: '32px', background: 'linear-gradient(180deg, #3b82f6, #60a5fa)' }}></div>
+            <div style={{ width: '2px', height: '28px', background: 'var(--vk-border-hover)' }}></div>
 
             {/* Middle: Secretariat & Finance */}
-            <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <div
-                style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'rgba(240, 246, 255, 0.85)', backdropFilter: 'blur(12px)', border: '2px solid #3b82f6', borderRadius: '16px', padding: '1.25rem 2rem', boxShadow: '0 4px 16px rgba(37, 99, 235, 0.08)', minWidth: '280px', cursor: 'pointer' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'var(--vk-card)', border: '1px solid var(--vk-border)', borderRadius: '12px', padding: '1.25rem 1.75rem', boxShadow: 'var(--shadow-sm)', minWidth: '280px', cursor: 'pointer' }}
                 onClick={() => handleMemberClick(info.leaders.secretariat)}
               >
-                <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '2px solid #3b82f6', flexShrink: 0, background: '#eff6ff' }}>
+                <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--vk-soft-blue)', flexShrink: 0, background: 'var(--vk-primary-light)' }}>
                   <img src={resolveAsset(info.leaders.secretariat.image)} alt={info.leaders.secretariat.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 800, textTransform: 'uppercase' }}>Sekretariat</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{info.leaders.secretariat.name}</div>
-                  <div style={{ fontSize: '0.72rem', color: '#334155', fontWeight: 600, marginTop: '2px' }}>{info.leaders.secretariat?.title || "Sekretaris Daerah"}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Sekretariat</div>
+                  <div style={{ fontSize: '1.0625rem', fontWeight: 600, color: 'var(--vk-navy)' }}>{info.leaders.secretariat.name}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--vk-body-text)', fontWeight: 400, marginTop: '2px' }}>{info.leaders.secretariat?.title || "Sekretaris Daerah"}</div>
                 </div>
               </div>
 
               <div
-                style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'rgba(240, 246, 255, 0.85)', backdropFilter: 'blur(12px)', border: '2px solid #3b82f6', borderRadius: '16px', padding: '1.25rem 2rem', boxShadow: '0 4px 16px rgba(37, 99, 235, 0.08)', minWidth: '280px', cursor: 'pointer' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'var(--vk-card)', border: '1px solid var(--vk-border)', borderRadius: '12px', padding: '1.25rem 1.75rem', boxShadow: 'var(--shadow-sm)', minWidth: '280px', cursor: 'pointer' }}
                 onClick={() => handleMemberClick(info.leaders.finance)}
               >
-                <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '2px solid #3b82f6', flexShrink: 0, background: '#eff6ff' }}>
+                <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--vk-soft-blue)', flexShrink: 0, background: 'var(--vk-primary-light)' }}>
                   <img src={resolveAsset(info.leaders.finance.image)} alt={info.leaders.finance.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 800, textTransform: 'uppercase' }}>Keuangan</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{info.leaders.finance.name}</div>
-                  <div style={{ fontSize: '0.72rem', color: '#334155', fontWeight: 600, marginTop: '2px' }}>{info.leaders.finance?.title || "Bendahara Daerah"}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Keuangan</div>
+                  <div style={{ fontSize: '1.0625rem', fontWeight: 600, color: 'var(--vk-navy)' }}>{info.leaders.finance.name}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--vk-body-text)', fontWeight: 400, marginTop: '2px' }}>{info.leaders.finance?.title || "Bendahara Daerah"}</div>
                 </div>
               </div>
             </div>
 
             {/* Connector Line Down */}
-            <div style={{ width: '2px', height: '32px', background: 'linear-gradient(180deg, #60a5fa, #1e3158)' }}></div>
+            <div style={{ width: '2px', height: '28px', background: 'var(--vk-border-hover)' }}></div>
 
             {/* Grid: 10 Dinas & Biro */}
-            <div style={{ width: '100%', marginTop: '1rem' }}>
-              <div style={{ textAlign: 'center', marginBottom: '1.5rem', fontSize: '0.85rem', color: '#2563eb', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <div style={{ width: '100%', marginTop: '0.5rem' }}>
+              <div style={{ textAlign: 'center', marginBottom: '1.5rem', fontSize: '0.85rem', color: 'var(--vk-primary-dark)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                 Jajaran Pelaksana: 8 Dinas &bull; 2 Biro
               </div>
 
@@ -268,27 +268,26 @@ export function TentangVismayakriya() {
                 {departmentsData.map(d => (
                   <div
                     key={d.id}
-                    className="org-node-card"
+                    className="org-node-card hover-lift"
                     data-slug={d.slug}
                     style={{
-                      background: 'rgba(240, 246, 255, 0.85)',
-                      backdropFilter: 'blur(12px)',
-                      border: '1.5px solid #3b82f6',
+                      background: 'var(--vk-card)',
+                      border: '1px solid var(--vk-border)',
                       borderRadius: '12px',
                       padding: '1.25rem 1rem',
                       textAlign: 'center',
                       cursor: 'pointer',
-                      boxShadow: '0 4px 12px rgba(37, 99, 235, 0.06)',
+                      boxShadow: 'var(--shadow-sm)',
                       transition: 'all var(--transition-fast)'
                     }}
                     onClick={() => handleDeptClick(d.slug)}
                   >
-                    <div style={{ width: '52px', height: '52px', margin: '0 auto 0.75rem', borderRadius: '12px', background: '#ffffff', border: '1.5px solid #3b82f6', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(37, 99, 235, 0.1)' }}>
+                    <div style={{ width: '52px', height: '52px', margin: '0 auto 0.75rem', borderRadius: '10px', background: 'var(--vk-surface)', border: '1px solid var(--vk-border)', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <img src={resolveAsset(d.logo)} alt={d.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                     </div>
-                    <span className="badge" style={{ fontSize: '0.7rem', background: 'rgba(37, 99, 235, 0.12)', color: '#2563eb', fontWeight: 800, marginBottom: '0.35rem' }}>{d.type}</span>
-                    <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>{d.shortName}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#334155', fontWeight: 600, marginTop: '0.25rem' }}>{d.headName}</div>
+                    <span className="badge" style={{ fontSize: '0.72rem', background: 'var(--vk-primary-light)', color: 'var(--vk-primary-dark)', fontWeight: 600, marginBottom: '0.35rem', borderRadius: '6px' }}>{d.type}</span>
+                    <div style={{ fontWeight: 600, color: 'var(--vk-navy)', fontSize: '0.95rem' }}>{d.shortName}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--vk-body-text)', fontWeight: 400, marginTop: '0.25rem' }}>{d.headName}</div>
                   </div>
                 ))}
               </div>
@@ -298,19 +297,19 @@ export function TentangVismayakriya() {
       </section>
 
       {/* SEKSI INTERAKTIF: HIMPUNAN & UKM DI LINGKUNGAN FTI */}
-      <section className="section section-dark-alt" id="ormawa-fti" style={{ background: '#f8fafc' }}>
+      <section className="section section-dark-alt" id="ormawa-fti" style={{ background: 'var(--vk-surface-alt)' }}>
         <div className="container">
           <div className="section-header">
             <div className="section-tag">Keluarga Mahasiswa FTI</div>
-            <h2 className="section-title" style={{ color: '#0f172a' }}>Himpunan & UKM di FTI UNAND</h2>
-            <p className="section-subtitle" style={{ color: '#334155' }}>
+            <h2 className="section-title" style={{ color: 'var(--vk-navy)' }}>Himpunan & UKM di FTI UNAND</h2>
+            <p className="section-subtitle" style={{ color: 'var(--vk-body-text)' }}>
               Sinergi 3 Himpunan Mahasiswa Jurusan dan 3 Unit Kegiatan Mahasiswa. Klik pada kartu Himpunan atau UKM untuk melihat profil lengkap, naungan jurusan, visi, misi, dan sosial media.
             </p>
             <div className="section-divider"></div>
           </div>
 
           {/* Filter Tabs */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.65rem', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
             <button
               className={`pill-btn ${ormawaFilter === 'all' ? 'active' : ''}`}
               type="button"
@@ -340,46 +339,34 @@ export function TentangVismayakriya() {
               <div
                 key={o.id}
                 style={{
-                  background: 'rgba(240, 246, 255, 0.85)',
-                  backdropFilter: 'blur(12px)',
-                  border: '2px solid #3b82f6',
-                  borderRadius: '16px',
+                  background: 'var(--vk-card)',
+                  border: '1px solid var(--vk-border)',
+                  borderRadius: '12px',
                   padding: '1.75rem 1.5rem',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
                   textAlign: 'center',
                   cursor: 'pointer',
-                  boxShadow: '0 4px 16px rgba(37, 99, 235, 0.08)',
-                  transition: 'all 0.25s ease'
+                  boxShadow: 'var(--shadow-sm)',
+                  transition: 'transform 200ms ease-out, border-color 200ms ease-out'
                 }}
-                className="ormawa-interactive-card"
+                className="ormawa-interactive-card hover-lift"
                 onClick={() => handleOrmawaClick(o)}
               >
-                <div style={{ width: '72px', height: '72px', borderRadius: '16px', background: '#ffffff', border: '2px solid #3b82f6', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.12)' }}>
+                <div style={{ width: '72px', height: '72px', borderRadius: '10px', background: 'var(--vk-surface)', border: '1px solid var(--vk-border)', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                   <img src={resolveAsset(o.logo)} alt={o.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
-                <span className="badge" style={{ fontSize: '0.72rem', background: 'rgba(37, 99, 235, 0.12)', color: '#2563eb', fontWeight: 800, marginBottom: '0.5rem', padding: '0.3rem 0.8rem', borderRadius: '20px' }}>{o.type}</span>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>{o.shortName}</h3>
-                <div style={{ fontSize: '0.82rem', color: '#2563eb', fontWeight: 700, marginBottom: '1rem', lineHeight: 1.4 }}>{o.scope}</div>
-                <p style={{ fontSize: '0.88rem', color: '#334155', fontWeight: 500, lineHeight: 1.6, marginBottom: '1.25rem', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                <span className="badge" style={{ fontSize: '0.72rem', background: 'var(--vk-primary-light)', color: 'var(--vk-primary-dark)', fontWeight: 600, marginBottom: '0.5rem', padding: '0.25rem 0.7rem', borderRadius: '6px' }}>{o.type}</span>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '0.35rem' }}>{o.shortName}</h3>
+                <div style={{ fontSize: '0.82rem', color: 'var(--vk-primary-dark)', fontWeight: 600, marginBottom: '0.85rem', lineHeight: 1.4 }}>{o.scope}</div>
+                <p style={{ fontSize: '0.875rem', color: 'var(--vk-body-text)', fontWeight: 400, lineHeight: 1.65, marginBottom: '1.25rem', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                   {o.description}
                 </p>
                 <div style={{ marginTop: 'auto', width: '100%' }}>
                   <button
-                    className="btn btn-sm"
-                    style={{
-                      width: '100%',
-                      background: '#2563eb',
-                      color: '#ffffff',
-                      border: 'none',
-                      borderRadius: '10px',
-                      padding: '0.65rem 1rem',
-                      fontWeight: 700,
-                      fontSize: '0.85rem',
-                      cursor: 'pointer',
-                      boxShadow: '0 2px 8px rgba(37, 99, 235, 0.25)'
-                    }}
+                    className="btn btn-primary btn-sm"
+                    style={{ width: '100%' }}
                     type="button"
                   >
                     <span>Lihat Profil & Visi Misi</span>

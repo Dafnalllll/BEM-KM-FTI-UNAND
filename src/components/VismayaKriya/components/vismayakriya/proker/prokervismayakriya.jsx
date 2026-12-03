@@ -88,11 +88,11 @@ export function ProkerVismayakriya({ initialProkerId, onClearInitialProkerId }) 
   return (
     <div className="programs-page">
       {/* Sub-Hero Banner */}
-      <section className="section section-dark" style={{ paddingTop: '7rem', paddingBottom: '3.5rem', background: 'linear-gradient(180deg, #eff6ff 0%, #ffffff 100%)' }}>
+      <section className="section subhero-banner">
         <div className="container text-center" style={{ textAlign: 'center' }}>
           <div className="section-tag">Agenda & Realisasi</div>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', color: '#0f172a' }}>Program Kerja Kabinet</h1>
-          <p className="section-subtitle" style={{ color: '#334155' }}>
+          <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', color: 'var(--vk-navy)' }}>Program Kerja Kabinet</h1>
+          <p className="section-subtitle" style={{ color: 'var(--vk-body-text)' }}>
             Eksplorasi seluruh inisiatif pergerakan, pengabdian, kompetisi, dan pelayanan BEM KM FTI Kabinet Vismayakriya.
           </p>
           <div className="section-divider"></div>
@@ -162,19 +162,19 @@ export function ProkerVismayakriya({ initialProkerId, onClearInitialProkerId }) 
           </div>
 
           {/* Active Filter & Counter Indicator */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', color: '#94a3b8', fontSize: '0.9rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', color: 'var(--vk-body-text)', fontSize: '0.9rem' }}>
             <div>
-              Menampilkan <span id="proker-counter" style={{ color: '#60a5fa', fontWeight: 700 }}>{filteredPrograms.length}</span> program kerja
+              Menampilkan <span id="proker-counter" style={{ color: 'var(--vk-primary-dark)', fontWeight: 700 }}>{filteredPrograms.length}</span> program kerja
             </div>
           </div>
 
           {/* Programs Grid */}
           <div className="programs-grid" id="proker-grid-container">
             {filteredPrograms.length === 0 ? (
-              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '4rem 1.5rem', background: 'rgba(16,26,51,0.5)', borderRadius: '16px', border: '1px dashed var(--border-dark)' }}>
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="1.5" style={{ margin: '0 auto 1rem' }}><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.5rem' }}>Tidak Ada Program yang Sesuai</h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: '420px', margin: '0 auto' }}>Silakan sesuaikan kata kunci pencarian atau ubah filter dinas dan kategori.</p>
+              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '4rem 1.5rem', background: 'var(--vk-card)', borderRadius: '12px', border: '1px dashed var(--vk-border-hover)' }}>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--vk-soft-blue)" strokeWidth="1.5" style={{ margin: '0 auto 1rem' }}><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '0.5rem' }}>Tidak Ada Program yang Sesuai</h3>
+                <p style={{ color: 'var(--vk-body-text)', fontSize: '0.9rem', maxWidth: '420px', margin: '0 auto' }}>Silakan sesuaikan kata kunci pencarian atau ubah filter dinas dan kategori.</p>
               </div>
             ) : (
               filteredPrograms.map(p => (
@@ -188,7 +188,7 @@ export function ProkerVismayakriya({ initialProkerId, onClearInitialProkerId }) 
                     <img src={p.image} alt={p.title} className="proker-thumb" loading="lazy" />
                     <div className="proker-overlay-badges">
                       <span className={`badge ${getStatusBadgeClass(p.status)}`}>{p.status}</span>
-                      <span className="tag-dept" style={{ background: 'rgba(11,18,36,0.85)' }}>{p.category}</span>
+                      <span className="tag-dept" style={{ background: 'rgba(251, 252, 254, 0.94)', color: 'var(--vk-primary-dark)', border: '1px solid var(--vk-border)' }}>{p.category}</span>
                     </div>
                   </div>
                   <div className="proker-body">

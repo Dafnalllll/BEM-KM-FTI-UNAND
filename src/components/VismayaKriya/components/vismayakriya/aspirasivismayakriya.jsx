@@ -53,11 +53,11 @@ export function AspirasiVismayakriya() {
   return (
     <div className="aspiration-page">
       {/* Sub-Hero Banner */}
-      <section className="section section-dark" style={{ paddingTop: '7rem', paddingBottom: '3.5rem', background: 'radial-gradient(circle at top, #101a33 0%, #070c18 100%)' }}>
+      <section className="section subhero-banner">
         <div className="container text-center" style={{ textAlign: 'center' }}>
           <div className="section-tag">Kanal Aspirasi Terbuka</div>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)' }}>Sampaikan Aspirasi Mahasiswa</h1>
-          <p className="section-subtitle">
+          <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', color: 'var(--vk-navy)' }}>Sampaikan Aspirasi Mahasiswa</h1>
+          <p className="section-subtitle" style={{ color: 'var(--vk-body-text)' }}>
             Ruang aman dan transparan bagi civitas akademika FTI untuk menyampaikan keluhan fasilitas, kendala akademik, advokasi UKT, maupun ide pengembangan kampus.
           </p>
           <div className="section-divider"></div>
@@ -68,8 +68,8 @@ export function AspirasiVismayakriya() {
       <section className="section section-dark-alt">
         <div className="container" style={{ maxWidth: '860px' }}>
           <div className="aspiration-form" id="page-aspiration-form-card">
-            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.5rem' }}>Formulir Pengaduan & Aspirasi</h2>
-            <p style={{ color: '#cbd5e1', fontSize: '0.9rem', marginBottom: '2rem' }}>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--vk-navy)', marginBottom: '0.5rem' }}>Formulir Pengaduan & Aspirasi</h2>
+            <p style={{ color: 'var(--vk-body-text)', fontSize: '0.9375rem', marginBottom: '2rem' }}>
               Setiap laporan yang masuk akan ditelaah secara objektif oleh Dinas Adkesma dan pimpinan BEM KM FTI untuk diperjuangkan solusinya.
             </p>
 
@@ -84,7 +84,7 @@ export function AspirasiVismayakriya() {
                   onChange={(e) => setIsAnonymous(e.target.checked)}
                 />
                 <span className="toggle-switch"></span>
-                <span style={{ fontWeight: 600, color: '#ffffff' }}>Kirimkan secara Anonim (Sembunyikan Nama & NIM)</span>
+                <span style={{ fontWeight: 600, color: 'var(--vk-navy)' }}>Kirimkan secara Anonim (Sembunyikan Nama & NIM)</span>
               </label>
 
               {/* Identity Fields */}
@@ -199,7 +199,7 @@ export function AspirasiVismayakriya() {
               <div style={{ marginTop: '2rem' }}>
                 <button
                   type="submit"
-                  className="btn btn-primary btn-lg btn-glow"
+                  className="btn btn-primary btn-lg"
                   id="full-asp-submit-btn"
                   style={{ width: '100%' }}
                   disabled={isSubmitting}
@@ -211,25 +211,25 @@ export function AspirasiVismayakriya() {
             </form>
 
             {/* Local Submissions Tracker */}
-            <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <div style={{ marginTop: '2.5rem', paddingTop: '1.75rem', borderTop: '1px solid var(--vk-border)' }}>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--vk-soft-blue)" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                 Riwayat Aspirasi di Peramban Anda
               </h3>
 
               <div id="full-asp-history-list">
                 {history.length === 0 ? (
-                  <div style={{ padding: '1.5rem', textAlign: 'center', color: '#94a3b8', fontSize: '0.875rem', background: 'rgba(7,12,24,0.4)', borderRadius: '8px' }}>
+                  <div style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--vk-body-text)', fontSize: '0.875rem', background: 'var(--vk-surface)', border: '1px solid var(--vk-border)', borderRadius: '10px' }}>
                     Belum ada riwayat aspirasi yang dikirimkan dari perangkat ini.
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {history.map((h, i) => (
-                      <div key={h.id || i} style={{ padding: '1rem 1.25rem', background: 'rgba(7,12,24,0.6)', borderRadius: '10px', border: '1px solid rgba(175,203,238,0.12)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                      <div key={h.id || i} style={{ padding: '1rem 1.25rem', background: 'var(--vk-surface)', borderRadius: '10px', border: '1px solid var(--vk-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                         <div>
-                          <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '0.95rem' }}>{h.subject}</div>
-                          <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.25rem' }}>
-                            Kategori: <strong style={{ color: '#dcebff' }}>{h.category}</strong> &bull; Prodi: {h.prodi} &bull; {new Date(h.submittedAt).toLocaleDateString('id-ID')}
+                          <div style={{ fontWeight: 600, color: 'var(--vk-navy)', fontSize: '0.95rem' }}>{h.subject}</div>
+                          <div style={{ fontSize: '0.8rem', color: 'var(--vk-body-text)', marginTop: '0.25rem' }}>
+                            Kategori: <strong style={{ color: 'var(--vk-primary-dark)' }}>{h.category}</strong> &bull; Prodi: {h.prodi} &bull; {new Date(h.submittedAt).toLocaleDateString('id-ID')}
                           </div>
                         </div>
                         <div>

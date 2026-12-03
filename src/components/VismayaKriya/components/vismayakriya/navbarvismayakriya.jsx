@@ -80,7 +80,7 @@ export function NavbarVismayakriya({ activeTab, onTabChange, onOpenAspirationMod
                   }}
                 >
                   <div className="dropdown-item-meta">
-                    <span className="dropdown-item-name" style={{ color: '#0f172a', fontWeight: 700 }}>
+                    <span className="dropdown-item-name" style={{ color: 'var(--vk-navy)', fontWeight: 600 }}>
                       Profil Kabinet
                     </span>
                   </div>
@@ -96,7 +96,7 @@ export function NavbarVismayakriya({ activeTab, onTabChange, onOpenAspirationMod
                   }}
                 >
                   <div className="dropdown-item-meta">
-                    <span className="dropdown-item-name" style={{ color: '#0f172a', fontWeight: 700 }}>
+                    <span className="dropdown-item-name" style={{ color: 'var(--vk-navy)', fontWeight: 600 }}>
                       Himpunan & UKM
                     </span>
                   </div>
@@ -153,7 +153,7 @@ export function NavbarVismayakriya({ activeTab, onTabChange, onOpenAspirationMod
           {/* Action / CTA Button */}
           <div className="navbar-actions">
             <button
-              className="btn btn-primary btn-sm btn-glow"
+              className="btn btn-primary btn-sm"
               id="nav-aspirasi-btn"
               type="button"
               onClick={onOpenAspirationModal}
@@ -187,17 +187,17 @@ export function NavbarVismayakriya({ activeTab, onTabChange, onOpenAspirationMod
         onClick={() => setDrawerOpen(false)}
       ></div>
       <div className={`mobile-drawer ${drawerOpen ? 'open' : ''}`} id="mobile-drawer">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '1rem', borderBottom: '1px solid var(--vk-border)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <img src={resolveAsset(cabinetInfo.logo)} alt="Vismayakriya" style={{ width: '36px', height: '36px', objectFit: 'contain' }} />
             <div>
-              <div style={{ fontWeight: 800, color: '#fff', fontSize: '0.95rem' }}>BEM KM FTI</div>
-              <div style={{ fontSize: '0.7rem', color: '#60a5fa', letterSpacing: '0.1em' }}>VISMAYAKRIYA</div>
+              <div style={{ fontWeight: 700, color: 'var(--vk-navy)', fontSize: '0.95rem' }}>BEM KM FTI</div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--vk-primary-dark)', fontWeight: 600, letterSpacing: '0.08em' }}>VISMAYAKRIYA</div>
             </div>
           </div>
           <button
             id="mobile-drawer-close"
-            style={{ color: '#94a3b8', padding: '0.25rem', background: 'none', border: 'none', cursor: 'pointer' }}
+            style={{ color: 'var(--vk-body-text)', padding: '0.25rem', background: 'none', border: 'none', cursor: 'pointer' }}
             onClick={() => setDrawerOpen(false)}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -238,7 +238,7 @@ export function NavbarVismayakriya({ activeTab, onTabChange, onOpenAspirationMod
             <div className={`mobile-sub-menu ${mobileDinasOpen ? 'open' : ''}`} id="mobile-dinas-submenu">
               <a
                 href="#/dinas"
-                style={{ padding: '0.4rem 0', fontSize: '0.9rem', color: '#60a5fa', fontWeight: 600, display: 'block' }}
+                style={{ padding: '0.4rem 0', fontSize: '0.9rem', color: 'var(--vk-primary-dark)', fontWeight: 600, display: 'block' }}
                 onClick={handleNavClick('dinas')}
               >
                 Lihat Semua Dinas & Biro
@@ -247,12 +247,12 @@ export function NavbarVismayakriya({ activeTab, onTabChange, onOpenAspirationMod
                 <a
                   key={d.id}
                   href={`#/dinas?slug=${d.slug}`}
-                  style={{ padding: '0.4rem 0.5rem', fontSize: '0.88rem', color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: '0.65rem', borderRadius: '8px', transition: 'background 0.2s' }}
+                  style={{ padding: '0.4rem 0.5rem', fontSize: '0.88rem', color: 'var(--vk-navy)', display: 'flex', alignItems: 'center', gap: '0.65rem', borderRadius: '8px', transition: 'background 0.2s' }}
                   onClick={handleNavClick('dinas', d.slug)}
-                  onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(56, 189, 248, 0.12)'; e.currentTarget.style.color = '#38bdf8'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#f1f5f9'; }}
+                  onMouseOver={(e) => { e.currentTarget.style.background = 'var(--vk-primary-light)'; e.currentTarget.style.color = 'var(--vk-primary-dark)'; }}
+                  onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--vk-navy)'; }}
                 >
-                  <div style={{ width: '26px', height: '26px', borderRadius: '7px', background: '#ffffff', border: '1px solid rgba(56, 189, 248, 0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3px', flexShrink: 0, boxShadow: '0 2px 6px rgba(0,0,0,0.15)' }}>
+                  <div style={{ width: '26px', height: '26px', borderRadius: '8px', background: 'var(--vk-pure-white)', border: '1px solid var(--vk-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3px', flexShrink: 0 }}>
                     <img src={resolveAsset(d.logo)} alt={d.shortName} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                   </div>
                   <span style={{ fontWeight: 600 }}>{d.shortName}</span>
@@ -277,7 +277,7 @@ export function NavbarVismayakriya({ activeTab, onTabChange, onOpenAspirationMod
           </a>
         </div>
 
-        <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+        <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid var(--vk-border)' }}>
           <button
             className="btn btn-primary"
             id="mobile-aspirasi-btn"

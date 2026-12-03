@@ -65,11 +65,11 @@ export function DinasVismayakriya({ initialSlug, onClearInitialSlug }) {
   return (
     <div className="departments-page">
       {/* Sub-Hero Banner */}
-      <section className="section section-dark" style={{ paddingTop: '7rem', paddingBottom: '3.5rem', background: 'linear-gradient(180deg, #eff6ff 0%, #ffffff 100%)' }}>
+      <section className="section subhero-banner">
         <div className="container text-center" style={{ textAlign: 'center' }}>
           <div className="section-tag">Struktur Pelaksana</div>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', color: '#0f172a' }}>Dinas & Biro Kabinet</h1>
-          <p className="section-subtitle" style={{ color: '#334155' }}>
+          <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', color: 'var(--vk-navy)' }}>Dinas & Biro Kabinet</h1>
+          <p className="section-subtitle" style={{ color: 'var(--vk-body-text)' }}>
             Mengenal 8 Dinas dan 2 Biro yang mendedikasikan energi, keahlian, dan komitmen bagi kemaslahatan Keluarga Mahasiswa Fakultas Teknologi Informasi.
           </p>
           <div className="section-divider"></div>
@@ -132,11 +132,11 @@ export function DinasVismayakriya({ initialSlug, onClearInitialSlug }) {
 
                 <div className="dept-meta-footer">
                   <div className="dept-head-info">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vk-primary-dark)" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                     <span>{d.headName}</span>
                   </div>
                   <div>
-                    <span style={{ color: '#60a5fa', fontWeight: 600 }}>{d.staffCount} Staf</span>
+                    <span style={{ color: 'var(--vk-primary-dark)', fontWeight: 600 }}>{d.staffCount} Staf</span>
                   </div>
                 </div>
 

@@ -85,8 +85,8 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
         style={{
           width: '100%',
           minHeight: '100vh',
-          background: '#ffffff',
-          color: '#0f172a',
+          background: 'var(--vk-surface)',
+          color: 'var(--vk-navy)',
           paddingTop: '6.5rem',
           paddingBottom: '4rem'
         }}
@@ -100,8 +100,8 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#2563eb',
-                fontWeight: 700,
+                color: 'var(--vk-primary-dark)',
+                fontWeight: 600,
                 fontSize: '0.95rem',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -117,13 +117,12 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
           {/* Department Header Identity */}
           <div
             style={{
-              background: 'rgba(240, 246, 255, 0.85)',
-              backdropFilter: 'blur(12px)',
-              border: '1px solid rgba(59, 130, 246, 0.25)',
-              borderRadius: '20px',
-              padding: '2rem 2.25rem',
-              marginBottom: '2rem',
-              boxShadow: '0 4px 20px rgba(37, 99, 235, 0.08)',
+              background: 'var(--vk-card)',
+              border: '1px solid var(--vk-border)',
+              borderRadius: '12px',
+              padding: '1.75rem 2rem',
+              marginBottom: '1.75rem',
+              boxShadow: 'var(--shadow-sm)',
               display: 'flex',
               alignItems: 'center',
               gap: '1.5rem',
@@ -132,16 +131,15 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
           >
             <div
               style={{
-                width: '84px',
-                height: '84px',
-                borderRadius: '18px',
-                background: '#ffffff',
-                border: '2px solid #2563eb',
+                width: '80px',
+                height: '80px',
+                borderRadius: '10px',
+                background: 'var(--vk-surface)',
+                border: '1px solid var(--vk-border)',
                 padding: '10px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 16px rgba(37, 99, 235, 0.2)',
                 flexShrink: 0
               }}
             >
@@ -152,35 +150,35 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
               <span
                 style={{
                   display: 'inline-block',
-                  background: 'rgba(37, 99, 235, 0.12)',
-                  color: '#2563eb',
-                  border: '1px solid rgba(37, 99, 235, 0.3)',
-                  borderRadius: '50px',
-                  padding: '0.3rem 0.95rem',
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
+                  background: 'var(--vk-primary-light)',
+                  color: 'var(--vk-primary-dark)',
+                  border: '1px solid var(--vk-border)',
+                  borderRadius: '6px',
+                  padding: '0.25rem 0.75rem',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
                   marginBottom: '0.5rem'
                 }}
               >
                 {dept.type} &bull; {cabinetInfo.cabinet}
               </span>
-              <h1 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', fontWeight: 800, color: '#0f172a', lineHeight: 1.2, margin: 0 }}>
+              <h1 style={{ fontSize: 'clamp(1.65rem, 3.2vw, 2.25rem)', fontWeight: 700, color: 'var(--vk-navy)', lineHeight: 1.25, margin: 0 }}>
                 {dept.type} {dept.name}
               </h1>
             </div>
           </div>
 
           {/* 1. GALERI FOTO PENGURUS & KEGIATAN (SWIPEABLE INTERACTIVE CAROUSEL SLIDER) */}
-          <div style={{ marginBottom: '2.5rem', position: 'relative' }}>
+          <div style={{ marginBottom: '2rem', position: 'relative' }}>
             <div
               style={{
                 width: '100%',
-                height: '460px',
-                borderRadius: '20px',
+                height: '440px',
+                borderRadius: '12px',
                 overflow: 'hidden',
-                border: '1px solid rgba(96, 165, 250, 0.25)',
-                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.6)',
-                background: '#070c18',
+                border: '1px solid var(--vk-border)',
+                boxShadow: 'var(--shadow-md)',
+                background: 'var(--vk-navy)',
                 position: 'relative',
                 userSelect: 'none',
                 touchAction: 'pan-y'
@@ -198,7 +196,7 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                   height: '100%',
                   objectFit: 'cover',
                   display: 'block',
-                  transition: 'opacity 0.3s ease-in-out'
+                  transition: 'opacity 0.25s ease-out'
                 }}
               />
 
@@ -207,7 +205,7 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(180deg, rgba(7,12,24,0.1) 0%, rgba(7,12,24,0.35) 50%, rgba(5,8,17,0.92) 100%)',
+                  background: 'linear-gradient(180deg, rgba(31,51,71,0.08) 0%, rgba(31,51,71,0.35) 55%, rgba(31,51,71,0.9) 100%)',
                   pointerEvents: 'none'
                 }}
               ></div>
@@ -221,33 +219,29 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                   style={{
                     position: 'absolute',
                     top: '50%',
-                    left: '1.25rem',
+                    left: '1rem',
                     transform: 'translateY(-50%)',
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '50%',
-                    background: 'rgba(7, 12, 24, 0.75)',
-                    backdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(96, 165, 250, 0.35)',
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: '10px',
+                    background: 'rgba(31, 51, 71, 0.72)',
+                    border: '1px solid rgba(255, 255, 255, 0.28)',
                     color: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
                     zIndex: 10,
-                    boxShadow: '0 4px 15px rgba(0,0,0,0.5)',
-                    transition: 'all 0.2s ease'
+                    transition: 'background-color 0.2s ease'
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.borderColor = '#38bdf8';
-                    e.currentTarget.style.background = 'rgba(37, 99, 235, 0.85)';
+                    e.currentTarget.style.background = 'var(--vk-soft-blue)';
                   }}
                   onMouseOut={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(96, 165, 250, 0.35)';
-                    e.currentTarget.style.background = 'rgba(7, 12, 24, 0.75)';
+                    e.currentTarget.style.background = 'rgba(31, 51, 71, 0.72)';
                   }}
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="15 18 9 12 15 6"></polyline>
                   </svg>
                 </button>
@@ -262,33 +256,29 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                   style={{
                     position: 'absolute',
                     top: '50%',
-                    right: '1.25rem',
+                    right: '1rem',
                     transform: 'translateY(-50%)',
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '50%',
-                    background: 'rgba(7, 12, 24, 0.75)',
-                    backdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(96, 165, 250, 0.35)',
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: '10px',
+                    background: 'rgba(31, 51, 71, 0.72)',
+                    border: '1px solid rgba(255, 255, 255, 0.28)',
                     color: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
                     zIndex: 10,
-                    boxShadow: '0 4px 15px rgba(0,0,0,0.5)',
-                    transition: 'all 0.2s ease'
+                    transition: 'background-color 0.2s ease'
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.borderColor = '#38bdf8';
-                    e.currentTarget.style.background = 'rgba(37, 99, 235, 0.85)';
+                    e.currentTarget.style.background = 'var(--vk-soft-blue)';
                   }}
                   onMouseOut={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(96, 165, 250, 0.35)';
-                    e.currentTarget.style.background = 'rgba(7, 12, 24, 0.75)';
+                    e.currentTarget.style.background = 'rgba(31, 51, 71, 0.72)';
                   }}
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="9 18 15 12 9 6"></polyline>
                   </svg>
                 </button>
@@ -299,8 +289,8 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                 style={{
                   position: 'absolute',
                   bottom: '1.5rem',
-                  left: '1.75rem',
-                  right: '1.75rem',
+                  left: '1.5rem',
+                  right: '1.5rem',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'flex-end',
@@ -312,36 +302,34 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                   <span
                     style={{
                       display: 'inline-block',
-                      background: 'rgba(37, 99, 235, 0.45)',
-                      color: '#60a5fa',
-                      border: '1px solid rgba(96, 165, 250, 0.35)',
-                      borderRadius: '50px',
-                      padding: '0.2rem 0.75rem',
+                      background: 'var(--vk-primary-light)',
+                      color: 'var(--vk-primary-dark)',
+                      border: '1px solid var(--vk-border)',
+                      borderRadius: '6px',
+                      padding: '0.2rem 0.65rem',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      marginBottom: '0.4rem',
-                      backdropFilter: 'blur(6px)'
+                      marginBottom: '0.4rem'
                     }}
                   >
                     {slides[currentSlide]?.date}
                   </span>
-                  <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', margin: 0, textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
+                  <h4 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#ffffff', margin: 0 }}>
                     {slides[currentSlide]?.title}
                   </h4>
                 </div>
 
-                {/* Counter Tag (e.g. 1 / 5) */}
+                {/* Counter Tag */}
                 {slides.length > 1 && (
                   <span
                     style={{
-                      background: 'rgba(7, 12, 24, 0.75)',
-                      border: '1px solid rgba(175, 203, 238, 0.2)',
-                      borderRadius: '50px',
-                      padding: '0.25rem 0.85rem',
-                      fontSize: '0.8rem',
-                      fontWeight: 700,
+                      background: 'rgba(31, 51, 71, 0.82)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      borderRadius: '6px',
+                      padding: '0.25rem 0.75rem',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
                       color: '#ffffff',
-                      backdropFilter: 'blur(8px)',
                       flexShrink: 0
                     }}
                   >
@@ -359,7 +347,7 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                     left: '50%',
                     transform: 'translateX(-50%)',
                     display: 'flex',
-                    gap: '0.5rem',
+                    gap: '0.45rem',
                     zIndex: 10
                   }}
                 >
@@ -372,12 +360,11 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                       style={{
                         width: idx === currentSlide ? '22px' : '8px',
                         height: '8px',
-                        borderRadius: '50px',
-                        background: idx === currentSlide ? '#38bdf8' : 'rgba(255,255,255,0.4)',
+                        borderRadius: '6px',
+                        background: idx === currentSlide ? 'var(--vk-hero-blue)' : 'rgba(255,255,255,0.45)',
                         border: 'none',
                         cursor: 'pointer',
-                        transition: 'all 0.3s ease',
-                        boxShadow: idx === currentSlide ? '0 0 8px #38bdf8' : 'none'
+                        transition: 'all 0.2s ease'
                       }}
                     ></button>
                   ))}
@@ -387,20 +374,19 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
           </div>
 
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2.25rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             {/* 2. DESKRIPSI & PERAN CARD */}
             <div
               style={{
-                background: 'rgba(240, 246, 255, 0.75)',
-                backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(59, 130, 246, 0.2)',
-                borderRadius: '18px',
+                background: 'var(--vk-card)',
+                border: '1px solid var(--vk-border)',
+                borderRadius: '12px',
                 padding: '1.75rem',
-                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.03)'
+                boxShadow: 'var(--shadow-sm)'
               }}
             >
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--vk-soft-blue)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
                   <line x1="12" y1="16" x2="12" y2="12"></line>
                   <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -408,30 +394,30 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                 Deskripsi & Peran
               </h3>
 
-              <p style={{ color: '#334155', fontSize: '1rem', lineHeight: 1.75, marginBottom: '1.5rem', fontWeight: 500 }}>
+              <p style={{ color: 'var(--vk-body-text)', fontSize: '0.95rem', lineHeight: 1.75, marginBottom: '1.5rem', fontWeight: 400 }}>
                 {dept.description}
               </p>
 
               {/* Visi & Misi Box */}
               <div
                 style={{
-                  background: 'rgba(239, 246, 255, 0.9)',
-                  border: '1px solid rgba(59, 130, 246, 0.2)',
-                  borderRadius: '14px',
+                  background: 'var(--vk-surface)',
+                  border: '1px solid var(--vk-border)',
+                  borderRadius: '12px',
                   padding: '1.5rem'
                 }}
               >
                 <div style={{ marginBottom: '1.5rem' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#2563eb', marginBottom: '0.4rem' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--vk-primary-dark)', marginBottom: '0.4rem' }}>
                     VISI DEPARTEMEN
                   </div>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', fontStyle: 'italic', lineHeight: 1.6 }}>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--vk-navy)', lineHeight: 1.6 }}>
                     "{dept.vision}"
                   </div>
                 </div>
 
                 <div>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#2563eb', marginBottom: '0.75rem' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--vk-primary-dark)', marginBottom: '0.75rem' }}>
                     MISI UTAMA
                   </div>
                   {(dept.missions || []).map((m, idx) => (
@@ -440,21 +426,21 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                         style={{
                           width: '24px',
                           height: '24px',
-                          borderRadius: '50%',
-                          background: '#2563eb',
+                          borderRadius: '6px',
+                          background: 'var(--vk-soft-blue)',
                           color: '#fff',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: '0.8rem',
-                          fontWeight: 700,
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
                           flexShrink: 0,
                           marginTop: '2px'
                         }}
                       >
                         {idx + 1}
                       </div>
-                      <div style={{ fontSize: '0.95rem', color: '#1e293b', lineHeight: 1.65, fontWeight: 500 }}>{m}</div>
+                      <div style={{ fontSize: '0.9375rem', color: 'var(--vk-body-text)', lineHeight: 1.65, fontWeight: 400 }}>{m}</div>
                     </div>
                   ))}
                 </div>
@@ -464,7 +450,7 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
             {/* 3. JAJARAN PIMPINAN GRID */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--vk-navy)', margin: 0 }}>
                   Jajaran Pimpinan
                 </h3>
               </div>
@@ -475,42 +461,40 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                     key={i}
                     onClick={() => handleMemberClick(l)}
                     style={{
-                      background: 'rgba(240, 246, 255, 0.75)',
-                      backdropFilter: 'blur(12px)',
-                      border: '1px solid rgba(59, 130, 246, 0.2)',
-                      borderRadius: '16px',
+                      background: 'var(--vk-card)',
+                      border: '1px solid var(--vk-border)',
+                      borderRadius: '12px',
                       padding: '1.35rem 1rem',
                       textAlign: 'center',
                       cursor: 'pointer',
                       transition: 'transform 0.2s, border-color 0.2s',
-                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.03)'
+                      boxShadow: 'var(--shadow-sm)'
                     }}
                     onMouseOver={(e) => {
-                      e.currentTarget.style.transform = 'translateY(-4px)';
-                      e.currentTarget.style.borderColor = '#2563eb';
+                      e.currentTarget.style.transform = 'translateY(-2px)';
+                      e.currentTarget.style.borderColor = 'var(--vk-border-hover)';
                     }}
                     onMouseOut={(e) => {
                       e.currentTarget.style.transform = 'translateY(0)';
-                      e.currentTarget.style.borderColor = 'rgba(59, 130, 246, 0.2)';
+                      e.currentTarget.style.borderColor = 'var(--vk-border)';
                     }}
                   >
                     <div
                       style={{
-                        width: '88px',
-                        height: '88px',
+                        width: '84px',
+                        height: '84px',
                         borderRadius: '50%',
                         overflow: 'hidden',
-                        border: '2px solid #2563eb',
-                        boxShadow: '0 4px 12px rgba(37, 99, 235, 0.2)',
+                        border: '2px solid var(--vk-soft-blue)',
                         margin: '0 auto 0.85rem',
-                        background: '#ffffff'
+                        background: 'var(--vk-surface)'
                       }}
                     >
                       <img src={resolveAsset(l.image)} alt={l.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
 
-                    <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.98rem', marginBottom: '0.25rem' }}>{l.name}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#2563eb', fontWeight: 700, marginBottom: '0.65rem' }}>{l.role}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--vk-navy)', fontSize: '0.95rem', marginBottom: '0.25rem' }}>{l.name}</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--vk-primary-dark)', fontWeight: 600, marginBottom: '0.75rem' }}>{l.role}</div>
 
                     <button
                       type="button"
@@ -519,13 +503,13 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                         handleMemberClick(l);
                       }}
                       style={{
-                        background: 'rgba(37, 99, 235, 0.12)',
-                        color: '#2563eb',
-                        border: '1px solid rgba(37, 99, 235, 0.3)',
-                        borderRadius: '50px',
-                        padding: '0.25rem 0.85rem',
+                        background: 'var(--vk-primary-light)',
+                        color: 'var(--vk-primary-dark)',
+                        border: '1px solid var(--vk-border)',
+                        borderRadius: '8px',
+                        padding: '0.3rem 0.85rem',
                         fontSize: '0.78rem',
-                        fontWeight: 700,
+                        fontWeight: 600,
                         cursor: 'pointer'
                       }}
                     >
@@ -540,53 +524,51 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
             {dept.staff && dept.staff.length > 0 && (
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--vk-navy)', margin: 0 }}>
                     Fungsionaris & Staf
                   </h3>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(145px, 1fr))', gap: '1rem' }}>
                   {dept.staff.map((s, i) => (
                     <div
                       key={i}
                       onClick={() => handleMemberClick(s)}
                       style={{
-                        background: 'rgba(240, 246, 255, 0.75)',
-                        backdropFilter: 'blur(12px)',
-                        border: '1px solid rgba(59, 130, 246, 0.2)',
-                        borderRadius: '14px',
+                        background: 'var(--vk-card)',
+                        border: '1px solid var(--vk-border)',
+                        borderRadius: '12px',
                         padding: '1.15rem 0.75rem',
                         textAlign: 'center',
                         cursor: 'pointer',
                         transition: 'transform 0.2s, border-color 0.2s',
-                        boxShadow: '0 4px 14px rgba(0, 0, 0, 0.03)'
+                        boxShadow: 'var(--shadow-sm)'
                       }}
                       onMouseOver={(e) => {
-                        e.currentTarget.style.transform = 'translateY(-3px)';
-                        e.currentTarget.style.borderColor = '#2563eb';
+                        e.currentTarget.style.transform = 'translateY(-2px)';
+                        e.currentTarget.style.borderColor = 'var(--vk-border-hover)';
                       }}
                       onMouseOut={(e) => {
                         e.currentTarget.style.transform = 'translateY(0)';
-                        e.currentTarget.style.borderColor = 'rgba(59, 130, 246, 0.2)';
+                        e.currentTarget.style.borderColor = 'var(--vk-border)';
                       }}
                     >
                       <div
                         style={{
-                          width: '72px',
-                          height: '72px',
+                          width: '70px',
+                          height: '70px',
                           borderRadius: '50%',
                           overflow: 'hidden',
-                          border: '2px solid #2563eb',
-                          boxShadow: '0 4px 12px rgba(37, 99, 235, 0.2)',
+                          border: '2px solid var(--vk-soft-blue)',
                           margin: '0 auto 0.75rem',
-                          background: '#ffffff'
+                          background: 'var(--vk-surface)'
                         }}
                       >
                         <img src={resolveAsset(s.image)} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
 
-                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.2rem' }}>{s.name}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 700, marginBottom: '0.55rem' }}>{s.role || `Staf ${dept.shortName}`}</div>
+                      <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '0.2rem' }}>{s.name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--vk-primary-dark)', fontWeight: 600, marginBottom: '0.6rem' }}>{s.role || `Staf ${dept.shortName}`}</div>
 
                       <button
                         type="button"
@@ -595,13 +577,13 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                           handleMemberClick(s);
                         }}
                         style={{
-                          background: 'rgba(37, 99, 235, 0.12)',
-                          color: '#2563eb',
-                          border: '1px solid rgba(37, 99, 235, 0.3)',
-                          borderRadius: '50px',
-                          padding: '0.2rem 0.75rem',
+                          background: 'var(--vk-primary-light)',
+                          color: 'var(--vk-primary-dark)',
+                          border: '1px solid var(--vk-border)',
+                          borderRadius: '8px',
+                          padding: '0.25rem 0.75rem',
                           fontSize: '0.75rem',
-                          fontWeight: 700,
+                          fontWeight: 600,
                           cursor: 'pointer'
                         }}
                       >
@@ -616,7 +598,7 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
             {/* 5. PROGRAM KERJA YANG DIKELOLA GRID */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--vk-navy)', margin: 0 }}>
                   Program Kerja yang Dikelola ({(dept.programs || []).length} Proker)
                 </h3>
               </div>
@@ -633,29 +615,29 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                         alignItems: 'center',
                         gap: '0.85rem',
                         padding: '1rem 1.25rem',
-                        borderRadius: '14px',
-                        background: 'rgba(240, 246, 255, 0.85)',
-                        border: '1px solid rgba(59, 130, 246, 0.2)',
+                        borderRadius: '12px',
+                        background: 'var(--vk-card)',
+                        border: '1px solid var(--vk-border)',
                         cursor: 'pointer',
                         transition: 'all 0.2s ease',
-                        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)'
+                        boxShadow: 'var(--shadow-sm)'
                       }}
                       onMouseOver={(e) => {
-                        e.currentTarget.style.background = 'rgba(224, 238, 255, 0.95)';
-                        e.currentTarget.style.borderColor = '#2563eb';
+                        e.currentTarget.style.background = 'var(--vk-surface-alt)';
+                        e.currentTarget.style.borderColor = 'var(--vk-border-hover)';
                         e.currentTarget.style.transform = 'translateY(-2px)';
                       }}
                       onMouseOut={(e) => {
-                        e.currentTarget.style.background = 'rgba(240, 246, 255, 0.85)';
-                        e.currentTarget.style.borderColor = 'rgba(59, 130, 246, 0.2)';
+                        e.currentTarget.style.background = 'var(--vk-card)';
+                        e.currentTarget.style.borderColor = 'var(--vk-border)';
                         e.currentTarget.style.transform = 'translateY(0)';
                       }}
                     >
-                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#2563eb', boxShadow: '0 0 6px rgba(37, 99, 235, 0.5)', flexShrink: 0 }}></div>
-                      <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.93rem', flexGrow: 1, textTransform: 'capitalize' }}>
+                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--vk-soft-blue)', flexShrink: 0 }}></div>
+                      <div style={{ fontWeight: 600, color: 'var(--vk-navy)', fontSize: '0.92rem', flexGrow: 1, textTransform: 'capitalize' }}>
                         {titleStr}
                       </div>
-                      <span style={{ fontSize: '0.82rem', color: '#2563eb', fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>Detail</span>
+                      <span style={{ fontSize: '0.82rem', color: 'var(--vk-primary-dark)', fontWeight: 600, whiteSpace: 'nowrap', flexShrink: 0 }}>Detail &rarr;</span>
                     </div>
                   );
                 })}

@@ -63,7 +63,7 @@ export function GalleryLightboxVismayakriya({ items = [], currentIndex = 0, isOp
         </button>
 
         <div className="lightbox-caption">
-          <div id="lightbox-count" style={{ fontSize: '0.8rem', color: '#60a5fa', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.25rem' }}>
+          <div id="lightbox-count" style={{ fontSize: '0.8rem', color: 'var(--vk-hero-blue)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>
             {currentIndex + 1} / {items.length}
           </div>
           <div className="lightbox-caption-title" id="lightbox-caption-title">{item.title}</div>
