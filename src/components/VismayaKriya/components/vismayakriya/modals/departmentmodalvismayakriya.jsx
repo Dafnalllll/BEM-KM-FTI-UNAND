@@ -2,8 +2,22 @@ import React, { useState, useEffect } from 'react';
 import { cabinetInfo } from '../../../../../data/VismayaKriya/organization.js';
 import { MemberModalVismayakriya } from './membermodalvismayakriya.jsx';
 import { ProgramModalVismayakriya } from './programmodalvismayakriya.jsx';
+import { GalleryLightboxVismayakriya } from '../galeri/gallerylightboxvismayakriya.jsx';
 import { api } from '../utils/api.js';
 import { resolveAsset } from '../utils/helpers.js';
+
+const GALLERY_OBJECT_POSITION = {
+  audkes: 'center 58%',
+  adkesma: 'center 46%',
+  kso: 'center 60%',
+  eksternal: 'center 48%',
+  internal: 'center 55%',
+  kastrat: 'center 42%',
+  medinkraf: 'center 66%',
+  psdm: 'center 68%',
+  ristek: 'center 58%',
+  sosmasling: 'center 48%'
+};
 
 export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
   const [selectedMember, setSelectedMember] = useState(null);
@@ -12,13 +26,15 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
   const [selectedProker, setSelectedProker] = useState(null);
   const [prokerModalOpen, setProkerModalOpen] = useState(false);
 
-  // Gallery Carousel State
+  // Gallery Carousel & Lightbox State
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [touchStartX, setTouchStartX] = useState(0);
   const [touchEndX, setTouchEndX] = useState(0);
 
   useEffect(() => {
     setCurrentSlide(0);
+    setLightboxOpen(false);
   }, [dept?.id]);
 
   if (!isOpen || !dept) return null;
@@ -47,7 +63,9 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
   const slides = rawGallery.map(g => ({
     title: g.title || `Kegiatan ${dept.name}`,
     image: resolveAsset(g.image || dept.banner),
-    date: g.date || 'Kegiatan Kabinet'
+    date: g.date || 'Periode 2026',
+    category: `${dept.type} ${dept.shortName}`,
+    description: dept.name
   }));
 
   const handleNextSlide = () => {
@@ -168,12 +186,17 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
             </div>
           </div>
 
-          {/* 1. GALERI FOTO PENGURUS & KEGIATAN (SWIPEABLE INTERACTIVE CAROUSEL SLIDER) */}
+          {/* 1. GALERI FOTO PENGURUS & KEGIATAN (FULL-WIDTH COVER WITH FACE FRAMING + CLICK TO ZOOM) */}
           <div style={{ marginBottom: '2rem', position: 'relative' }}>
             <div
+              onClick={() => setLightboxOpen(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setLightboxOpen(true); }}
+              title="Klik untuk melihat foto penuh"
               style={{
                 width: '100%',
-                height: '440px',
+                height: '500px',
                 borderRadius: '12px',
                 overflow: 'hidden',
                 border: '1px solid var(--vk-border)',
@@ -181,13 +204,14 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                 background: 'var(--vk-navy)',
                 position: 'relative',
                 userSelect: 'none',
-                touchAction: 'pan-y'
+                touchAction: 'pan-y',
+                cursor: 'pointer'
               }}
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
             >
-              {/* Slide Image */}
+              {/* Slide Image - full-bleed cover positioned to keep all faces visible */}
               <img
                 src={resolveAsset(slides[currentSlide]?.image)}
                 alt={slides[currentSlide]?.title}
@@ -195,26 +219,64 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
+                  objectPosition: GALLERY_OBJECT_POSITION[dept.id] || 'center',
                   display: 'block',
                   transition: 'opacity 0.25s ease-out'
                 }}
               />
 
-              {/* Gradient Overlay for Text Readability */}
+              {/* Subtle Bottom Gradient Overlay for Caption Readability */}
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(180deg, rgba(31,51,71,0.08) 0%, rgba(31,51,71,0.35) 55%, rgba(31,51,71,0.9) 100%)',
+                  background: 'linear-gradient(180deg, rgba(31,51,71,0) 60%, rgba(31,51,71,0.85) 100%)',
                   pointerEvents: 'none'
                 }}
               ></div>
+
+              {/* Expand / Full Photo Hint Badge */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxOpen(true);
+                }}
+                style={{
+                  position: 'absolute',
+                  top: '1rem',
+                  right: '1rem',
+                  background: 'rgba(31, 51, 71, 0.78)',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  borderRadius: '8px',
+                  padding: '0.4rem 0.75rem',
+                  color: '#ffffff',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  cursor: 'pointer',
+                  zIndex: 10
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Lihat Foto Penuh</span>
+              </button>
 
               {/* Prev Button Arrow */}
               {slides.length > 1 && (
                 <button
                   type="button"
-                  onClick={handlePrevSlide}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handlePrevSlide();
+                  }}
                   aria-label="Foto Sebelumnya"
                   style={{
                     position: 'absolute',
@@ -251,7 +313,10 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
               {slides.length > 1 && (
                 <button
                   type="button"
-                  onClick={handleNextSlide}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleNextSlide();
+                  }}
                   aria-label="Foto Selanjutnya"
                   style={{
                     position: 'absolute',
@@ -355,7 +420,10 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => setCurrentSlide(idx)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentSlide(idx);
+                      }}
                       aria-label={`Slide ${idx + 1}`}
                       style={{
                         width: idx === currentSlide ? '22px' : '8px',
@@ -665,6 +733,15 @@ export function DepartmentModalVismayakriya({ dept, isOpen, onClose }) {
           setProkerModalOpen(false);
           setSelectedProker(null);
         }}
+      />
+
+      {/* Full Photo Lightbox Modal */}
+      <GalleryLightboxVismayakriya
+        items={slides}
+        currentIndex={currentSlide}
+        isOpen={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        onIndexChange={(idx) => setCurrentSlide(idx)}
       />
     </>
   );

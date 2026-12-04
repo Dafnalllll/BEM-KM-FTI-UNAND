@@ -53,11 +53,7 @@ export const departmentsData = [
     ],
     programs: ["Maternal (Manajemen Kinerja Internal)", "Sentra Arsip", "Internal Performance Review", "Harmoni Vismayakriya", "Staff of The Month", "Ornament (Organizational Development)", "Jejak Pengabdian", "Certificate of Service", "VisMart"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Audkes", image: "/vismayakriya/dinasnexus/press release/audkes/audkes.webp", date: "Periode 2025/2026" },
-      { title: "Pengarsipan Digital Nexus Archive", image: "/vismayakriya/dinasnexus/kegiatan/audkes/nexusarchive.webp", date: "Sepanjang Periode" },
-      { title: "Rapat Evaluasi Pengurus Paruh Periode", image: "/vismayakriya/dinasnexus/kegiatan/audkes/evalpengurus.webp", date: "Desember 2025" },
-      { title: "Sosialisasi SOP & PAP Regulation", image: "/vismayakriya/dinasnexus/kegiatan/audkes/soppap.webp", date: "Oktober 2025" },
-      { title: "Penghargaan Staff of the Month", image: "/vismayakriya/dinasnexus/kegiatan/audkes/sotm.webp", date: "Bulanan" }
+      { title: "Foto Press Release Bersama Pengurus & Staf Audkes", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Release AUDKES.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -104,16 +100,12 @@ export const departmentsData = [
       { name: "Hana Rahmadini", role: "Staf Adkesma", jurusan: "Sistem Informasi", angkatan: "Angkatan 2024", image: "/vismayakriya/dinasvismayakriya/staff release/adkesma/adkesma_Hana Rahmadini.webp", socials: { instagram: "https://instagram.com" } },
       { name: "Dwi Sonnia Rahmadani", role: "Staf Adkesma", jurusan: "Teknik Komputer", angkatan: "Angkatan 2024", image: "/vismayakriya/dinasvismayakriya/staff release/adkesma/adkesma_Dwi Sonnia Rahmadani.webp", socials: { instagram: "https://instagram.com" } },
       { name: "Zahra Nurmaya", role: "Staf Adkesma", jurusan: "Teknik Komputer", angkatan: "Angkatan 2025", image: "/vismayakriya/dinasvismayakriya/staff release/adkesma/adkesma_Zahra Nurmaya.webp", socials: { instagram: "https://instagram.com" } },
-      { name: "Muhamad Fajri Aulia", role: "Staf Adkesma", jurusan: "Informatika", angkatan: "Angkatan 2025",image: "src/assets/dinasvismayakriya/staff release/adkesma/Adkesma_M.Fajri Aulia.webp", socials: { instagram: "https://instagram.com" } },
+      { name: "Muhamad Fajri Aulia", role: "Staf Adkesma", jurusan: "Informatika", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/adkesma/Adkesma_M.Fajri Aulia.webp", socials: { instagram: "https://instagram.com" } },
       { name: "Abdul Jabbar", role: "Staf Adkesma", jurusan: "Informatika", angkatan: "Angkatan 2025", image: "/vismayakriya//vismayakriya/dinasvismayakriya/staff release/adkesma/adkesma_Abdul Jabbar.webp", socials: { instagram: "https://instagram.com" } }
     ],
     programs: ["DataBase", "Sekawan", "Interscholar", "IPK+", "Sahabat FTI", "Mabacare", "Advotalk", "Vismacare"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Adkesma", image: "/vismayakriya/dinasnexus/press release/adkesma/aqila.webp", date: "Periode 2025/2026" },
-      { title: "Posko Pendampingan Sahabat FTI", image: "/vismayakriya/dinasnexus/kegiatan/adkesma/sahabatfti.webp", date: "Januari 2026" },
-      { title: "Advotalk Bincang Beasiswa & UKT", image: "/vismayakriya/dinasnexus/kegiatan/adkesma/advotalk.webp", date: "Oktober 2025" },
-      { title: "Maba Care Sambut Mahasiswa Baru", image: "/vismayakriya/dinasnexus/kegiatan/adkesma/mabacare.webp", date: "Agustus 2025" },
-      { title: "Interscholar Info Beasiswa Internasional", image: "/vismayakriya/dinasnexus/kegiatan/adkesma/interscholar.webp", date: "November 2025" }
+      { title: "Foto Press Release Bersama Pengurus & Staf Adkesma", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Release ADKESMA.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -161,15 +153,11 @@ export const departmentsData = [
       { name: "Endy Pardilian", role: "Staf KSO", jurusan: "Informatika", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/KSO/KSO_Endy Pardilian.webp", socials: { instagram: "https://instagram.com" } },
       { name: "Filzi Jelila Inda Robbani", role: "Staf KSO", jurusan: "Informatika", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/KSO/KSO_Filzi Jelila Inda Robbani.webp", socials: { instagram: "https://instagram.com" } },
       { name: "Fazwa Nisabila", role: "Staf KSO", jurusan: "Sistem Informasi", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/KSO/KSO_Fazwa Nisabila.webp", socials: { instagram: "https://instagram.com" } },
-      {name: "Haziq Raihandira", role: "Staf KSO", jurusan: "Informatika", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/KSO/KSO_Haziq Raihandira.webp", socials: { instagram: "https://instagram.com" } }
+      { name: "Haziq Raihandira", role: "Staf KSO", jurusan: "Teknik Komputer", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/KSO/KSO_Haziq Raihandira.webp", socials: { instagram: "https://instagram.com" } }
     ],
     programs: ["RUKES", "RUKO", "FTI CUP 2026", "FTI SPORT"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Bistech", image: "", date: "Periode 2025/2026" },
-      { title: "Bazar Kreatif Warnex & Merchandise FTI", image: "", date: "Desember 2025" },
-      { title: "Workshop Be Technopreneur", image: "", date: "November 2025" },
-      { title: "BisGenius Masterclass Digital", image: "", date: "Januari 2026" },
-      { title: "Layanan Graduation Needs FTI", image: "", date: "Wisuda Periodik" }
+      { title: "Foto Press Release Bersama Pengurus & Staf KSO", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/FotoPress Release KSO.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -218,11 +206,7 @@ export const departmentsData = [
     ],
     programs: ["Explore FTI", "BEM VISIT", "FTI FutureLink", "FTI Reconnect", "Delegasi", "Media Partner"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Eksternal", image: "/vismayakriya/dinasnexus/press release/eksternal/eksternal.webp", date: "Periode 2025/2026" },
-      { title: "Technofest FTI Tingkat Nasional", image: "/vismayakriya/dinasnexus/kegiatan/eksternal/technofest.webp", date: "November 2025" },
-      { title: "BEM Visit Kunjungan Diplomasi Kampus", image: "/vismayakriya/dinasnexus/kegiatan/eksternal/bemvisit.webp", date: "Oktober 2025" },
-      { title: "Alumni Insight Sharing Session", image: "/vismayakriya/dinasnexus/kegiatan/eksternal/alumniinsight.webp", date: "Desember 2025" },
-      { title: "Youth Impact Festival FTI", image: "/vismayakriya/dinasnexus/kegiatan/eksternal/youthimpact.webp", date: "Januari 2026" }
+      { title: "Foto Press Release Bersama Pengurus & Staf Eksternal", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Realese EKTERNAL.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -271,11 +255,7 @@ export const departmentsData = [
     ],
     programs: ["fti-parade", "BAKTI FTI", "InKor (Internal Koordinasi)", "SaMawa ( Sapa Ormawa)", "VisGo (Vismayakriya Goro)", "Kalender FTI", "Graduation Needs"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Internal", image: "/vismayakriya/dinasnexus/press release/internal/internal.webp", date: "Periode 2025/2026" },
-      { title: "Karnaval FTI Parade Kebersamaan", image: "/vismayakriya/dinasnexus/kegiatan/internal/FTI Parade.webp", date: "Maret 2026" },
-      { title: "Bakti FTI Kebersamaan Kampus", image: "/vismayakriya/dinasnexus/kegiatan/internal/bakti.webp", date: "November 2025" },
-      { title: "Jelajah Lembaga Ormawa FTI", image: "/vismayakriya/dinasnexus/kegiatan/internal/jelajahlembaga.webp", date: "Oktober 2025" },
-      { title: "Temu Koordinasi Pimpinan Lembaga (Temko)", image: "/vismayakriya/dinasnexus/kegiatan/internal/temukoordinasi.webp", date: "Bulanan" }
+      { title: "Foto Press Release Bersama Pengurus & Staf Internal", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Release INTERNAL.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -324,13 +304,9 @@ export const departmentsData = [
       { name: "Muhammad Nafil Makarim", role: "Staf Kastrat", jurusan: "Sistem Informasi", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/Kastrat/Kastrat_Muhammad Nafil Makarim.webp", socials: { instagram: "https://instagram.com" } },
       { name: "Luthfi Khairan Fauzan", role: "Staf Kastrat", jurusan: "Teknik Informatika", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/Kastrat/Kastrat_Luthfi Khairan Fauzan.webp", socials: { instagram: "https://instagram.com" } }
     ],
-    programs: ["women-care", "DISKUSI STRATEGIS", "Kastrat Hypothetica", "RESTART ", "KPK (KLINIK POLITIK KAMPUS)"," Kajian Strategis", "Pergerakan dan Pemberdayaan Perempuan"],
+    programs: ["women-care", "DISKUSI STRATEGIS", "Kastrat Hypothetica", "RESTART ", "KPK (KLINIK POLITIK KAMPUS)", " Kajian Strategis", "Pergerakan dan Pemberdayaan Perempuan"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Kastrat", image: "", date: "Periode 2025/2026" },
-      { title: "Diskusi Strategis Bedah Kebijakan", image: "", date: "Desember 2025" },
-      { title: "Kajian Kritis Isu Pendidikan", image: "", date: "November 2025" },
-      { title: "Women Care Campaign Kampus Aman", image: "", date: "Oktober 2025" },
-      { title: "Klinik Politik Kampus (KPK)", image: "", date: "Januari 2026" }
+      { title: "Foto Press Release Bersama Pengurus & Staf Kastrat", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Release KASTRAT.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -382,11 +358,7 @@ export const departmentsData = [
     ],
     programs: ["FTI Spotlight", "Lensa Vismaya", "Visma Creative Studio", "FTI Active Media", "FTI Media Connect", "VisID", "Merchandise"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Medinkraf", image: "/vismayakriya/dinasnexus/press release/medinkraf/medin.webp", date: "Periode 2025/2026" },
-      { title: "Liputan Media & Publikasi Jendela FTI", image: "/vismayakriya/dinasnexus/kegiatan/medin/jendelafti.webp", date: "Mingguan" },
-      { title: "Creative Studio Production", image: "/vismayakriya/dinasnexus/kegiatan/medin/creativestudio.webp", date: "Desember 2025" },
-      { title: "Active Media Information Hub", image: "/vismayakriya/dinasnexus/kegiatan/medin/activemedia.webp", date: "Bulanan" },
-      { title: "Media Connect Workshop", image: "/vismayakriya/dinasnexus/kegiatan/medin/mediaconnect.webp", date: "Januari 2026" }
+      { title: "Foto Press Release Bersama Pengurus & Staf Medinkraf", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Release MEDINKRAF.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -438,10 +410,7 @@ export const departmentsData = [
     ],
     programs: ["vismuda", "lkmm-td-fti-2026", "visedu", "fti-aa", "bak"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf PSDM", image: "/vismayakriya/dinasnexus/press release/psdm/psdm.webp", date: "Periode 2025/2026" },
-      { title: "Pelatihan Kepemimpinan LKMM-TD FTI", image: "/vismayakriya/dinasnexus/kegiatan/psdm/lkmmtd.webp", date: "Januari 2026" },
-      { title: "Wisuda Bakti Apresiasi Pengurus", image: "/vismayakriya/dinasnexus/kegiatan/psdm/wisudabak.webp", date: "November 2025" },
-      { title: "Nexmud Cadre Orientation", image: "/vismayakriya/dinasnexus/kegiatan/psdm/nexmud.webp", date: "Oktober 2025" }
+      { title: "Foto Press Release Bersama Pengurus & Staf PSDM", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Release PSDM.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -488,15 +457,11 @@ export const departmentsData = [
       { name: "Raffael Syahadat Fahlevi", role: "Staf Ristek", jurusan: "Teknik Komputer", angkatan: "Angkatan 2024", image: "src/assets/dinasvismayakriya/staff release/Ristek/Ristek_Raffael Syahadat Fahlevi.webp", socials: { instagram: "https://instagram.com" } },
       { name: "Bintang Veraldi Nibraceae", role: "Staf Ristek", jurusan: "Teknik Komputer", angkatan: "Angkatan 2024", image: "src/assets/dinasvismayakriya/staff release/Ristek/Ristek_Bintang Veraldi Nibraceae.webp", socials: { instagram: "https://instagram.com" } },
       { name: "Salsabiil Aqiilah", role: "Staf Ristek", jurusan: "Sistem Informasi", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/Ristek/Ristek_Salsabiil Aqiilah.webp", socials: { instagram: "https://instagram.com" } },
-      { name: "Davina Noerfazhira", role: "Staf Ristek", jurusan: "Sistem Informasi", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/Ristek/Ristek_Davina Noerfazhira.webp", socials: { instagram: "https://instagram.com" } }
+      { name: "Davina Noerfazhira", role: "Staf Ristek", jurusan: "Teknik Komputer", angkatan: "Angkatan 2025", image: "src/assets/dinasvismayakriya/staff release/Ristek/Ristek_Davina Noerfazhira.webp", socials: { instagram: "https://instagram.com" } }
     ],
     programs: ["FOSI", "IT Development", "IT Competition Hub", "HACKTHON", "Techcorner", "Codevora"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Ristek", image: "/vismayakriya/dinasnexus/press release/ristek/rizztek.webp", date: "Periode 2025/2026" },
-      { title: "Hackathon FTI 24 Jam Inovasi Digital", image: "/vismayakriya/dinasnexus/kegiatan/ristek/hackathon.webp", date: "Oktober 2025" },
-      { title: "ITalk Podcast Bincang Teknologi", image: "/vismayakriya/dinasnexus/kegiatan/ristek/italk.webp", date: "Dua Mingguan" },
-      { title: "IT Spectrum Workshop Code & AI", image: "/vismayakriya/dinasnexus/kegiatan/ristek/itspectrum.webp", date: "November 2025" },
-      { title: "CompeteHub Mentoring Lomba IT", image: "/vismayakriya/dinasnexus/kegiatan/ristek/competehub.webp", date: "Januari 2026" }
+      { title: "Foto Press Release Bersama Pengurus & Staf Ristek", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Release RISTEK.webp", date: "Periode 2026" },
     ]
   },
   {
@@ -547,11 +512,7 @@ export const departmentsData = [
     ],
     programs: ["FTI Sosial Aid", "FTI Ramadhan Berbagi Asa (RABA FTI) ", "On This Day", "Social Connect", "Sosgreen FTI", "FTI Lentera Cakrawala (FTI LENCA)", "Bina Desa"],
     galleryImages: [
-      { title: "Foto Bersama Pengurus & Staf Sosmasling", image: "/vismayakriya/dinasnexus/press release/sosmasling/sosmasling.webp", date: "Periode 2025/2026" },
-      { title: "FTI Bina Desa Digitalisasi Nagari", image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/binadesa.webp", date: "September 2025" },
-      { title: "Gerakan Hijau Bersama FTI Tanam Pohon", image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/hijaubersamafti.webp", date: "November 2025" },
-      { title: "Aksi Peduli Kemanusiaan Tanggap Bencana", image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/aksipeduli.webp", date: "Desember 2025" },
-      { title: "Cipta Dunia Edukasi Anak Desa", image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/ciptadunia.webp", date: "Januari 2026" }
+      { title: "Foto Press Release Bersama Pengurus & Staf Sosmasling", image: "/src/assets/dinasvismayakriya/Foto bersama Press Release/Foto Press Release SOSMASLING.webp", date: "Periode 2026" },
     ]
   }
 ];
