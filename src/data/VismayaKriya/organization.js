@@ -159,7 +159,6 @@ export const cabinetInfo = {
   contact: {
     address: "Gedung PKM FTI UNAND, Kampus Limau Manis, Padang, Sumatera Barat 25163",
     email: "bemkmfti.unand@gmail.com",
-    instagram: "https://instagram.com/bemftiunand",
-    
+    instagram: "https://www.instagram.com/bemkmftiunand?jplx=OHEyZ2NyeWxvbTRk",
   }
 };
