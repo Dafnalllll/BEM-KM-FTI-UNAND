@@ -185,7 +185,18 @@ export function ProkerVismayakriya({ initialProkerId, onClearInitialProkerId }) 
                   onClick={() => handleOpenProker(p)}
                 >
                   <div className="proker-thumb-wrap">
-                    <img src={p.image} alt={p.title} className="proker-thumb" loading="lazy" />
+                    {p.image ? (
+                      <img src={p.image} alt={p.title} className="proker-thumb" loading="lazy" />
+                    ) : (
+                      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', background: 'var(--vk-surface-alt)', color: 'var(--vk-primary-dark)' }}>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                          <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>Dokumentasi Segera Hadir</span>
+                      </div>
+                    )}
                     <div className="proker-overlay-badges">
                       <span className={`badge ${getStatusBadgeClass(p.status)}`}>{p.status}</span>
                       <span className="tag-dept" style={{ background: 'rgba(251, 252, 254, 0.94)', color: 'var(--vk-primary-dark)', border: '1px solid var(--vk-border)' }}>{p.category}</span>

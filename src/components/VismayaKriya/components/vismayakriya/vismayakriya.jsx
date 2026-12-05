@@ -409,7 +409,18 @@ export default function Vismayakriya({ initialPath = '/' }) {
                           onClick={() => handleOpenProkerModal(p.id)}
                         >
                           <div className="proker-thumb-wrap">
-                            <img src={p.image} alt={p.title} className="proker-thumb" loading="lazy" />
+                            {p.image ? (
+                              <img src={p.image} alt={p.title} className="proker-thumb" loading="lazy" />
+                            ) : (
+                              <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', background: 'var(--vk-surface-alt)', color: 'var(--vk-primary-dark)' }}>
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                  <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>Dokumentasi Segera Hadir</span>
+                              </div>
+                            )}
                             <div className="proker-overlay-badges">
                               <span className={`badge ${getStatusBadgeClass(p.status)}`}>{p.status}</span>
                               <span className="tag-dept">{p.category}</span>
@@ -467,14 +478,33 @@ export default function Vismayakriya({ initialPath = '/' }) {
                           onClick={() => handleOpenNewsModal(n.id)}
                         >
                           <div style={{ position: 'relative', width: '100%', height: '210px', overflow: 'hidden', background: 'var(--vk-surface-alt)' }}>
-                            <img src={n.thumbnail} alt={n.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform var(--transition-smooth)' }} className="news-thumb" />
-                            <span className="badge" style={{ position: 'absolute', top: '0.85rem', left: '0.85rem', background: 'var(--vk-primary-light)', color: 'var(--vk-primary-dark)', border: '1px solid var(--vk-border)', fontWeight: 600 }}>
-                              {n.category}
-                            </span>
+                            {n.thumbnail ? (
+                              <img src={n.thumbnail} alt={n.title || 'Berita Vismayakriya'} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform var(--transition-smooth)' }} className="news-thumb" />
+                            ) : (
+                              <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', background: 'var(--vk-primary-light)', color: 'var(--vk-primary-dark)' }}>
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                  <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>Informasi Segera Hadir</span>
+                              </div>
+                            )}
+                            {n.category && (
+                              <span className="badge" style={{ position: 'absolute', top: '0.85rem', left: '0.85rem', background: 'var(--vk-primary-light)', color: 'var(--vk-primary-dark)', border: '1px solid var(--vk-border)', fontWeight: 600 }}>
+                                {n.category}
+                              </span>
+                            )}
                           </div>
                           <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                            <div style={{ fontSize: '0.8rem', color: 'var(--vk-primary-dark)', fontWeight: 600, marginBottom: '0.5rem' }}>{n.date} &bull; {n.readTime}</div>
-                            <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '0.65rem', lineHeight: 1.4 }}>{n.title}</h3>
+                            {(n.date || n.readTime) && (
+                              <div style={{ fontSize: '0.8rem', color: 'var(--vk-primary-dark)', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                {[n.date, n.readTime].filter(Boolean).join(' • ')}
+                              </div>
+                            )}
+                            <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--vk-navy)', marginBottom: '0.65rem', lineHeight: 1.4 }}>
+                              {n.title || 'Informasi Terkini'}
+                            </h3>
                             <p style={{ fontSize: '0.875rem', color: 'var(--vk-body-text)', lineHeight: 1.65, marginBottom: '1.25rem', flexGrow: 1, fontWeight: 400 }}>{n.excerpt}</p>
                             <div style={{ color: 'var(--vk-primary-dark)', fontWeight: 600, fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
                               Baca Selengkapnya &rarr;

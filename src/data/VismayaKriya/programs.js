@@ -16,7 +16,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan",
     tags: ["Audkes", "Piket", "SOP", "PAP", "Disiplin"],
-    image: "/vismayakriya/dinasnexus/kegiatan/audkes/soppap.webp",
+    image: "",
     summary: "Menjaga kebersihan dan kerapian sekretariat melalui sistem piket rutin serta penyusunan SOP dan PAP guna menciptakan lingkungan kerja yang nyaman dan teratur.",
     description: "Menjaga kebersihan dan kerapian sekretariat melalui sistem piket rutin serta penyusunan SOP dan PAP guna menciptakan lingkungan kerja yang nyaman dan teratur.",
     objectives: [
@@ -36,7 +36,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan",
     tags: ["Audkes", "Arsip", "Surat", "Inventaris"],
-    image: "/vismayakriya/dinasnexus/kegiatan/audkes/nexusarchive.webp",
+    image: "",
     summary: "Mengelola surat masuk dan surat keluar serta inventaris BEM KM FTI UNAND secara tertib. Program ini juga mencakup pengelolaan seluruh barang inventaris BEM KM FTI UNAND secara rapi dan terdata.",
     description: "Mengelola surat masuk dan surat keluar serta inventaris BEM KM FTI UNAND secara tertib. Program ini juga mencakup pengelolaan seluruh barang inventaris BEM KM FTI UNAND secara rapi dan terdata.",
     objectives: [
@@ -56,7 +56,7 @@ export const programsData = [
     status: "On Progress",
     date: "3x Selama Kepengurusan",
     tags: ["Audkes", "Evaluasi", "Audit", "Kinerja"],
-    image: "/vismayakriya/dinasnexus/kegiatan/audkes/evalpengurus.webp",
+    image: "",
     summary: "Memberikan evaluasi menyeluruh terhadap progress program kerja yang telah terlaksana dari setiap dinas dan biro dalam BEM KM FTI UNAND 2025/2026.",
     description: "Memberikan evaluasi menyeluruh terhadap progress program kerja yang telah terlaksana dari setiap dinas dan biro dalam BEM KM FTI UNAND 2025/2026.",
     objectives: [
@@ -76,7 +76,7 @@ export const programsData = [
     status: "Selesai",
     date: "2x Selama Kepengurusan",
     tags: ["Audkes", "Refreshing", "Kebersamaan", "Soliditas"],
-    image: "/vismayakriya/dinasnexus/kegiatan/audkes/audkes.webp",
+    image: "",
     summary: "Sebagai sarana refreshing sekaligus mempererat kebersamaan dan kedekatan antar seluruh pengurus BEM KM FTI UNAND 2025/2026.",
     description: "Sebagai sarana refreshing sekaligus mempererat kebersamaan dan kedekatan antar seluruh pengurus BEM KM FTI UNAND 2025/2026.",
     objectives: [
@@ -96,7 +96,7 @@ export const programsData = [
     status: "On Progress",
     date: "1x Setiap Bulan",
     tags: ["Audkes", "Apresiasi", "Reward", "Motivasi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/audkes/sotm.webp",
+    image: "",
     summary: "Program apresiasi bulanan bagi pengurus BEM KM FTI UNAND 2025/2026 yang menunjukkan kinerja dan dedikasi terbaik selama masa kepengurusan.",
     description: "Program apresiasi bulanan bagi pengurus BEM KM FTI UNAND 2025/2026 yang menunjukkan kinerja dan dedikasi terbaik selama masa kepengurusan.",
     objectives: [
@@ -116,7 +116,7 @@ export const programsData = [
     status: "Selesai",
     date: "Agustus 2026",
     tags: ["Audkes", "Wawasan", "Organisasi", "Upgrade"],
-    image: "/vismayakriya/dinasnexus/kegiatan/audkes/soppap.webp",
+    image: "",
     summary: "Meningkatkan mutu dan pemahaman organisasi bagi seluruh pengurus BEM KM FTI UNAND 2025/2026, sekaligus membangun kesadaran akan peran dan tanggung jawab.",
     description: "Meningkatkan mutu dan pemahaman organisasi bagi seluruh pengurus BEM KM FTI UNAND 2025/2026, sekaligus membangun kesadaran akan peran dan tanggung jawab dalam kepengurusan.",
     objectives: [
@@ -136,7 +136,7 @@ export const programsData = [
     status: "Belum",
     date: "Di Akhir Kepengurusan",
     tags: ["Audkes", "Perpisahan", "Apresiasi", "Kenangan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/audkes/evalpengurus.webp",
+    image: "",
     summary: "Program penutup kepengurusan sebagai bentuk apresiasi dan kenangan bersama atas dedikasi seluruh pengurus BEM KM FTI UNAND 2025/2026.",
     description: "Program penutup kepengurusan sebagai bentuk apresiasi dan kenangan bersama atas dedikasi seluruh pengurus BEM KM FTI UNAND 2025/2026 selama menjalankan amanah kepengurusan.",
     objectives: [
@@ -156,7 +156,7 @@ export const programsData = [
     status: "Belum",
     date: "Di Akhir Kepengurusan",
     tags: ["Audkes", "Sertifikat", "Penghargaan", "Legalitas"],
-    image: "/vismayakriya/dinasnexus/kegiatan/audkes/nexusarchive.webp",
+    image: "",
     summary: "Program pemberian sertifikat kepada seluruh pengurus aktif BEM KM FTI UNAND 2025/2026 sebagai bukti pengakuan atas kontribusi.",
     description: "Program pemberian sertifikat kepada seluruh pengurus aktif BEM KM FTI UNAND 2025/2026 sebagai bukti pengakuan atas kontribusi dan dedikasi selama masa kepengurusan.",
     objectives: [
@@ -176,7 +176,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan",
     tags: ["Audkes", "Kantin", "Offline", "Layanan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/bistech/warnex.webp",
+    image: "",
     summary: "Kegiatan penjualan kebutuhan KM FTI UNAND secara offline di sekretariat guna memudahkan seluruh KM FTI UNAND dalam memenuhi kebutuhannya.",
     description: "Kegiatan penjualan kebutuhan KM FTI UNAND secara offline di sekretariat guna memudahkan seluruh KM FTI UNAND dalam memenuhi kebutuhannya.",
     objectives: [
@@ -200,7 +200,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan",
     tags: ["KSO", "Seni", "Tari", "Penampilan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/bistech/funtime.webp",
+    image: "",
     summary: "Ruang Kegiatan Seni (RUKES) merupakan program kerja Bidang Kesenian dan Olahraga (KSO) yang menjadi wadah bagi mahasiswa FTI untuk menyalurkan minat seni tari.",
     description: "Ruang Kegiatan Seni (RUKES) merupakan program kerja Bidang Kesenian dan Olahraga (KSO) yang menjadi wadah bagi mahasiswa FTI untuk menyalurkan dan mengembangkan minat serta bakat di bidang seni, khususnya seni tari. Kegiatan ini berfokus pada latihan rutin dan persiapan penampilan untuk mendukung berbagai acara fakultas maupun kegiatan BEM.",
     objectives: [
@@ -220,7 +220,7 @@ export const programsData = [
     status: "On Progress",
     date: "Basket: Setiap Kamis | Futsal: Setiap Rabu",
     tags: ["KSO", "Basket", "Futsal", "Latihan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/bistech/warnex.webp",
+    image: "",
     summary: "Ruang Kegiatan Olahraga merupakan wadah bagi mahasiswa FTI untuk menyalurkan minat di bidang olahraga, khususnya basket dan futsal.",
     description: "Ruang Kegiatan Olahraga merupakan wadah bagi mahasiswa FTI untuk menyalurkan minat di bidang olahraga, khususnya basket dan futsal. Kegiatan ini dilakukan secara rutin, dalam rangka mempersiapkan untuk lomba atau turnamen yang melibatkan perwakilan fakultas.",
     objectives: [
@@ -240,7 +240,7 @@ export const programsData = [
     status: "Belum",
     date: "November 2026",
     tags: ["KSO", "Turnamen", "Futsal", "Basket"],
-    image: "/vismayakriya/dinasnexus/kegiatan/bistech/betechnopreneur.webp",
+    image: "",
     summary: "Turnamen futsal dan basket antar perwakilan angkatan dan jurusan di FTI, yang bertujuan sebagai wadah kompetisi dan kebersamaan antar mahasiswa.",
     description: "Turnamen futsal dan basket antar perwakilan angkatan dan jurusan di FTI, yang bertujuan sebagai wadah kompetisi dan kebersamaan antar mahasiswa.",
     objectives: [
@@ -260,7 +260,7 @@ export const programsData = [
     status: "On Progress",
     date: "2 bulan sekali (Juni, Agustus, Oktober, November)",
     tags: ["KSO", "Olahraga", "Sehat", "Kebersamaan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/bistech/graduationneeds.webp",
+    image: "",
     summary: "FTI sport merupakan kegiatan olahraga yang diselenggarakan untuk mahasiswa BEM FTI sebagai sarana menyalurkan minat dan bakat di bidang olahraga.",
     description: "FTI sport merupakan kegiatan olahraga yang diselenggarakan untuk mahasiswa BEM FTI sebagai sarana menyalurkan minat dan bakat di bidang olahraga. Kegiatan ini juga bertujuan untuk mempererat hubungan antara anggota BEM KM FTI melalui aktivitas yang sehat dan kebersamaan.",
     objectives: [
@@ -286,7 +286,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Masa Kepengurusan",
     tags: ["Adkesma", "Database", "Survei", "UKT"],
-    image: "/vismayakriya/dinasnexus/kegiatan/adkesma/sahabatfti.webp",
+    image: "",
     summary: "Sebagai media layanan dalam menampung data (permasalahan UKT, KIP-K, Magang dan beasiswa ) mahasiswa FTI).",
     description: "Sebagai media layanan dalam menampung data (permasalahan UKT, KIP-K, Magang dan beasiswa ) mahasiswa FTI).",
     objectives: [
@@ -306,7 +306,7 @@ export const programsData = [
     status: "On Progress",
     date: "Juni & Oktober",
     tags: ["Adkesma", "Seminar", "Beasiswa", "Magang"],
-    image: "/vismayakriya/dinasnexus/kegiatan/adkesma/advotalk.webp",
+    image: "",
     summary: "Kegiatan seminar yang dilakukan untuk mahasiswa FTI terkait persiapan mengikuti program beasiswa dan seminar prospek kerja lulusan FTI.",
     description: "Kegiatan seminar yang dilakukan untuk mahasiswa FTI terkait persiapan mengikuti program beasiswa dan seminar terkait prospek kerja lulusan FTI serta menyebar informasi seminar seputar kemahasiswaan.",
     objectives: [
@@ -326,7 +326,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Masa Kepengurusan.",
     tags: ["Adkesma", "Beasiswa", "Magang", "Info"],
-    image: "/vismayakriya/dinasnexus/kegiatan/adkesma/interscholar.webp",
+    image: "",
     summary: "Membagikan dan mensosialisasikan Info-info terkait beasiswa dan magang baik dari dalam maupun luar universitas, negeri maupun swasta.",
     description: "Membagikan dan mensosialisasikan Info-info terkait beasiswa dan magang baik dari dalam maupun luar universitas, negeri maupun swasta.",
     objectives: [
@@ -346,7 +346,7 @@ export const programsData = [
     status: "On Progress",
     date: "H-5 UTS/UAS",
     tags: ["Adkesma", "Bank Soal", "E-Book", "Materi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/adkesma/mabacare.webp",
+    image: "",
     summary: "Sebagai sarana penyimpanan soal-soal ujian, e-book, cheatsheet, dan materi untuk membantu mahasiswa FTI dalam perkuliahan.",
     description: "Sebagai sarana penyimpanan soal-soal ujian, e-book, cheatsheet, dan materi untuk membantu mahasiswa FTI dalam perkuliahan.",
     objectives: [
@@ -366,7 +366,7 @@ export const programsData = [
     status: "Selesai",
     date: "Selama Kepengurusan",
     tags: ["Adkesma", "Advokasi", "Keluh Kesah", "Aspirasi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/adkesma/sahabatfti.webp",
+    image: "",
     summary: "Sebagai layanan untuk mahasiswa FTI bisa menyampaikan permasalahan atau keluh kesah yang menghambat perkuliahan.",
     description: "Sebagai layanan untuk mahasiswa FTI bisa menyampaikan permasalahan atau keluh kesah yang menghambat perkuliahan.",
     objectives: [
@@ -386,7 +386,7 @@ export const programsData = [
     status: "Selesai",
     date: "Minggu ke 1 April s/d Minggu ke 1 September",
     tags: ["Adkesma", "Maba", "Pendataan", "Edukasi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/adkesma/mabacare.webp",
+    image: "",
     summary: "Sebagai media layanan dengan melakukan pendataan mahasiswa baru dan memberikan bantuan serta edukasi mengenai hal-hal yang berkaitan dengan FTI.",
     description: "Sebagai media layanan dengan melakukan pendataan mahasiswa baru dan memberikan bantuan serta edukasi mengenai hal-hal yang berkaitan dengan Fakultas Teknologi Informasi kepada mahasiswa baru",
     objectives: [
@@ -406,7 +406,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Masa Kepengurusan",
     tags: ["Adkesma", "Advotalk", "Audiensi", "Akademik"],
-    image: "/vismayakriya/dinasnexus/kegiatan/adkesma/advotalk.webp",
+    image: "",
     summary: "Sarana advokasi permasalahan mahasiswa dan audiensi terkait informasi-informasi akademik yang akan disampaikan kepada mahasiswa FTI.",
     description: "Sarana advokasi permasalahan mahasiswa dan audiensi terkait informasi-informasi akademik yang akan disampaikan kepada mahasiswa Teknologi Informasi.",
     objectives: [
@@ -426,7 +426,7 @@ export const programsData = [
     status: "On Progress",
     date: "1x Dalam Masa Kepengurusan (Mendekati Pembayaran UKT)",
     tags: ["Adkesma", "UKT", "Donasi", "Sumbangan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/adkesma/sahabatfti.webp",
+    image: "",
     summary: "Sebagai sarana untuk menyalurkan sumbangan untuk mahasiswa yang terkendala UKT",
     description: "Sebagai sarana untuk menyalurkan sumbangan untuk mahasiswa yang terkendala UKT",
     objectives: [
@@ -450,7 +450,7 @@ export const programsData = [
     status: "On Progress",
     date: "April 2026 - September 2026",
     tags: ["Eksternal", "Diplomasi", "BEM Visit", "Silaturahmi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/eksternal/bemvisit.webp",
+    image: "",
     summary: "Memperkenalkan FTI serta menjalin silaturahmi dengan BEM KM Fakultas lain maupun organisasi, baik di lingkungan UNAND maupun di luar UNAND",
     description: "Memperkenalkan FTI serta menjalin silaturahmi dengan BEM KM Fakultas lain maupun organisasi, baik di lingkungan UNAND maupun di luar UNAND",
     objectives: [
@@ -470,7 +470,7 @@ export const programsData = [
     status: "Akan Datang",
     date: "Agustus-September 2026",
     tags: ["Eksternal", "SMA", "Promosi", "Jurusan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/eksternal/youthimpact.webp",
+    image: "",
     summary: "Memperkenalkan FTI kepada siswa sekolah dari akademis sampai non-akademis dan Memotivasi siswa untuk mau melanjutkan pendidikan ke jenjang berikutnya.",
     description: "Memperkenalkan FTI kepada siswa sekolah dari akademis sampai non-akademis dan Memotivasi siswa untuk mau melanjutkan pendidikan ke jenjang berikutnya.",
     objectives: [
@@ -490,7 +490,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama periode kepengurusan.",
     tags: ["Eksternal", "Media Partner", "Kerjasama", "Partnership"],
-    image: "/vismayakriya/dinasnexus/kegiatan/eksternal/technofest.webp",
+    image: "",
     summary: "Media partner merupakan kegiatan yang mempromosikan suatu kegiatan yang diadakan oleh FTI dan lembaga lain sebagai bentuk kerjasama.",
     description: "Media partner merupakan kegiatan yang mempromosikan suatu kegiatan yang diadakan oleh FTI dan lembaga lain sebagai bentuk kerjasama sesuai dengan kesepakatan yang di buat serta mencari mitra kerjasama (partnership) untuk mendapatkan keuntungan bagi BEM KM FTI",
     objectives: [
@@ -510,7 +510,7 @@ export const programsData = [
     status: "Akan Datang",
     date: "Oktober 2026",
     tags: ["Eksternal", "Alumni", "IKA FTI", "Dunia Kerja"],
-    image: "/vismayakriya/dinasnexus/kegiatan/eksternal/alumniinsight.webp",
+    image: "",
     summary: "Menjalin tali silaturahmi bersama alumni serta mendapat insight baru mengenai dunia kerja/ kehidupan setelah menamatkan perkuliahan.",
     description: "Menjalin tali silaturahmi bersama alumni serta mendapat insight baru mengenai dunia kerja/ kehidupan setelah menamatkan perkuliahan.",
     objectives: [
@@ -530,7 +530,7 @@ export const programsData = [
     status: "Akan Datang",
     date: "Oktober 2026",
     tags: ["Eksternal", "Industri", "Perusahaan", "Rekrutmen"],
-    image: "/vismayakriya/dinasnexus/kegiatan/eksternal/bemvisit.webp",
+    image: "",
     summary: "Memperkenalkan FTI serta menjalin silaturahmi dan kerjasama serta mendapat gambaran mengenai perusahaan, budaya kerja perusahaan dan rekrutmen karyawan.",
     description: "Memperkenalkan FTI serta menjalin silaturahmi dan kerjasama serta mendapat gambaran mengenai perusahaan, budaya kerja perusahaan dan rekrutmen karyawan terutama untuk lulusan FTI.",
     objectives: [
@@ -550,7 +550,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama masa kepengurusan.",
     tags: ["Eksternal", "Delegasi", "Representasi", "Undangan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/eksternal/youthimpact.webp",
+    image: "",
     summary: "Mewakili serta memenuhi undangan dari pihak eksternal, seperti organisasi mahasiswa, instansi, maupun lembaga lainnya.",
     description: "Mewakili serta memenuhi undangan dari pihak eksternal, seperti organisasi mahasiswa, instansi, maupun lembaga lainnya, sebagai bentuk representasi BEM untuk menjalin komunikasi, memperluas relasi, serta menjaga citra FTI di lingkungan eksternal.",
     objectives: [
@@ -574,7 +574,7 @@ export const programsData = [
     status: "Selesai",
     date: "14 & 17 Agustus 2026",
     tags: ["Internal", "Bakti", "Maba", "Orientasi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/internal/bakti.webp",
+    image: "",
     summary: "Kegiatan untuk memperkenalkan hal terkait kemahasiswaan, organisasi, maupun lingkungan belajar di Fakultas Teknologi Informasi kepada mahasiswa baru.",
     description: "Kegiatan untuk memperkenalkan hal terkait kemahasiswaan, organisasi, maupun lingkungan belajar di Fakultas Teknologi Informasi kepada mahasiswa baru.",
     objectives: [
@@ -594,7 +594,7 @@ export const programsData = [
     status: "On Progress",
     date: "VisGo 1: 9 September 2026",
     tags: ["Internal", "VisGo", "Goro", "PKM"],
-    image: "/vismayakriya/dinasnexus/kegiatan/internal/bakti.webp",
+    image: "",
     summary: "Melaksanakan kegiatan gotong royong dalam menjaga PKM yang dilaksanakan bersama oleh lembaga-lembaga di lingkungan FTI.",
     description: "Melaksanakan kegiatan gotong royong dalam menjaga PKM yang dilaksanakan bersama oleh lembaga-lembaga di lingkungan FTI. Kegiatan ini dilakukan melalui pembersihan PKM secara bersama-sama sebagai bentuk kerja bersama dalam merawat ruang kegiatan mahasiswa.",
     objectives: [
@@ -614,7 +614,7 @@ export const programsData = [
     status: "On Progress",
     date: "Wisuda II - V Selama masa Kepengurusan",
     tags: ["Internal", "Parade", "Wisuda", "Kebersamaan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/internal/FTI Parade.webp",
+    image: "",
     summary: "Kegiatan arak-arak dengan menggabungkan ketiga himpunan dan membawa nama FTI untuk menyambut wisudawan FTI.",
     description: "Kegiatan arak-arak dengan menggabungkan ketiga himpunan dan membawa nama FTI untuk menyambut wisudawan FTI sekaligus menjadi sarana mempererat rasa kebersamaan antar KM FTI.",
     objectives: [
@@ -634,7 +634,7 @@ export const programsData = [
     status: "Selesai",
     date: "InKor 1: Kamis, 23 April 2026 | InKor 2: Kamis, 20 Agustus 2026",
     tags: ["Internal", "InKor", "Ormawa", "Diskusi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/internal/temukoordinasi.webp",
+    image: "",
     summary: "Sebuah forum yang mewadahi ORMAWA di FTI untuk berdiskusi dan berkoordinasi terkait isu, saran, rencana terkait permasalahan yang ada di lingkungan FTI.",
     description: "Sebuah forum yang mewadahi ORMAWA di FTI untuk berdiskusi dan berkoordinasi terkait isu, saran, rencana terkait permasalahan yang ada di lingkungan FTI.",
     objectives: [
@@ -654,7 +654,7 @@ export const programsData = [
     status: "On Progress",
     date: "Awal setiap bulan selama masa kepengurusan",
     tags: ["Internal", "Kalender", "Agenda", "Medsos"],
-    image: "/vismayakriya/dinasnexus/kegiatan/internal/temukoordinasi.webp",
+    image: "",
     summary: "Penyusunan dan pendataan kegiatan ormawa dalam bentuk kalender bulanan yang dipublikasikan pada sosial media BEM KM FTI.",
     description: "Penyusunan dan pendataan kegiatan ormawa dalam bentuk kalender bulanan. Kalender ini akan dipublikasikan pada sosial media BEM KM FTI dan berfungsi sebagai media informasi terkait jadwal kegiatan ormawa serta mudah diakses oleh KM FTI.",
     objectives: [
@@ -674,7 +674,7 @@ export const programsData = [
     status: "On Progress",
     date: "Wisuda II-V selama kepengurusan.",
     tags: ["Internal", "Wisuda", "Selempang", "Medali"],
-    image: "/vismayakriya/dinasnexus/kegiatan/bistech/graduationneeds.webp",
+    image: "",
     summary: "Kegiatan yang dilakukan untuk penyediaan barang berupa pembelian selempang dan medali untuk wisudawan/ti FTI.",
     description: "Kegiatan yang dilakukan untuk penyediaan barang berupa pembelian salempang dan medali untuk wisudawan/ti FTI dengan tujuan memudahkan wisudawan/ti mempersiapkan acara wisudanya.",
     objectives: [
@@ -694,7 +694,7 @@ export const programsData = [
     status: "On Progress",
     date: "SaMawa 1: 31 Agustus 2026 | SaMawa 2: 10 September 2026",
     tags: ["Internal", "SaMawa", "Hima", "UKM"],
-    image: "/vismayakriya/dinasnexus/kegiatan/internal/jelajahlembaga.webp",
+    image: "",
     summary: "Kegiatan kunjungan BEM KM FTI ke HIMA dan UKMF di lingkungan FTI untuk mengenal struktur organisasi serta program kerja.",
     description: "Kegiatan kunjungan BEM KM FTI ke HIMA dan UKMF di lingkungan FTI untuk mengenal struktur organisasi serta program kerja yang dijalankan, sekaligus sebagai sarana menjalin silaturahmi dan mempererat hubungan antar lembaga di FTI.",
     objectives: [
@@ -718,7 +718,7 @@ export const programsData = [
     status: "Selesai",
     date: "April - November 2026",
     tags: ["Kastrat", "FGD", "Diskusi", "Isu Kampus"],
-    image: "/vismayakriya/dinasnexus/kegiatan/kastrat/diskusistrategis.webp",
+    image: "",
     summary: "Diskusi Strategis adalah wadah diskusi yang menggunakan metode Focus Group Discussion (FGD) untuk mengawal berbagai isu yang sedang terjadi.",
     description: "Diskusi Strategis adalah wadah diskusi yang menggunakan metode Focus Group Discussion (FGD) untuk mengawal berbagai isu yang sedang terjadi. Kegiatan ini mencakup diskusi internal melalui BBK (Berpikir Bersama Kastrat), diskusi terbuka bersama warga BEM KM dan Pejabat FTI melalui NOSTALGIA, serta kolaborasi eksternal bersama BEM KM UNAND melalui NOTIS.",
     objectives: [
@@ -738,7 +738,7 @@ export const programsData = [
     status: "On Progress",
     date: "Ketika terdapat isu-isu di lingkungan universitas maupun negara",
     tags: ["Kastrat", "KPK", "Kertas Putih", "Artikel"],
-    image: "/vismayakriya/dinasnexus/kegiatan/kastrat/kpk.webp",
+    image: "",
     summary: "KPK atau Kertas Putih Kastrat berfokus pada pengawasan penuh dan pemantauan secara real-time terhadap tokoh atau permasalahan penting.",
     description: "KPK atau Kertas Putih Kastrat berfokus pada pengawasan penuh dan pemantauan secara real-time terhadap tokoh atau permasalahan penting yang memiliki indikasi untuk masuk dalam daftar putih Kastrat. Hasil dari kegiatan ini berupa catatan penting dalam bentuk artikel yang dipublikasikan secara daring melalui Instagram.",
     objectives: [
@@ -759,7 +759,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Periode kepengurusan",
     tags: ["Kastrat", "Kasthink", "Kastalk", "Podcast"],
-    image: "/vismayakriya/dinasnexus/kegiatan/kastrat/kajian.webp",
+    image: "",
     summary: "Kajian Strategis bertujuan untuk menumbuhkan pemahaman dan kepedulian terhadap isu politik serta teknologi informasi melalui KASTHINK & KASTALK.",
     description: "Kajian Strategis bertujuan untuk menumbuhkan pemahaman dan kepedulian terhadap isu politik serta teknologi informasi di kalangan mahasiswa dan masyarakat umum melalui media digital (KASTHINK & KASTALK).",
     objectives: [
@@ -780,7 +780,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Periode kepengurusan",
     tags: ["Kastrat", "Skenario", "Sejarah", "Teknologi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/kastrat/kajian.webp",
+    image: "",
     summary: "Kastrat Hypothetica merupakan program yang menelaah berbagai skenario alternatif dari peristiwa faktual untuk menganalisis dampak.",
     description: "Kastrat Hypothetica merupakan program yang menelaah berbagai skenario alternatif dari peristiwa faktual untuk menganalisis dampak yang mungkin terjadi jika isu tersebut mengambil arah yang berbeda.",
     objectives: [
@@ -801,7 +801,7 @@ export const programsData = [
     status: "On Progress",
     date: "September - November",
     tags: ["Kastrat", "Restart", "Academy", "Simulasi Demo"],
-    image: "/vismayakriya/dinasnexus/kegiatan/kastrat/diskusistrategis.webp",
+    image: "",
     summary: "RESTART adalah kegiatan pelatihan intensif yang bertujuan memicu semangat literasi, sikap kritis, dan kepedulian mahasiswa FTI terhadap isu strategis.",
     description: "RESTART adalah kegiatan pelatihan intensif yang bertujuan memicu semangat literasi, sikap kritis, dan kepedulian mahasiswa FTI terhadap isu-isu strategis. Program ini terdiri dari Kastrat Academy dan Sospol Day (Simulasi demo).",
     objectives: [
@@ -821,7 +821,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama periode kepengurusan",
     tags: ["Kastrat", "Women Care", "Gender", "Ruang Aman"],
-    image: "/vismayakriya/dinasnexus/kegiatan/kastrat/womencare.webp",
+    image: "",
     summary: "Program ini difokuskan untuk meningkatkan kesadaran terkait isu perempuan sekaligus menciptakan ruang aman yang inklusif di lingkungan FTI.",
     description: "Program ini difokuskan untuk meningkatkan kesadaran terkait isu perempuan sekaligus menciptakan ruang aman yang inklusif di lingkungan FTI. Kegiatannya meliputi Women Care Center, Women’s Corner, dan Women Speak.",
     objectives: [
@@ -845,7 +845,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama periode kepengurusan",
     tags: ["Medinkraf", "Dokumentasi", "Foto", "Video"],
-    image: "/vismayakriya/dinasnexus/kegiatan/medin/creativestudio.webp",
+    image: "",
     summary: "Mendokumentasikan seluruh kegiatan fakultas atau BEM KM FTI yang telah terkoordinasi dengan Dinas Medinkraf.",
     description: "Mendokumentasikan seluruh kegiatan fakultas atau BEM KM FTI yang telah terkoordinasi dengan Dinas Medinkraf, baik acara formal maupun nonformal, dalam bentuk foto dan video, untuk diarsipkan secara rapi.",
     objectives: [
@@ -865,7 +865,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama periode kepengurusan",
     tags: ["Medinkraf", "Lensa", "Recap", "Buku Tahunan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/medin/jendelafti.webp",
+    image: "",
     summary: "Mempublikasikan informasi terkait kegiatan atau program dari dinas BEM KM FTI melalui konten kreatif foto/video & buku tahunan.",
     description: "Mempublikasikan informasi terkait kegiatan atau program dari dinas BEM KM FTI melalui konten kreatif berupa foto, video, dan video perkenalan, sekaligus menyajikan rangkuman kegiatan serta membuat buku tahunan pengurus.",
     objectives: [
@@ -885,7 +885,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama periode kepengurusan",
     tags: ["Medinkraf", "Desain", "Visual", "Branding"],
-    image: "/vismayakriya/dinasnexus/kegiatan/medin/creativestudio.webp",
+    image: "",
     summary: "Membuat desain visual sebagai sarana komunikasi dan penyebaran informasi kegiatan BEM KM FTI.",
     description: "Membuat desain visual sebagai sarana komunikasi dan penyebaran informasi kegiatan BEM KM FTI, serta mendukung kebutuhan desain kabinet Vismayakriya selama periode kepengurusan.",
     objectives: [
@@ -905,7 +905,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama periode kepengurusan",
     tags: ["Medinkraf", "Medsos", "Instagram", "YouTube"],
-    image: "/vismayakriya/dinasnexus/kegiatan/medin/activemedia.webp",
+    image: "",
     summary: "Mengelola platform media informasi milik BEM KM FTI agar dapat menjadi pusat informasi yang interaktif, terstruktur, dan relevan.",
     description: "Mengelola platform media informasi milik BEM KM FTI agar dapat menjadi pusat informasi yang interaktif, terstruktur, dan relevan bagi KM FTI serta lembaga internal fakultas.",
     objectives: [
@@ -925,7 +925,7 @@ export const programsData = [
     status: "Belum",
     date: "Minimal 1 kali dalam kepengurusan",
     tags: ["Medinkraf", "Connect", "Kolaborasi", "Kominfo"],
-    image: "/vismayakriya/dinasnexus/kegiatan/medin/mediaconnect.webp",
+    image: "",
     summary: "Melakukan kunjungan dan menjalin kolaborasi publikasi dengan Dinas/Kementerian Media dari BEM fakultas lain.",
     description: "Melakukan kunjungan dan menjalin kolaborasi publikasi dengan Dinas/Kementerian Media dari BEM fakultas lain untuk memperluas jejaring informasi BEM KM FTI.",
     objectives: [
@@ -945,7 +945,7 @@ export const programsData = [
     status: "On Progress",
     date: "Awal periode kepengurusan BEM KM FTI Kabinet Vismayakriya.",
     tags: ["Medinkraf", "VisID", "Baker", "ID Card"],
-    image: "/vismayakriya/dinasnexus/kegiatan/medin/creativestudio.webp",
+    image: "",
     summary: "Melakukan pengadaan identitas visual resmi pengurus BEM KM FTI Kabinet Vismayakriya (Baju kerja, ID card, lanyard).",
     description: "Melakukan pengadaan identitas visual resmi pengurus BEM KM FTI Kabinet Vismayakriya. Mulai dari proses perancangan desain baju kerja, ID card, dan lanyard, hingga pencarian vendor konveksi dan pendataan pengurus.",
     objectives: [
@@ -965,7 +965,7 @@ export const programsData = [
     status: "Selesai",
     date: "Selama periode kepengurusan",
     tags: ["Medinkraf", "Merch", "Stiker", "Souvenir"],
-    image: "/vismayakriya/dinasnexus/kegiatan/bistech/warnex.webp",
+    image: "",
     summary: "Membuat desain serta menyediakan merchandise berupa gelang, stiker, gantungan kunci, pin, tumblr, gift box, dan lainnya.",
     description: "Membuat desain serta menyediakan merchandise berupa gelang, stiker, gantungan kunci, pin, tumblr, gift box, dan lainnya.",
     objectives: [
@@ -989,7 +989,7 @@ export const programsData = [
     status: "On Progress",
     date: "September - November 2026",
     tags: ["PSDM", "VisMud", "Magang", "Kaderisasi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/psdm/nexmud.webp",
+    image: "",
     summary: "Sekolah kepemimpinan untuk mahasiswa baru FTI agar bisa merasakan kehidupan berorganisasi di BEM KM FTI.",
     description: "Sekolah kepemimpinan untuk mahasiswa baru FTI agar bisa merasakan kehidupan berorganisasi di BEM KM FTI, dimana didalamnya terdapat serangkaian kegiatan: Pemberian materi, Simulasi, FGD serta magang di dinas masing-masing.",
     objectives: [
@@ -1010,7 +1010,7 @@ export const programsData = [
     status: "Selesai",
     date: "Pembentukan Panitia: April–Mei 2026 | Pelaksanaan: September 2026",
     tags: ["PSDM", "LKMMTD", "Manajerial", "Kepemimpinan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/psdm/lkmmtd.webp",
+    image: "",
     summary: "Merupakan sebuah kegiatan untuk memberikan pembekalan dalam memahami prinsip-prinsip berorganisasi dan kepemimpinan.",
     description: "Merupakan sebuah kegiatan untuk memberikan pembekalan dalam memahami prinsip-prinsip berorganisasi dan kepemimpinan, serta terampil dalam menyelenggarakan kegiatan kemahasiswaan secara sistematis.",
     objectives: [
@@ -1031,7 +1031,7 @@ export const programsData = [
     status: "Belum",
     date: "September-Oktober 2026",
     tags: ["PSDM", "VisEdu", "Karir", "Beasiswa", "Collab"],
-    image: "/vismayakriya/dinasnexus/kegiatan/psdm/lkmmtd.webp",
+    image: "",
     summary: "VisEdu adalah program pengembangan kapasitas strategis integrasi 3 dinas: PSDM, Adkesma, dan Eksternal.",
     description: "Vismaya Education (VisEdu) adalah program pengembangan kapasitas strategis yang dirancang melalui integrasi fungsi tiga dinas: PSDM, Adkesma, dan Eksternal berbentuk rangkaian pelatihan intensif persiapan karir industri dan studi pasca-sarjana (S2).",
     objectives: [
@@ -1052,7 +1052,7 @@ export const programsData = [
     status: "Belum",
     date: "Pendataan: Sept 2026 | Seleksi: Okt 2026 | Pengumuman: Okt 2026 (Dies Natalis)",
     tags: ["PSDM", "FTIAA", "Award", "Prestasi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/psdm/wisudabak.webp",
+    image: "",
     summary: "Program penghargaan kepada mahasiswa FTI yang telah meraih prestasi, berupa sertifikat, hadiah, dan apresiasi publik.",
     description: "Program penghargaan kepada mahasiswa FTI yang telah meraih prestasi, berupa pemberian sertifikat, hadiah, dan apresiasi publik melalui media sosial BEM KM FTI UNAND kepada 5 pemenang dari 5 kategori.",
     objectives: [
@@ -1073,7 +1073,7 @@ export const programsData = [
     status: "On Progress",
     date: "Pada setiap periode wisuda FTI tahun 2026",
     tags: ["PSDM", "BAK", "Bintang Aktivis", "Wisuda"],
-    image: "/vismayakriya/dinasnexus/kegiatan/psdm/wisudabak.webp",
+    image: "",
     summary: "Pemberian penghargaan kepada mahasiswa yang telah mengabdikan diri di bidang organisasi kampus.",
     description: "Pemberian penghargaan kepada mahasiswa yang telah mengabdikan diri di bidang organisasi kampus melalui seleksi nama-nama calon bintang aktivis berdasarkan azas keterwakilan dari individu mahasiswa ataupun UKM.",
     objectives: [
@@ -1098,7 +1098,7 @@ export const programsData = [
     status: "On Progress",
     date: "Bulan Mei – November",
     tags: ["Ristek", "FOSI", "OpenSource", "GitHub"],
-    image: "/vismayakriya/dinasnexus/kegiatan/ristek/itspectrum.webp",
+    image: "",
     summary: "FTI Open Source Initiative (FOSI) adalah gerakan kolaborasi digital internal BEM KM FTI untuk membangun sistem/aplikasi sederhana.",
     description: "FTI Open Source Initiative (FOSI) adalah sebuah gerakan kolaborasi digital di internal BEM KM FTI yang bertujuan untuk membangun berbagai sistem atau aplikasi sederhana untuk mempermudah pekerjaan setiap dinas.",
     objectives: [
@@ -1118,7 +1118,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan",
     tags: ["Ristek", "Website", "Portal", "Digitalisasi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/ristek/hackathon.webp",
+    image: "",
     summary: "Pengembangan dan pengelolaan website resmi BEM KM FTI sebagai pusat informasi digital yang informatif.",
     description: "Pengembangan dan pengelolaan website resmi BEM KM FTI sebagai pusat informasi digital yang informatif dan mudah diakses oleh mahasiswa. Website ini akan menjadi media utama dalam menyampaikan informasi kegiatan dan transparansi kinerja.",
     objectives: [
@@ -1139,7 +1139,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama kepengurusan",
     tags: ["Ristek", "Lomba", "IT", "Kompetisi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/ristek/competehub.webp",
+    image: "",
     summary: "IT Competition Hub merupakan program kerja yang berfokus pada penyampaian informasi mengenai berbagai lomba di bidang teknologi informasi.",
     description: "IT Competition Hub merupakan program kerja yang berfokus pada penyampaian informasi mengenai berbagai lomba di bidang teknologi informasi kepada mahasiswa FTI (Programming, Hackathon, UI/UX, Data Science, Cyber Security, Web/Mobile App).",
     objectives: [
@@ -1160,7 +1160,7 @@ export const programsData = [
     status: "Belum",
     date: "Menyesuaikan Dies Natalis",
     tags: ["Ristek", "Hackathon", "Coding", "Developer"],
-    image: "/vismayakriya/dinasnexus/kegiatan/ristek/hackathon.webp",
+    image: "",
     summary: "Sebuah acara atau kompetisi yang melibatkan programmer, pengembang perangkat lunak, dan desainer teknologi.",
     description: "Sebuah acara atau kompetisi yang melibatkan para programmer, pengembang perangkat lunak, desainer, dan individu lain yang memiliki keahlian terkait teknologi untuk bekerja sama dalam tim.",
     objectives: [
@@ -1181,7 +1181,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan",
     tags: ["Ristek", "Techcorner", "Riset", "Konten IT"],
-    image: "/vismayakriya/dinasnexus/kegiatan/ristek/italk.webp",
+    image: "",
     summary: "Techcorner hadir sebagai program kerja publikasi riset populer yang mengulas isu teknologi terkini secara kritis.",
     description: "Techcorner hadir sebagai program kerja publikasi riset populer yang mengulas isu teknologi terkini secara kritis, informatif, dan bertanggung jawab dalam bentuk konten instagram.",
     objectives: [
@@ -1202,7 +1202,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan, 4 kali pertemuan",
     tags: ["Ristek", "Codevora", "Workshop", "HTML", "CSS", "JS"],
-    image: "/vismayakriya/dinasnexus/kegiatan/ristek/itspectrum.webp",
+    image: "",
     summary: "Codevora adalah program kerja dari Dinas Ristek yang bertujuan memberikan wadah belajar pengembangan web secara praktik.",
     description: "Codevora adalah program kerja dari Dinas Ristek yang bertujuan untuk memberikan wadah bagi mahasiswa FTI dalam mempelajari proses pengembangan web secara langsung melalui kegiatan praktik (HTML, CSS, JavaScript).",
     objectives: [
@@ -1227,7 +1227,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan | Jumat Berkah: 12 Juni, 21 Agustus, 2 Oktober 2026",
     tags: ["Sosmasling", "Donasi", "Jumat Berkah", "Sosial"],
-    image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/aksipeduli.webp",
+    image: "",
     summary: "FTI Social Aid adalah program kerja yang bertujuan meningkatkan kepedulian sosial mahasiswa FTI dalam merespons duka dan musibah.",
     description: "FTI Social Aid adalah program kerja yang bertujuan meningkatkan kepedulian sosial mahasiswa FTI dalam merespons duka dan musibah, serta menjadi wadah untuk saling membantu dan berempati.",
     objectives: [
@@ -1247,7 +1247,7 @@ export const programsData = [
     status: "Sukses",
     date: "Rabu, 11 Maret 2026",
     tags: ["Sosmasling", "RABA", "Ramadhan", "Takjil"],
-    image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/ciptadunia.webp",
+    image: "",
     summary: "Ramadhan Berbagi Asa merupakan program sosial yang dilaksanakan pada bulan Ramadhan sebagai bentuk kepedulian mahasiswa FTI.",
     description: "Ramadhan Berbagi Asa merupakan program sosial yang dilaksanakan pada bulan Ramadhan sebagai bentuk kepedulian mahasiswa FTI melalui penyaluran bantuan kepada masyarakat.",
     objectives: [
@@ -1267,7 +1267,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan",
     tags: ["Sosmasling", "Hari Besar", "Lingkungan", "Edukasi"],
-    image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/hijaubersamafti.webp",
+    image: "",
     summary: "Meningkatkan kesadaran mahasiswa terhadap isu sosial dan lingkungan melalui konten edukatif di media sosial BEM KM FTI.",
     description: "Meningkatkan kesadaran mahasiswa terhadap isu sosial dan lingkungan melalui konten edukatif di media sosial BEM KM FTI, sehingga menumbuhkan kepedulian dan kepekaan terhadap lingkungan sekitar.",
     objectives: [
@@ -1287,7 +1287,7 @@ export const programsData = [
     status: "On Progress",
     date: "Selama Kepengurusan",
     tags: ["Sosmasling", "Connect", "Kolaborasi", "Komunitas"],
-    image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/binadesa.webp",
+    image: "",
     summary: "Program ini menjadi penghubung Sosmasling FTI dengan pihak internal dan eksternal untuk memperluas kerja sama.",
     description: "Program ini menjadi penghubung Sosmasling FTI dengan pihak internal dan eksternal untuk memperluas kerja sama serta memperkuat peran BEM dalam kontribusi sosial.",
     objectives: [
@@ -1307,7 +1307,7 @@ export const programsData = [
     status: "Sukses",
     date: "30 Mei 2026",
     tags: ["Sosmasling", "Mangrove", "Bersih Pantai", "Lingkungan"],
-    image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/hijaubersamafti.webp",
+    image: "",
     summary: "Program yang berfokus pada kepedulian dan aksi nyata dalam pelestarian lingkungan pantai dan mangrove.",
     description: "Program yang berfokus pada kepedulian dan aksi nyata dalam pelestarian lingkungan, dengan tujuan meningkatkan kesadaran mahasiswa dan masyarakat untuk menjaga kebersihan serta keberlanjutan lingkungan.",
     objectives: [
@@ -1327,7 +1327,7 @@ export const programsData = [
     status: "On Progress",
     date: "Akhir Agustus s/d Awal September",
     tags: ["Sosmasling", "Lenca", "Pendidikan", "SD"],
-    image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/ciptadunia.webp",
+    image: "",
     summary: "Program kerja di bidang pendidikan, khususnya teknologi, yang berfokus pada pengajaran anak SD.",
     description: "Program kerja di bidang pendidikan, khususnya teknologi, yang berfokus pada pengajaran anak SD untuk meningkatkan minat belajar, pemahaman dasar, serta membangun karakter melalui pembelajaran yang interaktif.",
     objectives: [
@@ -1347,7 +1347,7 @@ export const programsData = [
     status: "Belum (Masih Dalam Perancangan)",
     date: "7-8, 14-15, 21-22, 28-29 November 2026",
     tags: ["Sosmasling", "Bina Desa", "Pengabdian", "IT Desa"],
-    image: "/vismayakriya/dinasnexus/kegiatan/sosmasling/binadesa.webp",
+    image: "",
     summary: "Program ini direncanakan sebagai salah satu perwujudan Tri Dharma perguruan tinggi, yaitu pengabdian kepada masyarakat.",
     description: "Program ini direncanakan sebagai salah satu perwujudan Tri Dharma perguruan tinggi, yaitu pengabdian kepada masyarakat. Program berfokus pada bidang IT, Pendidikan dan Pemberdayaan Masyarakat.",
     objectives: [

@@ -146,7 +146,7 @@ export const api = {
         status: 'On Progress',
         date: 'Sepanjang Periode',
         tags: ['Vismayakriya', 'BEM FTI', 'Sinergi'],
-        image: '/vismayakriya/dinasnexus/kegiatan/pelantikan.webp',
+        image: '',
         summary: `Program kerja unggulan ${idOrTitle} yang diselenggarakan oleh BEM KM FTI Kabinet Vismayakriya.`,
         description: `Program kerja ${idOrTitle} merupakan salah satu inisiatif strategis BEM KM FTI Kabinet Vismayakriya dalam mewujudkan pelayanan publik, edukasi teknologi, dan pengembangan potensi mahasiswa di lingkungan Fakultas Teknologi Informasi Universitas Andalas.`,
         objectives: [

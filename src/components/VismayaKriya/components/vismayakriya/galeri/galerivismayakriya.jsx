@@ -77,7 +77,18 @@ export function GaleriVismayakriya() {
                   data-index={index}
                   onClick={() => handleOpenLightbox(index)}
                 >
-                  <img src={item.image} alt={item.title} className="gallery-thumb" loading="lazy" />
+                  {item.image ? (
+                    <img src={item.image} alt={item.title || 'Dokumentasi Vismayakriya'} className="gallery-thumb" loading="lazy" />
+                  ) : (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', background: 'var(--vk-primary-light)', color: 'var(--vk-primary-dark)' }}>
+                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                      </svg>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>Foto Segera Hadir</span>
+                    </div>
+                  )}
                   <div className="gallery-overlay">
                     <span className="gallery-cat-tag">{item.category}</span>
                     <h3 className="gallery-title">{item.title}</h3>

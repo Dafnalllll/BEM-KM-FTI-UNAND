@@ -55,7 +55,18 @@ export function GalleryLightboxVismayakriya({ items = [], currentIndex = 0, isOp
         </button>
 
         <div className="lightbox-img-wrap">
-          <img src={item.image} alt={item.title} id="lightbox-current-img" className="lightbox-img" />
+          {item.image ? (
+            <img src={item.image} alt={item.title || 'Dokumentasi Vismayakriya'} id="lightbox-current-img" className="lightbox-img" />
+          ) : (
+            <div style={{ width: '480px', maxWidth: '80vw', height: '320px', borderRadius: '12px', background: 'var(--vk-card)', color: 'var(--vk-primary-dark)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.75rem' }}>
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Foto belum tersedia</span>
+            </div>
+          )}
         </div>
 
         <button className="lightbox-nav-btn lightbox-nav-next" id="lightbox-btn-next" aria-label="Foto Berikutnya" onClick={next}>
