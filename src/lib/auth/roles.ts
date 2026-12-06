@@ -47,8 +47,8 @@ export function canAccessAdminPath(role: UserRole, pathname: string): boolean {
   const clean = pathname.replace(/\/+$/, "") || "/admin";
 
   if (role === "EDITOR_KONTEN") {
+    if (clean === "/admin") return true;
     const allowed = [
-      "/admin",
       "/admin/tentang",
       "/admin/dinas",
       "/admin/staf",

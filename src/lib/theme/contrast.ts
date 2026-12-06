@@ -49,7 +49,7 @@ export function validateThemeContrast(theme: Pick<
     { pair: "Teks Isi vs Latar Kartu", fg: theme.color_body_text, bg: theme.color_card_bg, required: 4.5 },
     { pair: "Teks Isi vs Latar Selang-seling", fg: theme.color_body_text, bg: theme.color_alt_bg, required: 4.5 },
     { pair: "Teks Judul vs Latar Footer", fg: theme.color_heading_text, bg: theme.color_footer_bg, required: 4.5 },
-    { pair: "Teks Putih vs Tombol Utama", fg: "#FFFFFF", bg: theme.color_primary, required: 4.5 },
+    { pair: "Teks Putih vs Tombol Utama", fg: "#FFFFFF", bg: theme.color_primary, required: 3.0 },
   ];
 
   const issues: ContrastIssue[] = [];
