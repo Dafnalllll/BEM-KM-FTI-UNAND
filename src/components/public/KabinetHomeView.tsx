@@ -1,9 +1,45 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Calendar, MessageSquarePlus, Building2, CheckCircle2, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  MessageSquarePlus,
+  Building2,
+  Sparkles,
+  Share2,
+  Cpu,
+  HeartHandshake,
+} from "lucide-react";
 import type { KabinetBundle } from "@/lib/queries/public";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+
+const CORE_VALUES = [
+  {
+    key: "inspirasi",
+    title: "Inspiratif",
+    desc: "Menjadi pemantik semangat berkarya, menebar nilai positif, dan menggerakkan perubahan nyata di kampus.",
+    icon: Sparkles,
+  },
+  {
+    key: "kolaborasi",
+    title: "Sinergis",
+    desc: "Merajut potensi seluruh civitas akademika, ormawa, dan mitra eksternal dalam satu ikatan harmoni.",
+    icon: Share2,
+  },
+  {
+    key: "inovasi",
+    title: "Inovatif",
+    desc: "Berani keluar dari zona nyaman, memanfaatkan teknologi mutakhir untuk efisiensi dan terobosan ke depan.",
+    icon: Cpu,
+  },
+  {
+    key: "integritas",
+    title: "Progresif",
+    desc: "Bergerak maju secara konsisten, berlandaskan integritas moral, transparansi, dan empati sosial.",
+    icon: HeartHandshake,
+  },
+];
 
 export function KabinetHomeView({
   bundle,
@@ -14,6 +50,8 @@ export function KabinetHomeView({
 }) {
   const { kabinet, theme, dinas, staff, programs, gallery } = bundle;
   const kabinetInti = staff.filter((s) => s.is_kabinet_inti);
+  const governor = kabinetInti[0];
+  const viceGovernor = kabinetInti[1];
   const featuredPrograms = programs.filter((p) => p.is_featured).slice(0, 6);
   const previewPrograms =
     featuredPrograms.length > 0 ? featuredPrograms : programs.slice(0, 6);
@@ -28,34 +66,32 @@ export function KabinetHomeView({
 
   return (
     <div>
-      {/* HERO SECTION */}
+      {/* HERO SECTION (Restored Centered Full-Bleed Vismayakriya Design) */}
       {heroStyle === "Split dua kolom" ? (
         <section className="py-16 lg:py-24 bg-[var(--color-page-bg)]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 animate-fade-in">
               <Badge variant="accent">
-                Periode {kabinet.periode} • FTI Universitas Andalas
+                FTI • Universitas Andalas • {kabinet.periode}
               </Badge>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-[var(--color-heading)]">
-                {kabinet.nama}
+                BEM KM FTI — {kabinet.nama}
               </h1>
               <p className="text-base sm:text-lg text-[var(--color-body)] leading-relaxed">
                 {kabinet.tagline || kabinet.deskripsi}
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/layanan/aspirasi"
-                  className="cms-btn-primary inline-flex items-center gap-2 px-5 py-3 text-sm font-medium"
+                <a
+                  href="#quick-intro"
+                  className="cms-btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
                 >
-                  <MessageSquarePlus className="h-4 w-4" />
-                  Sampaikan Aspirasi
-                </Link>
+                  Jelajahi Kabinet
+                </a>
                 <Link
                   href={`${basePath}/tentang`}
-                  className="cms-btn-outline inline-flex items-center gap-2 px-5 py-3 text-sm font-medium"
+                  className="cms-btn-outline inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
                 >
-                  Kenali Kabinet
-                  <ArrowRight className="h-4 w-4" />
+                  Kenali Kami
                 </Link>
               </div>
             </div>
@@ -78,83 +114,89 @@ export function KabinetHomeView({
         </section>
       ) : heroStyle === "Warna polos" ? (
         <section
-          className="py-20 lg:py-28 text-white"
+          className="min-h-[82vh] flex items-center justify-center py-20 text-white"
           style={{ backgroundColor: "var(--color-heading)" }}
         >
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-6 animate-fade-in">
-            <span className="inline-block rounded-full bg-white/15 px-4 py-1 text-xs font-medium tracking-wide">
-              BEM KM FTI Universitas Andalas • {kabinet.periode}
+            <span className="inline-block rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase">
+              FTI • Universitas Andalas
             </span>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-              {kabinet.nama}
+            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight">
+              BEM KM FTI
+              <span className="block mt-1 text-[#BFD6EC]">
+                {kabinet.nama.replace(/^Kabinet\s+/i, "").toUpperCase()}
+              </span>
             </h1>
             <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl mx-auto">
               {kabinet.tagline || kabinet.deskripsi}
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Link
-                href="/layanan/aspirasi"
-                className="cms-btn-primary inline-flex items-center gap-2 px-5 py-3 text-sm font-medium"
+              <a
+                href="#quick-intro"
+                className="cms-btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
               >
-                <MessageSquarePlus className="h-4 w-4" />
-                Sampaikan Aspirasi
-              </Link>
+                Jelajahi Kabinet
+              </a>
               <Link
-                href="/layanan/kalender"
-                className="inline-flex items-center gap-2 rounded-[var(--radius-btn)] border border-white/30 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+                href={`${basePath}/tentang`}
+                className="inline-flex items-center gap-2 rounded-[var(--radius-btn)] border border-white/35 bg-white/10 px-6 py-3 text-sm font-medium text-white hover:bg-white/20 transition-colors"
               >
-                <Calendar className="h-4 w-4" />
-                Kalender FTI
+                Kenali Kami
               </Link>
             </div>
           </div>
         </section>
       ) : (
-        <section className="relative overflow-hidden py-24 sm:py-32 lg:py-36">
+        <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#1F3347]">
           {kabinet.hero_image_url && (
             <Image
               src={kabinet.hero_image_url}
               alt={kabinet.nama}
               fill
               priority
-              className="object-cover object-center"
+              className="object-cover object-[center_55%]"
             />
           )}
           <div
             className="absolute inset-0"
             style={{
-              backgroundColor: "#1F3347",
-              opacity: kabinet.hero_image_url ? overlayOpacity : 0.92,
+              background: `linear-gradient(180deg, rgba(31, 51, 71, ${Math.max(
+                0.25,
+                overlayOpacity - 0.2
+              )}) 0%, rgba(31, 51, 71, ${Math.min(
+                0.9,
+                overlayOpacity + 0.1
+              )}) 100%)`,
             }}
           />
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-6 animate-fade-in">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
-                <Sparkles className="h-3.5 w-3.5 text-[#E3B873]" />
-                BEM KM FTI Universitas Andalas • Periode {kabinet.periode}
+          <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center py-24 space-y-6 animate-fade-in">
+            <span className="inline-block rounded-full bg-[#DCE8F4]/20 border border-[#BFD6EC]/50 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-white">
+              FTI • Universitas Andalas
+            </span>
+            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight">
+              BEM KM FTI
+              <span className="block mt-1 text-[#BFD6EC]">
+                {kabinet.nama.replace(/^Kabinet\s+/i, "").toUpperCase()}
               </span>
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-                {kabinet.nama}
-              </h1>
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed">
+            </h1>
+            {(kabinet.tagline || kabinet.deskripsi) && (
+              <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
                 {kabinet.tagline || kabinet.deskripsi}
               </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/layanan/aspirasi"
-                  className="cms-btn-primary inline-flex items-center gap-2 px-5 py-3 text-sm font-medium"
-                >
-                  <MessageSquarePlus className="h-4 w-4" />
-                  Sampaikan Aspirasi
-                </Link>
-                <Link
-                  href={`${basePath}/tentang`}
-                  className="inline-flex items-center gap-2 rounded-[var(--radius-btn)] border border-white/35 bg-white/10 px-5 py-3 text-sm font-medium text-white hover:bg-white/20 transition-colors"
-                >
-                  Tentang Kabinet
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+            )}
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <a
+                href="#quick-intro"
+                className="cms-btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium"
+              >
+                Jelajahi Kabinet
+              </a>
+              <Link
+                href={`${basePath}/tentang`}
+                className="inline-flex items-center gap-2 rounded-[var(--radius-btn)] border border-white/40 bg-white/10 px-6 py-3 text-sm font-medium text-white hover:bg-white/20 transition-colors"
+              >
+                Kenali Kami
+              </Link>
             </div>
           </div>
         </section>
@@ -167,17 +209,65 @@ export function KabinetHomeView({
           ? "bg-[var(--color-alt-bg)]"
           : "bg-[var(--color-page-bg)]";
 
+        if (sec.key === "values") {
+          return (
+            <section
+              key={sec.key}
+              id="quick-intro"
+              className={`${bgClass} py-16 lg:py-20`}
+            >
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+                  <Badge variant="accent">Nilai Pokok &amp; Karakter</Badge>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-heading)]">
+                    {kabinet.nama}
+                  </h2>
+                  <p className="text-sm sm:text-base text-[var(--color-body)] leading-relaxed">
+                    {kabinet.deskripsi}
+                  </p>
+                  <div
+                    className="w-16 h-1 mx-auto rounded-full"
+                    style={{ backgroundColor: "var(--color-accent)" }}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {CORE_VALUES.map((val) => {
+                    const Icon = val.icon;
+                    return (
+                      <Card
+                        key={val.key}
+                        cardStyle={theme.card_style}
+                        className="text-center space-y-3 hover:-translate-y-0.5"
+                      >
+                        <div className="mx-auto h-12 w-12 rounded-xl bg-[var(--color-primary-light)] text-[var(--color-primary-dark)] flex items-center justify-center">
+                          <Icon className="h-6 w-6" />
+                        </div>
+                        <h3 className="text-lg font-bold text-[var(--color-heading)]">
+                          {val.title}
+                        </h3>
+                        <p className="text-sm text-[var(--color-body)] leading-relaxed">
+                          {val.desc}
+                        </p>
+                      </Card>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          );
+        }
+
         if (sec.key === "stats" || sec.key === "statistik") {
           return (
-            <section key={sec.key} className={`${bgClass} py-12 border-b border-[var(--color-card-border)]`}>
+            <section
+              key={sec.key}
+              className={`${bgClass} py-10 border-y border-[var(--color-card-border)]`}
+            >
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
                   {kabinet.stats.map((st, i) => (
-                    <Card
-                      key={i}
-                      cardStyle={theme.card_style}
-                      className="text-center py-6"
-                    >
+                    <div key={i} className="py-2">
                       <p className="text-3xl sm:text-4xl font-bold text-[var(--color-primary-dark)]">
                         {st.number}
                         {st.suffix}
@@ -185,7 +275,7 @@ export function KabinetHomeView({
                       <p className="mt-1 text-xs font-semibold tracking-wider text-[var(--color-body)] uppercase">
                         {st.label}
                       </p>
-                    </Card>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -193,95 +283,100 @@ export function KabinetHomeView({
           );
         }
 
-        if (sec.key === "leaders" || sec.key === "visi_misi" || sec.key === "values") {
+        if (sec.key === "leaders" || sec.key === "visi_misi") {
           return (
             <section key={sec.key} className={`${bgClass} py-16 lg:py-20`}>
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  <div className="lg:col-span-5 space-y-4">
-                    <Badge variant="accent">Visi Kabinet</Badge>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-heading)]">
-                      Arah Gerak &amp; Komitmen Kami
-                    </h2>
-                    <Card cardStyle={theme.card_style}>
-                      <p className="text-base font-medium text-[var(--color-heading)] leading-relaxed">
-                        &ldquo;{kabinet.visi}&rdquo;
-                      </p>
-                    </Card>
-                    <Link
-                      href={`${basePath}/tentang`}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-primary-dark)] hover:underline"
-                    >
-                      Baca filosofi &amp; profil lengkap
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-
-                  <div className="lg:col-span-7 space-y-4">
-                    <h3 className="text-lg font-semibold text-[var(--color-heading)]">
-                      Misi Utama
-                    </h3>
-                    <div className="grid grid-cols-1 gap-4">
-                      {kabinet.misi.map((m, i) => (
-                        <Card key={i} cardStyle={theme.card_style} className="flex gap-4 items-start">
-                          <div className="rounded-lg bg-[var(--color-primary-light)] p-2 text-[var(--color-primary-dark)] shrink-0">
-                            <CheckCircle2 className="h-5 w-5" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold text-[var(--color-heading)]">
-                              {m.title}
-                            </h4>
-                            <p className="mt-1 text-sm text-[var(--color-body)] leading-relaxed">
-                              {m.desc}
-                            </p>
-                          </div>
-                        </Card>
-                      ))}
-                    </div>
-                  </div>
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+                <div className="text-center max-w-2xl mx-auto space-y-3">
+                  <Badge variant="accent">Pimpinan Eksekutif</Badge>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-heading)]">
+                    Kata Sambutan Pimpinan
+                  </h2>
+                  <p className="text-sm sm:text-base text-[var(--color-body)]">
+                    Pesan dan komitmen pergerakan dari Gubernur dan Wakil Gubernur Mahasiswa BEM KM FTI UNAND Periode {kabinet.periode}.
+                  </p>
+                  <div
+                    className="w-16 h-1 mx-auto rounded-full"
+                    style={{ backgroundColor: "var(--color-accent)" }}
+                  />
                 </div>
 
-                {/* Kabinet Inti Preview */}
-                {kabinetInti.length > 0 && (
-                  <div className="mt-14 pt-10 border-t border-[var(--color-card-border)]">
-                    <div className="flex items-center justify-between mb-6">
-                      <div>
-                        <h3 className="text-xl font-bold text-[var(--color-heading)]">
-                          Pimpinan Inti Kabinet
-                        </h3>
-                        <p className="text-sm text-[var(--color-body)]">
-                          Pengurus harian BEM KM FTI Universitas Andalas
-                        </p>
-                      </div>
+                {governor && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div className="lg:col-span-7 space-y-4">
+                      <h3 className="text-2xl sm:text-3xl font-bold text-[var(--color-heading)]">
+                        {governor.nama}
+                      </h3>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary-dark)]">
+                        {governor.jabatan} • {governor.jurusan}
+                      </p>
+                      <div
+                        className="w-16 h-0.5 rounded-full"
+                        style={{ backgroundColor: "var(--color-accent)" }}
+                      />
+                      <p className="font-semibold text-[var(--color-heading)]">
+                        Assalamualaikum Warahmatullahi Wabarakatuh
+                      </p>
+                      <blockquote className="border-l-4 border-[var(--color-primary)] pl-4 text-sm text-[var(--color-body)] space-y-0.5 italic">
+                        <p>&ldquo;Hidup Mahasiswa&rdquo;</p>
+                        <p>&ldquo;Hidup Rakyat Indonesia&rdquo;</p>
+                        <p>&ldquo;Hidup Perempuan Indonesia&rdquo;</p>
+                        <p>&ldquo;Hidup FTI&rdquo;</p>
+                      </blockquote>
+                      <p className="text-sm sm:text-base text-[var(--color-body)] leading-relaxed">
+                        {kabinet.visi}
+                      </p>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                      {kabinetInti.slice(0, 4).map((person) => (
-                        <Card key={person.id} cardStyle={theme.card_style} className="p-4 text-center">
-                          <div className="relative mx-auto h-36 w-36 overflow-hidden rounded-xl bg-[var(--color-alt-bg)] mb-3">
-                            {person.foto_url ? (
-                              <Image
-                                src={person.foto_url}
-                                alt={person.nama}
-                                fill
-                                className="object-cover object-top"
-                              />
-                            ) : (
-                              <div className="flex h-full items-center justify-center text-sm font-semibold text-[var(--color-primary-dark)]">
-                                {person.nama.slice(0, 2)}
-                              </div>
-                            )}
-                          </div>
-                          <h4 className="font-semibold text-sm text-[var(--color-heading)]">
-                            {person.nama}
-                          </h4>
-                          <p className="text-xs font-medium text-[var(--color-primary-dark)] mt-0.5">
-                            {person.jabatan}
-                          </p>
-                          <p className="text-xs text-[var(--color-body)] mt-0.5">
-                            {person.jurusan}
-                          </p>
-                        </Card>
-                      ))}
+                    <div className="lg:col-span-5 flex justify-center">
+                      {governor.foto_url && (
+                        <div className="relative h-80 w-72 overflow-hidden rounded-2xl">
+                          <Image
+                            src={governor.foto_url}
+                            alt={governor.nama}
+                            fill
+                            className="object-contain object-bottom drop-shadow-md"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {viceGovernor && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-6 border-t border-[var(--color-card-border)]">
+                    <div className="lg:col-span-5 flex justify-center order-2 lg:order-1">
+                      {viceGovernor.foto_url && (
+                        <div className="relative h-80 w-72 overflow-hidden rounded-2xl">
+                          <Image
+                            src={viceGovernor.foto_url}
+                            alt={viceGovernor.nama}
+                            fill
+                            className="object-contain object-bottom drop-shadow-md"
+                          />
+                        </div>
+                      )}
+                    </div>
+                    <div className="lg:col-span-7 space-y-4 order-1 lg:order-2">
+                      <h3 className="text-2xl sm:text-3xl font-bold text-[var(--color-heading)]">
+                        {viceGovernor.nama}
+                      </h3>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary-dark)]">
+                        {viceGovernor.jabatan} • {viceGovernor.jurusan}
+                      </p>
+                      <div
+                        className="w-16 h-0.5 rounded-full"
+                        style={{ backgroundColor: "var(--color-accent)" }}
+                      />
+                      <p className="text-sm sm:text-base text-[var(--color-body)] leading-relaxed">
+                        {kabinet.misi[0]?.desc || kabinet.tagline}
+                      </p>
+                      <Link
+                        href={`${basePath}/tentang`}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-primary-dark)] hover:underline"
+                      >
+                        Baca profil &amp; filosofi lengkap
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
                     </div>
                   </div>
                 )}
@@ -387,7 +482,11 @@ export function KabinetHomeView({
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {previewPrograms.map((p) => (
-                      <Card key={p.id} cardStyle={theme.card_style} className="flex flex-col justify-between">
+                      <Card
+                        key={p.id}
+                        cardStyle={theme.card_style}
+                        className="flex flex-col justify-between"
+                      >
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-3">
                             <Badge variant="default">{p.dinas_nama}</Badge>
