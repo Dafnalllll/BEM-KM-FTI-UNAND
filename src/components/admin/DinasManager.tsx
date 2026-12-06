@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Pencil, Trash2 } from "lucide-react";
-import type { PublicDinas } from "@/lib/seed/vismayakriya-fallback";
+import { Plus, Pencil, Trash2, Upload, Loader2 } from "lucide-react";
+import type { PublicDinas, PublicDinasPhoto } from "@/lib/seed/vismayakriya-fallback";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { uploadPublicMedia } from "@/lib/upload";
 import { Card } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -14,15 +15,22 @@ import { ImageUploadField } from "./ImageUploadField";
 export function DinasManager({
   kabinetId,
   initialDinas,
+  initialPhotos,
   isReadOnly,
 }: {
   kabinetId: string;
   initialDinas: PublicDinas[];
+  initialPhotos: PublicDinasPhoto[];
   isReadOnly: boolean;
 }) {
   const router = useRouter();
-  const [editing, setEditing] = useState<Partial<PublicDinas> | null>(null);
+  const [editing, setEditing] = useState<
+    (Partial<PublicDinas> & { misiText?: string }) | null
+  >(null);
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [photoCaption, setPhotoCaption] = useState("");
+  const [photoPeriode, setPhotoPeriode] = useState("Periode 2026");
   const [msg, setMsg] = useState<string | null>(null);
 
   const openNew = () => {
@@ -35,12 +43,22 @@ export function DinasManager({
       deskripsi: "",
       visi: "",
       misi: [],
+      misiText: "",
       ikon_url: "",
       banner_url: "",
+      cover_caption: "",
+      cover_periode: "Periode 2026",
       ketua_nama: "",
       wakil_nama: "",
       urutan: initialDinas.length + 1,
       is_published: true,
+    });
+  };
+
+  const openEdit = (d: PublicDinas) => {
+    setEditing({
+      ...d,
+      misiText: (d.misi ?? []).join("\n"),
     });
   };
 
@@ -51,6 +69,11 @@ export function DinasManager({
     setMsg(null);
     try {
       const supabase = createSupabaseBrowserClient();
+      const misiArray = (editing.misiText ?? "")
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
       const payload = {
         kabinet_id: kabinetId,
         nama: (editing.nama || "").trim(),
@@ -60,9 +83,11 @@ export function DinasManager({
         subjudul: (editing.subjudul || "").trim(),
         deskripsi: (editing.deskripsi || "").trim(),
         visi: (editing.visi || "").trim(),
-        misi: editing.misi ?? [],
+        misi: misiArray,
         ikon_url: editing.ikon_url || "",
         banner_url: editing.banner_url || "",
+        cover_caption: (editing.cover_caption || "").trim(),
+        cover_periode: (editing.cover_periode || "Periode 2026").trim(),
         ketua_nama: (editing.ketua_nama || "").trim(),
         wakil_nama: (editing.wakil_nama || "").trim(),
         urutan: Number(editing.urutan ?? 0),
@@ -95,6 +120,46 @@ export function DinasManager({
     router.refresh();
   };
 
+  const handleUploadDinasPhoto = async (
+    dinasId: string,
+    files: FileList | null
+  ) => {
+    if (!files || files.length === 0 || isReadOnly) return;
+    setUploadingPhoto(true);
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const existingCount = initialPhotos.filter((p) => p.dinas_id === dinasId).length;
+      for (let i = 0; i < files.length; i++) {
+        const { url } = await uploadPublicMedia(files[i], "dinas-photos");
+        await supabase.from("dinas_photos").insert({
+          kabinet_id: kabinetId,
+          dinas_id: dinasId,
+          image_url: url,
+          caption: photoCaption.trim(),
+          periode_label: photoPeriode.trim() || "Periode 2026",
+          urutan: existingCount + i + 1,
+        });
+      }
+      setPhotoCaption("");
+      await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
+      router.refresh();
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
+
+  const handleDeleteDinasPhoto = async (photoId: string) => {
+    if (isReadOnly || !confirm("Hapus foto kegiatan dinas ini?")) return;
+    const supabase = createSupabaseBrowserClient();
+    await supabase.from("dinas_photos").delete().eq("id", photoId);
+    await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
+    router.refresh();
+  };
+
+  const currentDinasPhotos = editing?.id
+    ? initialPhotos.filter((p) => p.dinas_id === editing.id)
+    : [];
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
@@ -103,7 +168,7 @@ export function DinasManager({
             Dinas &amp; Biro
           </h1>
           <p className="text-sm text-[var(--color-body)]">
-            Kelola daftar dinas dan biro pada kabinet terpilih.
+            Kelola daftar dinas, visi/misi, pimpinan, serta foto kegiatan per dinas.
           </p>
         </div>
         {!isReadOnly && (
@@ -224,6 +289,52 @@ export function DinasManager({
               />
             </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">Visi Departemen</label>
+                <Textarea
+                  rows={3}
+                  value={editing.visi || ""}
+                  onChange={(e) =>
+                    setEditing({ ...editing, visi: e.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">
+                  Misi Utama (1 poin per baris)
+                </label>
+                <Textarea
+                  rows={3}
+                  value={editing.misiText ?? ""}
+                  onChange={(e) =>
+                    setEditing({ ...editing, misiText: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">Caption Foto Cover</label>
+                <Input
+                  value={editing.cover_caption || ""}
+                  onChange={(e) =>
+                    setEditing({ ...editing, cover_caption: e.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">Label Periode Cover</label>
+                <Input
+                  value={editing.cover_periode || "Periode 2026"}
+                  onChange={(e) =>
+                    setEditing({ ...editing, cover_periode: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <ImageUploadField
                 label="Ikon / Logo Unit"
@@ -232,12 +343,87 @@ export function DinasManager({
                 folder="dinas-ikon"
               />
               <ImageUploadField
-                label="Foto Banner Unit"
+                label="Foto Banner Default Unit"
                 value={editing.banner_url || ""}
                 onChange={(url) => setEditing({ ...editing, banner_url: url })}
                 folder="dinas-banner"
               />
             </div>
+
+            {editing.id && (
+              <div className="rounded-lg border border-[var(--color-card-border)] bg-[var(--color-page-bg)] p-4 space-y-3">
+                <p className="text-sm font-semibold text-[var(--color-heading)]">
+                  Galeri Foto Slider ({currentDinasPhotos.length} Foto)
+                </p>
+                <div className="flex flex-wrap gap-2 items-center">
+                  <Input
+                    placeholder="Caption foto baru"
+                    value={photoCaption}
+                    onChange={(e) => setPhotoCaption(e.target.value)}
+                    className="max-w-xs"
+                  />
+                  <Input
+                    placeholder="Periode 2026"
+                    value={photoPeriode}
+                    onChange={(e) => setPhotoPeriode(e.target.value)}
+                    className="w-36"
+                  />
+                  <label className="inline-flex">
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/jpeg,image/png,image/webp"
+                      className="hidden"
+                      onChange={(e) =>
+                        handleUploadDinasPhoto(editing.id!, e.target.files)
+                      }
+                    />
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={uploadingPhoto}
+                      onClick={(e) => {
+                        const input = e.currentTarget
+                          .previousElementSibling as HTMLInputElement | null;
+                        input?.click();
+                      }}
+                    >
+                      {uploadingPhoto ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Upload className="h-3.5 w-3.5" />
+                      )}
+                      {uploadingPhoto ? "Mengunggah..." : "Unggah Foto"}
+                    </Button>
+                  </label>
+                </div>
+
+                {currentDinasPhotos.length > 0 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                    {currentDinasPhotos.map((dp) => (
+                      <div
+                        key={dp.id}
+                        className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--color-card-border)]"
+                      >
+                        <img
+                          src={dp.image_url}
+                          alt={dp.caption}
+                          className="h-full w-full object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteDinasPhoto(dp.id)}
+                          className="absolute right-1 top-1 rounded-full bg-white/90 p-1 text-red-700 shadow cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center gap-6">
               <div className="w-28 space-y-1">
@@ -300,7 +486,7 @@ export function DinasManager({
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => setEditing(d)}
+                  onClick={() => openEdit(d)}
                   aria-label={`Edit ${d.nama_singkat}`}
                 >
                   <Pencil className="h-3.5 w-3.5" />

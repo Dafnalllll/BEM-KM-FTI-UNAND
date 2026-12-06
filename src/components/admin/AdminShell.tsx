@@ -55,6 +55,12 @@ const ADMIN_NAV: NavItem[] = [
     roles: ["SUPER_ADMIN", "EDITOR_KONTEN"],
   },
   {
+    label: "Himpunan & UKM",
+    href: "/admin/organisasi",
+    icon: Layers,
+    roles: ["SUPER_ADMIN", "EDITOR_KONTEN"],
+  },
+  {
     label: "Dinas & Biro",
     href: "/admin/dinas",
     icon: Building2,

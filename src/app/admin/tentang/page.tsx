@@ -1,9 +1,22 @@
 import { requireAdminContext } from "@/lib/auth/admin-guard";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { TentangEditor } from "@/components/admin/TentangEditor";
+import type { PublicFilosofi } from "@/lib/seed/vismayakriya-fallback";
 
 export default async function AdminTentangPage() {
   const ctx = await requireAdminContext("/admin/tentang");
+  const supabase = await createSupabaseServerClient();
+
+  let filosofi: PublicFilosofi[] = [];
+  if (supabase && ctx.selectedKabinet) {
+    const { data } = await supabase
+      .from("tentang_filosofi")
+      .select("*")
+      .eq("kabinet_id", ctx.selectedKabinet.id)
+      .order("sort_order", { ascending: true });
+    filosofi = (data ?? []) as PublicFilosofi[];
+  }
 
   return (
     <AdminShell
@@ -15,6 +28,7 @@ export default async function AdminTentangPage() {
       {ctx.selectedKabinet ? (
         <TentangEditor
           kabinet={ctx.selectedKabinet}
+          initialFilosofi={filosofi}
           isReadOnly={ctx.isReadOnly}
         />
       ) : (

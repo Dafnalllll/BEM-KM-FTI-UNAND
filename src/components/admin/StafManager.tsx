@@ -39,6 +39,9 @@ export function StafManager({
       instagram_url: "",
       linkedin_url: "",
       is_kabinet_inti: false,
+      core_group: "",
+      role_level: "fungsionaris",
+      prodi: "",
       urutan: initialStaff.length + 1,
       is_published: true,
     });
@@ -56,11 +59,14 @@ export function StafManager({
         nama: (editing.nama || "").trim(),
         jabatan: (editing.jabatan || "").trim(),
         jurusan: (editing.jurusan || "").trim(),
+        prodi: (editing.prodi || editing.jurusan || "").trim(),
         angkatan: (editing.angkatan || "").trim(),
         foto_url: editing.foto_url || "",
         instagram_url: (editing.instagram_url || "").trim(),
         linkedin_url: (editing.linkedin_url || "").trim(),
         is_kabinet_inti: Boolean(editing.is_kabinet_inti),
+        core_group: editing.core_group || "",
+        role_level: editing.role_level || "fungsionaris",
         urutan: Number(editing.urutan ?? 0),
         is_published: Boolean(editing.is_published),
       };
@@ -146,11 +152,47 @@ export function StafManager({
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Jurusan</label>
+                <label className="text-sm font-medium">Jurusan / Prodi</label>
                 <Input
-                  value={editing.jurusan || ""}
-                  onChange={(e) => setEditing({ ...editing, jurusan: e.target.value })}
+                  value={editing.prodi || editing.jurusan || ""}
+                  onChange={(e) =>
+                    setEditing({
+                      ...editing,
+                      jurusan: e.target.value,
+                      prodi: e.target.value,
+                    })
+                  }
                 />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">Level Jabatan</label>
+                <Select
+                  value={editing.role_level || "fungsionaris"}
+                  onChange={(e) =>
+                    setEditing({
+                      ...editing,
+                      role_level: e.target.value as "pimpinan" | "fungsionaris",
+                    })
+                  }
+                >
+                  <option value="pimpinan">Pimpinan (Kepala / Sekretaris / Inti)</option>
+                  <option value="fungsionaris">Fungsionaris &amp; Staf</option>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">Posisi Bagan Inti (Tentang)</label>
+                <Select
+                  value={editing.core_group || ""}
+                  onChange={(e) =>
+                    setEditing({ ...editing, core_group: e.target.value })
+                  }
+                >
+                  <option value="">Bukan Pimpinan Inti</option>
+                  <option value="gubernur">Gubernur Mahasiswa</option>
+                  <option value="wakil">Wakil Gubernur</option>
+                  <option value="sekretariat">Sekretariat (Sekda)</option>
+                  <option value="keuangan">Keuangan (Benda)</option>
+                </Select>
               </div>
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">Angkatan</label>

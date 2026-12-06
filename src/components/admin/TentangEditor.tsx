@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, Save } from "lucide-react";
-import type { PublicKabinet } from "@/lib/seed/vismayakriya-fallback";
+import type { PublicFilosofi, PublicKabinet } from "@/lib/seed/vismayakriya-fallback";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
@@ -12,9 +12,11 @@ import { ImageUploadField } from "./ImageUploadField";
 
 export function TentangEditor({
   kabinet,
+  initialFilosofi,
   isReadOnly,
 }: {
   kabinet: PublicKabinet;
+  initialFilosofi: PublicFilosofi[];
   isReadOnly: boolean;
 }) {
   const router = useRouter();
@@ -25,6 +27,15 @@ export function TentangEditor({
   const [visi, setVisi] = useState(kabinet.visi);
   const [misi, setMisi] = useState(kabinet.misi);
   const [filosofiNama, setFilosofiNama] = useState(kabinet.filosofi_nama);
+  const [filosofiItems, setFilosofiItems] = useState<
+    Array<{ id?: string; judul: string; isi: string }>
+  >(
+    initialFilosofi.map((f) => ({
+      id: f.id,
+      judul: f.judul,
+      isi: f.isi,
+    }))
+  );
   const [logoUrl, setLogoUrl] = useState(kabinet.logo_url);
   const [heroUrl, setHeroUrl] = useState(kabinet.hero_image_url);
   const [strukturUrl, setStrukturUrl] = useState(kabinet.struktur_image_url);
@@ -57,6 +68,25 @@ export function TentangEditor({
       if (error) {
         setStatusMsg(`Gagal menyimpan: ${error.message}`);
         return;
+      }
+
+      // Sinkronkan tabel tentang_filosofi per kabinet
+      await supabase
+        .from("tentang_filosofi")
+        .delete()
+        .eq("kabinet_id", kabinet.id);
+
+      const cleanFilosofi = filosofiItems
+        .map((f, idx) => ({
+          kabinet_id: kabinet.id,
+          judul: f.judul.trim(),
+          isi: f.isi.trim(),
+          sort_order: idx + 1,
+        }))
+        .filter((f) => f.judul.length > 0);
+
+      if (cleanFilosofi.length > 0) {
+        await supabase.from("tentang_filosofi").insert(cleanFilosofi);
       }
 
       await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
@@ -204,6 +234,71 @@ export function TentangEditor({
                   const next = [...misi];
                   next[idx] = { ...next[idx], desc: e.target.value };
                   setMisi(next);
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-[var(--color-heading)]">
+            Kartu Elemen Filosofi
+          </h2>
+          {!isReadOnly && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                setFilosofiItems([...filosofiItems, { judul: "", isi: "" }])
+              }
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Tambah Elemen Filosofi
+            </Button>
+          )}
+        </div>
+        <div className="space-y-3">
+          {filosofiItems.map((f, idx) => (
+            <div
+              key={idx}
+              className="rounded-lg border border-[var(--color-card-border)] p-4 space-y-2 bg-[var(--color-page-bg)]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <Input
+                  disabled={isReadOnly}
+                  placeholder="Judul elemen (misal: Bentuk Api)"
+                  value={f.judul}
+                  onChange={(e) => {
+                    const next = [...filosofiItems];
+                    next[idx] = { ...next[idx], judul: e.target.value };
+                    setFilosofiItems(next);
+                  }}
+                />
+                {!isReadOnly && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFilosofiItems(filosofiItems.filter((_, i) => i !== idx))
+                    }
+                    className="p-2 text-red-700 hover:bg-red-50 rounded-lg cursor-pointer"
+                    aria-label="Hapus elemen filosofi"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+              <Textarea
+                rows={2}
+                disabled={isReadOnly}
+                placeholder="Makna filosofi"
+                value={f.isi}
+                onChange={(e) => {
+                  const next = [...filosofiItems];
+                  next[idx] = { ...next[idx], isi: e.target.value };
+                  setFilosofiItems(next);
                 }}
               />
             </div>

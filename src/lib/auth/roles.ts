@@ -50,6 +50,7 @@ export function canAccessAdminPath(role: UserRole, pathname: string): boolean {
     if (clean === "/admin") return true;
     const allowed = [
       "/admin/tentang",
+      "/admin/organisasi",
       "/admin/dinas",
       "/admin/staf",
       "/admin/proker",

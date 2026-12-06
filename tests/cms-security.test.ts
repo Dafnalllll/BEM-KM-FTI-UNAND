@@ -22,14 +22,17 @@ describe("1. Role Permissions & Login Redirects", () => {
   it("enforces module boundaries per role", () => {
     expect(canAccessAdminPath("SUPER_ADMIN", "/admin/pengguna")).toBe(true);
     expect(canAccessAdminPath("EDITOR_KONTEN", "/admin/tampilan")).toBe(true);
+    expect(canAccessAdminPath("EDITOR_KONTEN", "/admin/organisasi")).toBe(true);
     expect(canAccessAdminPath("EDITOR_KONTEN", "/admin/aspirasi")).toBe(false);
     expect(canAccessAdminPath("EDITOR_KONTEN", "/admin/pengguna")).toBe(false);
 
     expect(canAccessAdminPath("ASPIRASI_VIEWER", "/admin/aspirasi")).toBe(true);
+    expect(canAccessAdminPath("ASPIRASI_VIEWER", "/admin/organisasi")).toBe(false);
     expect(canAccessAdminPath("ASPIRASI_VIEWER", "/admin/tampilan")).toBe(false);
     expect(canAccessAdminPath("ASPIRASI_VIEWER", "/admin/kalender")).toBe(false);
 
     expect(canAccessAdminPath("INTERNAL", "/admin/kalender")).toBe(true);
+    expect(canAccessAdminPath("INTERNAL", "/admin/organisasi")).toBe(false);
     expect(canAccessAdminPath("INTERNAL", "/admin/aspirasi")).toBe(false);
     expect(canAccessAdminPath("INTERNAL", "/admin/kabinet")).toBe(false);
   });
