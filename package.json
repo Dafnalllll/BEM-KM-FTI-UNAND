@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed:users": "node scripts/seed-users.mjs",
+    "seed:vismayakriya": "node scripts/seed-vismayakriya.mjs"
   },
   "dependencies": {
     "@fullcalendar/daygrid": "^6.1.22",

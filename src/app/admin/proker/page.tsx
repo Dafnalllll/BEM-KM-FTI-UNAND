@@ -22,7 +22,7 @@ export default async function AdminProkerPage() {
         .from("programs")
         .select("*")
         .eq("kabinet_id", ctx.selectedKabinet.id)
-        .order("created_at", { ascending: false }),
+        .order("id", { ascending: true }),
     ]);
     dinasList = (d.data ?? []) as PublicDinas[];
     programs = (p.data ?? []) as never[];

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Search } from "lucide-react";
 import type { PublicDinas } from "@/lib/seed/vismayakriya-fallback";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -16,9 +16,11 @@ interface ProkerRow {
   dinas_id: string | null;
   nama: string;
   slug: string;
+  kategori?: string;
   deskripsi: string;
   tanggal: string;
   lokasi: string;
+  target_audience?: string;
   status: "Akan Datang" | "Berjalan" | "Terlaksana";
   dokumentasi_url: string;
   is_featured: boolean;
@@ -37,19 +39,60 @@ export function ProkerManager({
   isReadOnly: boolean;
 }) {
   const router = useRouter();
+  const [programs, setPrograms] = useState<ProkerRow[]>(initialPrograms);
   const [editing, setEditing] = useState<Partial<ProkerRow> | null>(null);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [filterDinas, setFilterDinas] = useState("ALL");
+  const [filterStatus, setFilterStatus] = useState("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const dinasMap = new Map(dinasList.map((d) => [d.id, d.nama_singkat]));
+  useEffect(() => {
+    setPrograms(initialPrograms);
+  }, [initialPrograms]);
+
+  const dinasMap = useMemo(
+    () => new Map(dinasList.map((d) => [d.id, d.nama_singkat])),
+    [dinasList]
+  );
+
+  const countByDinas = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of programs) {
+      if (p.dinas_id) {
+        counts.set(p.dinas_id, (counts.get(p.dinas_id) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [programs]);
+
+  const filteredPrograms = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return programs.filter((p) => {
+      const okDinas = filterDinas === "ALL" || p.dinas_id === filterDinas;
+      const okStatus = filterStatus === "ALL" || p.status === filterStatus;
+      const okSearch =
+        !q ||
+        p.nama.toLowerCase().includes(q) ||
+        (p.deskripsi || "").toLowerCase().includes(q) ||
+        (p.lokasi || "").toLowerCase().includes(q) ||
+        (p.kategori || "").toLowerCase().includes(q);
+      return okDinas && okStatus && okSearch;
+    });
+  }, [programs, filterDinas, filterStatus, searchQuery]);
 
   const openNew = () => {
+    setSaveError(null);
     setEditing({
       nama: "",
       slug: "",
-      dinas_id: dinasList[0]?.id ?? null,
+      kategori: "",
+      dinas_id:
+        filterDinas !== "ALL" ? filterDinas : (dinasList[0]?.id ?? null),
       deskripsi: "",
       tanggal: "",
       lokasi: "",
+      target_audience: "",
       status: "Akan Datang",
       dokumentasi_url: "",
       is_featured: false,
@@ -61,9 +104,10 @@ export function ProkerManager({
     e.preventDefault();
     if (!editing || isReadOnly) return;
     setSaving(true);
+    setSaveError(null);
     try {
       const supabase = createSupabaseBrowserClient();
-      const payload = {
+      const basePayload = {
         kabinet_id: kabinetId,
         dinas_id: editing.dinas_id || null,
         nama: (editing.nama || "").trim(),
@@ -77,10 +121,45 @@ export function ProkerManager({
         is_published: Boolean(editing.is_published),
       };
 
-      if (editing.id) {
-        await supabase.from("programs").update(payload).eq("id", editing.id);
-      } else {
-        await supabase.from("programs").insert(payload);
+      const fullPayload = {
+        ...basePayload,
+        kategori: (editing.kategori || "Umum").trim(),
+        target_audience: (editing.target_audience || "").trim(),
+      };
+
+      const performWrite = async (payload: Record<string, unknown>) => {
+        if (editing.id) {
+          return supabase
+            .from("programs")
+            .update(payload)
+            .eq("id", editing.id)
+            .select("*")
+            .single();
+        }
+        return supabase.from("programs").insert(payload).select("*").single();
+      };
+
+      let { data, error } = await performWrite(fullPayload);
+      if (
+        error &&
+        (error.message.includes("column") ||
+          error.message.includes("schema cache"))
+      ) {
+        ({ data, error } = await performWrite(basePayload));
+      }
+
+      if (error) {
+        setSaveError(`Gagal menyimpan program kerja: ${error.message}`);
+        return;
+      }
+
+      if (data) {
+        const saved = data as ProkerRow;
+        setPrograms((prev) =>
+          editing.id
+            ? prev.map((item) => (item.id === editing.id ? saved : item))
+            : [saved, ...prev]
+        );
       }
 
       await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
@@ -94,14 +173,17 @@ export function ProkerManager({
   const handleDelete = async (id: string, nama: string) => {
     if (isReadOnly || !confirm(`Hapus ${nama}?`)) return;
     const supabase = createSupabaseBrowserClient();
-    await supabase.from("programs").delete().eq("id", id);
+    const { error } = await supabase.from("programs").delete().eq("id", id);
+    if (!error) {
+      setPrograms((prev) => prev.filter((item) => item.id !== id));
+    }
     await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
     router.refresh();
   };
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[var(--color-heading)]">
             Program Kerja
@@ -118,11 +200,60 @@ export function ProkerManager({
         )}
       </div>
 
+      {/* Filter Dinas, Status, & Pencarian */}
+      <Card className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-body)]" />
+            <Input
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari nama proker, lokasi, kategori..."
+              className="pl-9"
+              aria-label="Cari program kerja"
+            />
+          </div>
+          <Select
+            value={filterDinas}
+            onChange={(e) => setFilterDinas(e.target.value)}
+            aria-label="Filter Dinas atau Biro"
+          >
+            <option value="ALL">
+              Semua Dinas &amp; Biro ({programs.length})
+            </option>
+            {dinasList.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.jenis} {d.nama_singkat} ({countByDinas.get(d.id) ?? 0})
+              </option>
+            ))}
+          </Select>
+          <Select
+            value={filterStatus}
+            onChange={(e) => setFilterStatus(e.target.value)}
+            aria-label="Filter Status Program Kerja"
+          >
+            <option value="ALL">Semua Status</option>
+            <option value="Akan Datang">Akan Datang</option>
+            <option value="Berjalan">Berjalan</option>
+            <option value="Terlaksana">Terlaksana</option>
+          </Select>
+        </div>
+        <p className="text-xs text-[var(--color-body)]">
+          Menampilkan <strong>{filteredPrograms.length}</strong> dari{" "}
+          <strong>{programs.length}</strong> program kerja
+        </p>
+      </Card>
+
       {editing && !isReadOnly && (
         <Card className="space-y-4">
           <h2 className="text-lg font-semibold text-[var(--color-heading)]">
             {editing.id ? "Edit Program Kerja" : "Tambah Program Kerja"}
           </h2>
+          {saveError && (
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+              {saveError}
+            </div>
+          )}
           <form onSubmit={handleSave} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
@@ -185,6 +316,30 @@ export function ProkerManager({
                   <option value="Berjalan">Berjalan</option>
                   <option value="Terlaksana">Terlaksana</option>
                 </Select>
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">
+                  Kategori (Opsional)
+                </label>
+                <Input
+                  value={editing.kategori || ""}
+                  onChange={(e) =>
+                    setEditing({ ...editing, kategori: e.target.value })
+                  }
+                  placeholder="Contoh: Pendidikan & Riset"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">
+                  Sasaran Peserta (Opsional)
+                </label>
+                <Input
+                  value={editing.target_audience || ""}
+                  onChange={(e) =>
+                    setEditing({ ...editing, target_audience: e.target.value })
+                  }
+                  placeholder="Contoh: Mahasiswa FTI UNAND"
+                />
               </div>
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">Waktu / Tanggal</label>
@@ -255,7 +410,7 @@ export function ProkerManager({
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {initialPrograms.map((p) => (
+        {filteredPrograms.map((p) => (
           <Card key={p.id} className="flex items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex flex-wrap gap-1.5">
@@ -264,6 +419,7 @@ export function ProkerManager({
                 <Badge variant={p.is_published ? "success" : "accent"}>
                   {p.is_published ? "Published" : "Draft"}
                 </Badge>
+                {p.is_featured && <Badge variant="accent">Unggulan</Badge>}
               </div>
               <h3 className="font-semibold text-[var(--color-heading)]">{p.nama}</h3>
               <p className="text-xs text-[var(--color-body)]">
@@ -272,7 +428,14 @@ export function ProkerManager({
             </div>
             {!isReadOnly && (
               <div className="flex gap-1 shrink-0">
-                <Button size="sm" variant="outline" onClick={() => setEditing(p)}>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setSaveError(null);
+                    setEditing(p);
+                  }}
+                >
                   <Pencil className="h-3.5 w-3.5" />
                 </Button>
                 <Button
