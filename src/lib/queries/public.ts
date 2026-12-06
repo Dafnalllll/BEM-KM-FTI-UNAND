@@ -134,7 +134,7 @@ async function fetchBundleForKabinetRow(
       .select("*")
       .eq("kabinet_id", kabinetId)
       .eq("is_published", true)
-      .order("created_at", { ascending: false }),
+      .order("id", { ascending: true }),
     supabase
       .from("gallery_albums")
       .select("*")
@@ -159,29 +159,50 @@ async function fetchBundleForKabinetRow(
       .order("sort_order", { ascending: true }),
   ]);
 
-  const dinasList: PublicDinas[] = (dinasRes.data ?? []).map((d) => ({
-    id: d.id,
-    slug: d.slug,
-    nama: d.nama,
-    nama_singkat: d.nama_singkat || d.nama,
-    jenis: d.jenis,
-    subjudul: d.subjudul || "",
-    deskripsi: d.deskripsi || "",
-    visi: d.visi || "",
-    misi: Array.isArray(d.misi) ? d.misi : [],
-    ikon_url: d.ikon_url || "",
-    banner_url: d.banner_url || "",
-    cover_caption: d.cover_caption || "",
-    cover_periode: d.cover_periode || "Periode 2026",
-    ketua_nama: d.ketua_nama || "",
-    wakil_nama: d.wakil_nama || "",
-    urutan: d.urutan ?? 0,
-    is_published: Boolean(d.is_published),
-  }));
+  const isVismayakriya = kabinetRow.slug === "vismayakriya";
+  const fallbackDinasBySlug = new Map(
+    FALLBACK_DINAS.map((fd) => [fd.slug.toLowerCase(), fd])
+  );
+  const fallbackSlugByFallbackDinasId = new Map(
+    FALLBACK_DINAS.map((fd) => [fd.id, fd.slug.toLowerCase()])
+  );
+
+  let dinasList: PublicDinas[] = (dinasRes.data ?? []).map((d) => {
+    const slug = String(d.slug || "").toLowerCase();
+    const fb = isVismayakriya ? fallbackDinasBySlug.get(slug) : undefined;
+    const rawMisi = Array.isArray(d.misi) ? d.misi : [];
+    const shouldEnrichDept = Boolean(fb && rawMisi.length <= 2);
+    return {
+      id: d.id,
+      slug: d.slug,
+      nama: d.nama,
+      nama_singkat: d.nama_singkat || d.nama,
+      jenis: d.jenis,
+      subjudul: d.subjudul || fb?.subjudul || "",
+      deskripsi: shouldEnrichDept ? fb!.deskripsi : d.deskripsi || fb?.deskripsi || "",
+      visi: shouldEnrichDept ? fb!.visi : d.visi || fb?.visi || "",
+      misi: shouldEnrichDept ? fb!.misi : rawMisi,
+      ikon_url: d.ikon_url || fb?.ikon_url || "",
+      banner_url: d.banner_url || fb?.banner_url || "",
+      cover_caption: d.cover_caption || fb?.cover_caption || "",
+      cover_periode: d.cover_periode || fb?.cover_periode || "Periode 2026",
+      ketua_nama: d.ketua_nama || fb?.ketua_nama || "",
+      wakil_nama: d.wakil_nama || fb?.wakil_nama || "",
+      urutan: d.urutan ?? 0,
+      is_published: Boolean(d.is_published),
+    };
+  });
+
+  if (isVismayakriya && dinasList.length === 0) {
+    dinasList = FALLBACK_DINAS;
+  }
 
   const dinasMap = new Map(dinasList.map((d) => [d.id, d]));
+  const dinasIdBySlug = new Map(
+    dinasList.map((d) => [d.slug.toLowerCase(), d.id])
+  );
 
-  const dinasPhotos: PublicDinasPhoto[] = (dinasPhotosRes.data ?? []).map((dp) => ({
+  let dinasPhotos: PublicDinasPhoto[] = (dinasPhotosRes.data ?? []).map((dp) => ({
     id: dp.id,
     dinas_id: dp.dinas_id,
     image_url: dp.image_url,
@@ -190,7 +211,17 @@ async function fetchBundleForKabinetRow(
     urutan: dp.urutan ?? 0,
   }));
 
-  const programsList: PublicProgram[] = (programsRes.data ?? []).map((p) => {
+  if (isVismayakriya && dinasPhotos.length === 0) {
+    dinasPhotos = FALLBACK_DINAS_PHOTOS.map((dp) => {
+      const slug = fallbackSlugByFallbackDinasId.get(dp.dinas_id) || "";
+      return {
+        ...dp,
+        dinas_id: dinasIdBySlug.get(slug) ?? dp.dinas_id,
+      };
+    });
+  }
+
+  let programsList: PublicProgram[] = (programsRes.data ?? []).map((p) => {
     const d = p.dinas_id ? dinasMap.get(p.dinas_id) : undefined;
     return {
       id: p.id,
@@ -213,6 +244,13 @@ async function fetchBundleForKabinetRow(
       is_published: Boolean(p.is_published),
     };
   });
+
+  if (isVismayakriya && programsList.length < 10) {
+    programsList = FALLBACK_PROGRAMS.map((p) => ({
+      ...p,
+      dinas_id: dinasIdBySlug.get(p.dinas_slug.toLowerCase()) ?? p.dinas_id,
+    }));
+  }
 
   const photosByAlbum = new Map<string, PublicGalleryAlbum["photos"]>();
   for (const ph of photosRes.data ?? []) {
@@ -339,6 +377,65 @@ async function fetchBundleForKabinetRow(
       ? FALLBACK_FILOSOFI
       : [];
 
+  let staffList: PublicStaff[] = (staffRes.data ?? []).map((s) => ({
+    id: s.id,
+    dinas_id: s.dinas_id,
+    nama: s.nama,
+    jabatan: s.jabatan,
+    jurusan: s.jurusan || "",
+    prodi: s.prodi || s.jurusan || "",
+    angkatan: s.angkatan || "",
+    foto_url: (s.foto_url || "").replace("/press release/inti_", "/press release/Inti_"),
+    instagram_url: s.instagram_url || "",
+    linkedin_url: s.linkedin_url || "",
+    is_kabinet_inti: Boolean(s.is_kabinet_inti),
+    core_group: s.core_group || "",
+    role_level: s.role_level === "pimpinan" ? "pimpinan" : "fungsionaris",
+    urutan: s.urutan ?? 0,
+    is_published: Boolean(s.is_published),
+  }));
+
+  if (
+    isVismayakriya &&
+    staffList.filter((s) => s.dinas_id !== null).length === 0
+  ) {
+    const intiFromDb = staffList.filter((s) => s.is_kabinet_inti || s.dinas_id === null);
+    const intiFallbackByName = new Map(
+      FALLBACK_STAFF.filter((s) => s.is_kabinet_inti).map((s) => [
+        s.nama.trim().toLowerCase(),
+        s,
+      ])
+    );
+    const enrichedInti =
+      intiFromDb.length > 0
+        ? intiFromDb.map((s) => {
+            const fb = intiFallbackByName.get(s.nama.trim().toLowerCase());
+            return fb
+              ? {
+                  ...s,
+                  prodi: s.prodi || fb.prodi,
+                  core_group: s.core_group || fb.core_group,
+                  instagram_url: s.instagram_url || fb.instagram_url,
+                  linkedin_url: s.linkedin_url || fb.linkedin_url,
+                  foto_url: s.foto_url || fb.foto_url,
+                }
+              : s;
+          })
+        : FALLBACK_STAFF.filter((s) => s.is_kabinet_inti);
+
+    const dinasStaffFallback = FALLBACK_STAFF.filter(
+      (s) => !s.is_kabinet_inti && s.dinas_id
+    ).map((s) => {
+      const slug = fallbackSlugByFallbackDinasId.get(s.dinas_id!) || "";
+      return {
+        ...s,
+        dinas_id: dinasIdBySlug.get(slug) ?? s.dinas_id,
+      };
+    });
+
+    staffList = [...enrichedInti, ...dinasStaffFallback];
+  }
+
   return {
     kabinet,
     theme,
@@ -346,23 +443,7 @@ async function fetchBundleForKabinetRow(
     menuItems,
     dinas: dinasList,
     dinasPhotos,
-    staff: (staffRes.data ?? []).map((s) => ({
-      id: s.id,
-      dinas_id: s.dinas_id,
-      nama: s.nama,
-      jabatan: s.jabatan,
-      jurusan: s.jurusan || "",
-      prodi: s.prodi || s.jurusan || "",
-      angkatan: s.angkatan || "",
-      foto_url: s.foto_url || "",
-      instagram_url: s.instagram_url || "",
-      linkedin_url: s.linkedin_url || "",
-      is_kabinet_inti: Boolean(s.is_kabinet_inti),
-      core_group: s.core_group || "",
-      role_level: s.role_level === "pimpinan" ? "pimpinan" : "fungsionaris",
-      urutan: s.urutan ?? 0,
-      is_published: Boolean(s.is_published),
-    })),
+    staff: staffList,
     programs: programsList,
     gallery: galleryList,
     organisasi,
