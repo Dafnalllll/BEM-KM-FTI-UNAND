@@ -11,7 +11,7 @@ STABLE
 SECURITY DEFINER
 SET search_path = public
 AS $$
-  SELECT role FROM public.user_profiles WHERE id = auth.uid() LIMIT 1;
+  SELECT role FROM public.profiles WHERE id = auth.uid() AND is_active = true LIMIT 1;
 $$;
 
 CREATE OR REPLACE FUNCTION public.get_my_dinas_id()
@@ -21,7 +21,7 @@ STABLE
 SECURITY DEFINER
 SET search_path = public
 AS $$
-  SELECT dinas_id FROM public.user_profiles WHERE id = auth.uid() LIMIT 1;
+  SELECT dinas_id FROM public.profiles WHERE id = auth.uid() AND is_active = true LIMIT 1;
 $$;
 
 CREATE OR REPLACE FUNCTION public.is_kabinet_publicly_readable(kid uuid)
@@ -43,7 +43,6 @@ STABLE
 SECURITY DEFINER
 SET search_path = public
 AS $$
-  -- Arsip kabinet bersifat read-only
   SELECT EXISTS (
     SELECT 1 FROM public.kabinets WHERE id = kid AND status IN ('Draft', 'Aktif')
   );
@@ -62,7 +61,7 @@ ALTER TABLE menu_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE aspirations ENABLE ROW LEVEL SECURITY;
-ALTER TABLE user_profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
 
 -- 1. KABINETS
@@ -85,7 +84,7 @@ CREATE POLICY "kabinets_admin_update" ON kabinets
 CREATE POLICY "kabinets_admin_delete" ON kabinets
   FOR DELETE USING (public.get_my_role() = 'SUPER_ADMIN');
 
--- 2. CONTENT TABLES HELPER PATTERN (Themes, Menu, Site Settings)
+-- 2. THEMES, MENU, SITE SETTINGS
 CREATE POLICY "themes_read" ON cabinet_themes
   FOR SELECT USING (
     public.is_kabinet_publicly_readable(kabinet_id)
@@ -134,7 +133,7 @@ CREATE POLICY "site_settings_write" ON site_settings
 -- 3. PUBLISHED CONTENT TABLES (Dinas, Staff, Programs, Gallery, Ormawa)
 CREATE POLICY "dinas_read" ON dinas_biro
   FOR SELECT USING (
-    (public.is_kabinet_publicly_readable(kabinet_id) AND status = 'Published')
+    (public.is_kabinet_publicly_readable(kabinet_id) AND is_published = true)
     OR public.get_my_role() IN ('SUPER_ADMIN', 'EDITOR_KONTEN', 'INTERNAL', 'ASPIRASI_VIEWER')
   );
 
@@ -149,7 +148,7 @@ CREATE POLICY "dinas_write" ON dinas_biro
 
 CREATE POLICY "staff_read" ON staff
   FOR SELECT USING (
-    (public.is_kabinet_publicly_readable(kabinet_id) AND status = 'Published')
+    (public.is_kabinet_publicly_readable(kabinet_id) AND is_published = true)
     OR public.get_my_role() IN ('SUPER_ADMIN', 'EDITOR_KONTEN')
   );
 
@@ -164,7 +163,7 @@ CREATE POLICY "staff_write" ON staff
 
 CREATE POLICY "programs_read" ON programs
   FOR SELECT USING (
-    (public.is_kabinet_publicly_readable(kabinet_id) AND publish_status = 'Published')
+    (public.is_kabinet_publicly_readable(kabinet_id) AND is_published = true)
     OR public.get_my_role() IN ('SUPER_ADMIN', 'EDITOR_KONTEN')
   );
 
@@ -179,7 +178,7 @@ CREATE POLICY "programs_write" ON programs
 
 CREATE POLICY "gallery_albums_read" ON gallery_albums
   FOR SELECT USING (
-    (public.is_kabinet_publicly_readable(kabinet_id) AND status = 'Published')
+    (public.is_kabinet_publicly_readable(kabinet_id) AND is_published = true)
     OR public.get_my_role() IN ('SUPER_ADMIN', 'EDITOR_KONTEN')
   );
 
@@ -194,7 +193,7 @@ CREATE POLICY "gallery_albums_write" ON gallery_albums
 
 CREATE POLICY "gallery_photos_read" ON gallery_photos
   FOR SELECT USING (
-    (public.is_kabinet_publicly_readable(kabinet_id) AND status = 'Published')
+    public.is_kabinet_publicly_readable(kabinet_id)
     OR public.get_my_role() IN ('SUPER_ADMIN', 'EDITOR_KONTEN')
   );
 
@@ -209,7 +208,7 @@ CREATE POLICY "gallery_photos_write" ON gallery_photos
 
 CREATE POLICY "ormawa_read" ON ormawa
   FOR SELECT USING (
-    (public.is_kabinet_publicly_readable(kabinet_id) AND status = 'Published')
+    (public.is_kabinet_publicly_readable(kabinet_id) AND is_published = true)
     OR public.get_my_role() IN ('SUPER_ADMIN', 'EDITOR_KONTEN')
   );
 
@@ -223,7 +222,6 @@ CREATE POLICY "ormawa_write" ON ormawa
   );
 
 -- 4. EVENTS (KALENDER FTI)
--- Pengunjung publik HANYA melihat Publik + Published. INTERNAL melihat semua.
 CREATE POLICY "events_read" ON events
   FOR SELECT USING (
     (visibility = 'Publik' AND status = 'Published' AND public.is_kabinet_publicly_readable(kabinet_id))
@@ -259,7 +257,7 @@ CREATE POLICY "events_delete" ON events
     )
   );
 
--- 5. ASPIRATIONS (Strict: NO anon SELECT/INSERT, hanya melalui API route service_role)
+-- 5. ASPIRATIONS (NO anon SELECT/INSERT, hanya melalui API route service_role)
 CREATE POLICY "aspirations_viewer_read" ON aspirations
   FOR SELECT USING (
     public.get_my_role() IN ('SUPER_ADMIN', 'ASPIRASI_VIEWER')
@@ -272,13 +270,21 @@ CREATE POLICY "aspirations_viewer_update" ON aspirations
     public.get_my_role() IN ('SUPER_ADMIN', 'ASPIRASI_VIEWER')
   );
 
--- 6. USER PROFILES
-CREATE POLICY "user_profiles_self_or_superadmin_read" ON user_profiles
+-- 6. PROFILES
+CREATE POLICY "profiles_self_or_superadmin_read" ON profiles
   FOR SELECT USING (
     id = auth.uid() OR public.get_my_role() = 'SUPER_ADMIN'
   );
 
-CREATE POLICY "user_profiles_superadmin_write" ON user_profiles
+CREATE POLICY "profiles_self_password_flag" ON profiles
+  FOR UPDATE USING (id = auth.uid())
+  WITH CHECK (
+    id = auth.uid()
+    AND role = (SELECT p.role FROM public.profiles p WHERE p.id = auth.uid())
+    AND is_active = (SELECT p.is_active FROM public.profiles p WHERE p.id = auth.uid())
+  );
+
+CREATE POLICY "profiles_superadmin_write" ON profiles
   FOR ALL USING (public.get_my_role() = 'SUPER_ADMIN')
   WITH CHECK (public.get_my_role() = 'SUPER_ADMIN');
 
@@ -295,15 +301,18 @@ INSERT INTO storage.buckets (id, name, public)
 VALUES ('aspirasi-attachments', 'aspirasi-attachments', false)
 ON CONFLICT (id) DO NOTHING;
 
+DROP POLICY IF EXISTS "public_media_read" ON storage.objects;
 CREATE POLICY "public_media_read" ON storage.objects
   FOR SELECT USING (bucket_id = 'public-media');
 
+DROP POLICY IF EXISTS "public_media_admin_write" ON storage.objects;
 CREATE POLICY "public_media_admin_write" ON storage.objects
   FOR INSERT WITH CHECK (
     bucket_id = 'public-media'
     AND public.get_my_role() IN ('SUPER_ADMIN', 'EDITOR_KONTEN')
   );
 
+DROP POLICY IF EXISTS "public_media_admin_delete" ON storage.objects;
 CREATE POLICY "public_media_admin_delete" ON storage.objects
   FOR DELETE USING (
     bucket_id = 'public-media'

@@ -45,14 +45,16 @@ CREATE TABLE IF NOT EXISTS kabinets (
   slug TEXT NOT NULL UNIQUE,
   periode TEXT NOT NULL,
   tagline TEXT DEFAULT '',
+  deskripsi TEXT DEFAULT '',
   visi TEXT DEFAULT '',
   misi JSONB NOT NULL DEFAULT '[]'::jsonb,
-  filosofi JSONB NOT NULL DEFAULT '{}'::jsonb,
-  struktur_image_url TEXT DEFAULT '',
+  filosofi_nama TEXT DEFAULT '',
+  filosofi_detail JSONB NOT NULL DEFAULT '[]'::jsonb,
   logo_url TEXT DEFAULT '',
   hero_image_url TEXT DEFAULT '',
-  stats JSONB NOT NULL DEFAULT '[]'::jsonb,
+  struktur_image_url TEXT DEFAULT '',
   status kabinet_status NOT NULL DEFAULT 'Draft',
+  stats JSONB NOT NULL DEFAULT '[]'::jsonb,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -101,9 +103,9 @@ CREATE TABLE IF NOT EXISTS cabinet_themes (
 CREATE TABLE IF NOT EXISTS dinas_biro (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   kabinet_id UUID NOT NULL REFERENCES kabinets(id) ON DELETE CASCADE,
-  nama TEXT NOT NULL,
-  short_name TEXT NOT NULL,
   slug TEXT NOT NULL,
+  nama TEXT NOT NULL,
+  nama_singkat TEXT NOT NULL,
   jenis dinas_jenis NOT NULL DEFAULT 'Dinas',
   subjudul TEXT DEFAULT '',
   deskripsi TEXT DEFAULT '',
@@ -114,7 +116,7 @@ CREATE TABLE IF NOT EXISTS dinas_biro (
   ketua_nama TEXT DEFAULT '',
   wakil_nama TEXT DEFAULT '',
   urutan INTEGER NOT NULL DEFAULT 0,
-  status publish_status NOT NULL DEFAULT 'Published',
+  is_published BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (kabinet_id, slug)
@@ -122,20 +124,21 @@ CREATE TABLE IF NOT EXISTS dinas_biro (
 
 CREATE INDEX IF NOT EXISTS idx_dinas_kabinet ON dinas_biro(kabinet_id, urutan);
 
--- 4. Staff & Pimpinan Dinas
+-- 4. Staff & Pimpinan Kabinet/Dinas
 CREATE TABLE IF NOT EXISTS staff (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   kabinet_id UUID NOT NULL REFERENCES kabinets(id) ON DELETE CASCADE,
-  dinas_id UUID NOT NULL REFERENCES dinas_biro(id) ON DELETE CASCADE,
+  dinas_id UUID REFERENCES dinas_biro(id) ON DELETE SET NULL,
   nama TEXT NOT NULL,
   jabatan TEXT NOT NULL DEFAULT 'Staf',
-  is_leader BOOLEAN NOT NULL DEFAULT false,
   jurusan TEXT DEFAULT '',
   angkatan TEXT DEFAULT '',
   foto_url TEXT DEFAULT '',
-  socials JSONB NOT NULL DEFAULT '{}'::jsonb,
+  instagram_url TEXT DEFAULT '',
+  linkedin_url TEXT DEFAULT '',
+  is_kabinet_inti BOOLEAN NOT NULL DEFAULT false,
   urutan INTEGER NOT NULL DEFAULT 0,
-  status publish_status NOT NULL DEFAULT 'Published',
+  is_published BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -148,33 +151,33 @@ CREATE TABLE IF NOT EXISTS programs (
   dinas_id UUID REFERENCES dinas_biro(id) ON DELETE SET NULL,
   nama TEXT NOT NULL,
   slug TEXT NOT NULL,
-  kategori TEXT DEFAULT 'Umum',
   deskripsi TEXT DEFAULT '',
   tanggal TEXT DEFAULT '',
   lokasi TEXT DEFAULT '',
-  sasaran TEXT DEFAULT '',
-  status_proker proker_status NOT NULL DEFAULT 'Akan Datang',
+  status proker_status NOT NULL DEFAULT 'Akan Datang',
   dokumentasi_url TEXT DEFAULT '',
-  featured BOOLEAN NOT NULL DEFAULT false,
-  publish_status publish_status NOT NULL DEFAULT 'Published',
+  is_featured BOOLEAN NOT NULL DEFAULT false,
+  is_published BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (kabinet_id, slug)
 );
 
-CREATE INDEX IF NOT EXISTS idx_programs_kabinet ON programs(kabinet_id, publish_status);
+CREATE INDEX IF NOT EXISTS idx_programs_kabinet ON programs(kabinet_id, is_published);
 
 -- 6. Galeri (Albums & Photos)
 CREATE TABLE IF NOT EXISTS gallery_albums (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   kabinet_id UUID NOT NULL REFERENCES kabinets(id) ON DELETE CASCADE,
+  dinas_id UUID REFERENCES dinas_biro(id) ON DELETE SET NULL,
   judul TEXT NOT NULL,
-  kategori TEXT DEFAULT 'Kegiatan',
-  tanggal TEXT DEFAULT '',
+  slug TEXT NOT NULL,
   deskripsi TEXT DEFAULT '',
   cover_url TEXT DEFAULT '',
-  status publish_status NOT NULL DEFAULT 'Published',
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  tanggal TEXT DEFAULT '',
+  is_published BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (kabinet_id, slug)
 );
 
 CREATE TABLE IF NOT EXISTS gallery_photos (
@@ -184,7 +187,6 @@ CREATE TABLE IF NOT EXISTS gallery_photos (
   image_url TEXT NOT NULL,
   caption TEXT DEFAULT '',
   urutan INTEGER NOT NULL DEFAULT 0,
-  status publish_status NOT NULL DEFAULT 'Published',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -205,7 +207,7 @@ CREATE TABLE IF NOT EXISTS ormawa (
   logo_url TEXT DEFAULT '',
   socials JSONB NOT NULL DEFAULT '{}'::jsonb,
   urutan INTEGER NOT NULL DEFAULT 0,
-  status publish_status NOT NULL DEFAULT 'Published',
+  is_published BOOLEAN NOT NULL DEFAULT true,
   UNIQUE (kabinet_id, slug)
 );
 
@@ -222,16 +224,18 @@ CREATE TABLE IF NOT EXISTS menu_items (
 
 CREATE TABLE IF NOT EXISTS site_settings (
   kabinet_id UUID PRIMARY KEY REFERENCES kabinets(id) ON DELETE CASCADE,
-  nama_organisasi TEXT NOT NULL DEFAULT 'BEM KM FTI',
-  subjudul_organisasi TEXT NOT NULL DEFAULT 'Universitas Andalas',
+  nama_organisasi TEXT NOT NULL DEFAULT 'BEM KM FTI UNAND',
+  subjudul_organisasi TEXT NOT NULL DEFAULT 'Fakultas Teknologi Informasi • Universitas Andalas',
   logo_url TEXT DEFAULT '',
   favicon_url TEXT DEFAULT '',
-  alamat TEXT DEFAULT 'Gedung PKM FTI UNAND, Kampus Limau Manis, Padang',
-  email TEXT DEFAULT 'bemkmfti.unand@gmail.com',
+  email TEXT DEFAULT 'bemkmftiunand@gmail.com',
+  telepon TEXT DEFAULT '',
+  alamat TEXT DEFAULT 'Gedung Fakultas Teknologi Informasi, Kampus Universitas Andalas, Limau Manis, Padang',
   instagram_url TEXT DEFAULT '',
-  sosmed JSONB NOT NULL DEFAULT '{}'::jsonb,
-  footer_desc TEXT DEFAULT 'Lembaga eksekutif mahasiswa tertinggi Fakultas Teknologi Informasi Universitas Andalas.',
-  footer_copyright TEXT DEFAULT '© 2026 BEM KM FTI Universitas Andalas.'
+  linkedin_url TEXT DEFAULT '',
+  youtube_url TEXT DEFAULT '',
+  tiktok_url TEXT DEFAULT '',
+  teks_footer TEXT DEFAULT '© 2026 BEM KM FTI Universitas Andalas.'
 );
 
 -- 9. Kalender FTI (Events)
@@ -262,7 +266,7 @@ SELECT
   e.id,
   e.kabinet_id,
   e.dinas_id,
-  d.short_name AS dinas_nama,
+  d.nama_singkat AS dinas_nama,
   e.judul,
   e.deskripsi,
   e.mulai,
@@ -282,11 +286,11 @@ CREATE TABLE IF NOT EXISTS aspirations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   kabinet_id UUID NOT NULL REFERENCES kabinets(id) ON DELETE CASCADE,
   tracking_code TEXT NOT NULL UNIQUE,
-  nama_pengirim TEXT DEFAULT 'Anonim',
+  nama TEXT DEFAULT 'Anonim',
   kategori TEXT NOT NULL,
   subjek TEXT NOT NULL,
   pesan TEXT NOT NULL,
-  attachment_path TEXT DEFAULT '',
+  attachment_path TEXT,
   ip_hash TEXT NOT NULL,
   status aspirasi_status NOT NULL DEFAULT 'Baru',
   assigned_dinas_id UUID REFERENCES dinas_biro(id) ON DELETE SET NULL,
@@ -299,14 +303,15 @@ CREATE TABLE IF NOT EXISTS aspirations (
 CREATE INDEX IF NOT EXISTS idx_aspirations_kabinet_status ON aspirations(kabinet_id, status, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_aspirations_ip_rate ON aspirations(ip_hash, created_at DESC);
 
--- 11. User Profiles (RBAC)
-CREATE TABLE IF NOT EXISTS user_profiles (
+-- 11. Profiles (RBAC)
+CREATE TABLE IF NOT EXISTS profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email TEXT NOT NULL UNIQUE,
-  nama TEXT NOT NULL,
+  full_name TEXT NOT NULL,
   role user_role NOT NULL DEFAULT 'INTERNAL',
   dinas_id UUID REFERENCES dinas_biro(id) ON DELETE SET NULL,
   must_change_password BOOLEAN NOT NULL DEFAULT true,
+  is_active BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -315,7 +320,6 @@ CREATE TABLE IF NOT EXISTS user_profiles (
 CREATE TABLE IF NOT EXISTS audit_logs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   actor_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-  actor_email TEXT DEFAULT '',
   action TEXT NOT NULL,
   target_type TEXT DEFAULT '',
   target_id TEXT DEFAULT '',
