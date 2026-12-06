@@ -2,7 +2,11 @@ import { requireAdminContext } from "@/lib/auth/admin-guard";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { DinasManager } from "@/components/admin/DinasManager";
-import type { PublicDinas, PublicDinasPhoto } from "@/lib/seed/vismayakriya-fallback";
+import type {
+  PublicDinas,
+  PublicDinasPhoto,
+  PublicStaff,
+} from "@/lib/seed/vismayakriya-fallback";
 
 export default async function AdminDinasPage() {
   const ctx = await requireAdminContext("/admin/dinas");
@@ -10,8 +14,9 @@ export default async function AdminDinasPage() {
 
   let dinas: PublicDinas[] = [];
   let photos: PublicDinasPhoto[] = [];
+  let staff: PublicStaff[] = [];
   if (supabase && ctx.selectedKabinet) {
-    const [dRes, pRes] = await Promise.all([
+    const [dRes, pRes, sRes] = await Promise.all([
       supabase
         .from("dinas_biro")
         .select("*")
@@ -22,9 +27,15 @@ export default async function AdminDinasPage() {
         .select("*")
         .eq("kabinet_id", ctx.selectedKabinet.id)
         .order("urutan", { ascending: true }),
+      supabase
+        .from("staff")
+        .select("*")
+        .eq("kabinet_id", ctx.selectedKabinet.id)
+        .order("urutan", { ascending: true }),
     ]);
     dinas = (dRes.data ?? []) as PublicDinas[];
     photos = (pRes.data ?? []) as PublicDinasPhoto[];
+    staff = (sRes.data ?? []) as PublicStaff[];
   }
 
   return (
@@ -39,6 +50,7 @@ export default async function AdminDinasPage() {
           kabinetId={ctx.selectedKabinet.id}
           initialDinas={dinas}
           initialPhotos={photos}
+          initialStaff={staff}
           isReadOnly={ctx.isReadOnly}
         />
       ) : (

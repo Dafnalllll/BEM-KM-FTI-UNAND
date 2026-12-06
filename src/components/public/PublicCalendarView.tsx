@@ -6,6 +6,7 @@ import dayGridPlugin from "@fullcalendar/react/daygrid";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
 import listPlugin from "@fullcalendar/react/list";
 import idLocale from "@fullcalendar/react/locales/id";
+import "@/styles/vismayakriya/calendar.css";
 import { Calendar, Download, ExternalLink, MapPin, X } from "lucide-react";
 import type { PublicDinas, PublicEvent } from "@/lib/seed/vismayakriya-fallback";
 import {
@@ -17,7 +18,6 @@ import {
 import { Card } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
 export function PublicCalendarView({
   events,
@@ -128,25 +128,35 @@ export function PublicCalendarView({
       </Card>
 
       {/* FullCalendar */}
-      <Card cardStyle={cardStyle} className="p-4 sm:p-6 overflow-x-auto">
-        <FullCalendar
-          key={isMobile ? "mobile-list" : "desktop-month"}
-          plugins={[dayGridPlugin, timeGridPlugin, listPlugin]}
-          initialView={isMobile ? "listWeek" : "dayGridMonth"}
-          locale={idLocale}
-          headerToolbar={{
-            left: "prev,next today",
-            center: "title",
-            right: "dayGridMonth,timeGridWeek,listWeek",
-          }}
-          events={calendarEvents}
-          eventClick={(info) => {
-            const ev = info.event.extendedProps as PublicEvent;
-            setActiveEvent(ev);
-          }}
-          height="auto"
-        />
-      </Card>
+      <div className="vk-calendar-shell">
+        <div className="vk-calendar-card overflow-x-auto">
+          <FullCalendar
+            key={isMobile ? "mobile-list" : "desktop-month"}
+            plugins={[dayGridPlugin, timeGridPlugin, listPlugin]}
+            initialView={isMobile ? "listWeek" : "dayGridMonth"}
+            locale={idLocale}
+            firstDay={0}
+            dayMaxEvents={3}
+            moreLinkText={(n) => `+${n} lebih`}
+            todayText="Hari ini"
+            dayText="Hari"
+            weekTextLong="Minggu"
+            monthText="Bulan"
+            listText="Agenda"
+            headerToolbar={{
+              left: "prev,next today",
+              center: "title",
+              right: "timeGridDay,timeGridWeek,dayGridMonth,listWeek",
+            }}
+            events={calendarEvents}
+            eventClick={(info) => {
+              const ev = info.event.extendedProps as PublicEvent;
+              setActiveEvent(ev);
+            }}
+            height="auto"
+          />
+        </div>
+      </div>
 
       {/* Event Detail Modal */}
       {activeEvent && (
@@ -218,20 +228,19 @@ export function PublicCalendarView({
                 href={buildGoogleCalendarUrl(activeEvent)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cms-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
+                className="btn btn-primary btn-sm"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                Tambah ke Google Calendar
+                <span>Tambah ke Google Calendar</span>
               </a>
-              <Button
+              <button
                 type="button"
-                size="sm"
-                variant="outline"
+                className="btn btn-secondary btn-sm"
                 onClick={() => handleDownloadIcs(activeEvent)}
               >
                 <Download className="h-3.5 w-3.5" />
-                Unduh .ics
-              </Button>
+                <span>Unduh .ics</span>
+              </button>
             </div>
           </Card>
         </div>

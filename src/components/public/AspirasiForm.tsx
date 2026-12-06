@@ -6,7 +6,7 @@ import Script from "next/script";
 import { CheckCircle2, Copy, AlertCircle, SearchCheck, Send } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { isValidTurnstileKey } from "@/lib/turnstile";
 
 declare global {
   interface Window {
@@ -21,6 +21,7 @@ declare global {
 
 export function AspirasiForm({ cardStyle }: { cardStyle?: string }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+  const turnstileEnabled = isValidTurnstileKey(siteKey);
   const turnstileRef = useRef<HTMLDivElement>(null);
 
   const [nama, setNama] = useState("");
@@ -36,7 +37,7 @@ export function AspirasiForm({ cardStyle }: { cardStyle?: string }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (!siteKey || !turnstileRef.current) return;
+    if (!turnstileEnabled || !turnstileRef.current) return;
     const tryRender = () => {
       if (window.turnstile && turnstileRef.current) {
         turnstileRef.current.innerHTML = "";
@@ -47,7 +48,7 @@ export function AspirasiForm({ cardStyle }: { cardStyle?: string }) {
       }
     };
     tryRender();
-  }, [siteKey]);
+  }, [turnstileEnabled, siteKey]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -132,18 +133,18 @@ export function AspirasiForm({ cardStyle }: { cardStyle?: string }) {
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <Link
             href={`/layanan/aspirasi/lacak?code=${encodeURIComponent(trackingCode)}`}
-            className="cms-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium"
+            className="btn btn-primary"
           >
             <SearchCheck className="h-4 w-4" />
-            Lacak Status Sekarang
+            <span>Lacak Status Sekarang</span>
           </Link>
-          <Button
+          <button
             type="button"
-            variant="outline"
+            className="btn btn-secondary"
             onClick={() => setTrackingCode(null)}
           >
-            Kirim Aspirasi Lain
-          </Button>
+            <span>Kirim Aspirasi Lain</span>
+          </button>
         </div>
       </Card>
     );
@@ -151,7 +152,7 @@ export function AspirasiForm({ cardStyle }: { cardStyle?: string }) {
 
   return (
     <Card cardStyle={cardStyle} className="p-6 sm:p-8 space-y-6">
-      {siteKey && (
+      {turnstileEnabled && (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js"
           strategy="afterInteractive"
@@ -257,7 +258,7 @@ export function AspirasiForm({ cardStyle }: { cardStyle?: string }) {
           </p>
         </div>
 
-        {siteKey && <div ref={turnstileRef} className="pt-1" />}
+        {turnstileEnabled && <div ref={turnstileRef} className="pt-1" />}
 
         <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
           <Link
@@ -266,10 +267,14 @@ export function AspirasiForm({ cardStyle }: { cardStyle?: string }) {
           >
             Sudah punya kode? Lacak Aspirasi →
           </Link>
-          <Button type="submit" disabled={loading}>
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn btn-primary"
+          >
             <Send className="h-4 w-4" />
-            {loading ? "Mengirim..." : "Kirim Aspirasi"}
-          </Button>
+            <span>{loading ? "Mengirim..." : "Kirim Aspirasi"}</span>
+          </button>
         </div>
       </form>
     </Card>

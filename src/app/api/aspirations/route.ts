@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { isValidTurnstileKey } from "@/lib/turnstile";
 
 const aspirasiSchema = z.object({
   nama: z.string().max(120).optional().default(""),
@@ -70,7 +71,7 @@ export async function POST(request: Request) {
 
     // Cloudflare Turnstile verification (when secret key is configured)
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
-    if (turnstileSecret) {
+    if (isValidTurnstileKey(turnstileSecret)) {
       if (!parsed.data.turnstileToken) {
         return NextResponse.json(
           { error: "Verifikasi keamanan Turnstile diperlukan." },

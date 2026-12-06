@@ -10,6 +10,7 @@ import {
 import { validateThemeContrast, getContrastRatio } from "../src/lib/theme/contrast";
 import { THEME_PRESETS } from "../src/lib/theme/presets";
 import { DEFAULT_THEME } from "../src/lib/theme/types";
+import { isValidTurnstileKey } from "../src/lib/turnstile";
 
 describe("1. Role Permissions & Login Redirects", () => {
   it("redirects each role to its designated landing route", () => {
@@ -130,5 +131,23 @@ describe("4. Cabinet Isolation & Archive Contract", () => {
     const scopedToA = records.filter((r) => r.kabinet_id === "kab-a");
     expect(scopedToA).toHaveLength(1);
     expect(scopedToA[0].nama).toBe("Proker A");
+  });
+});
+
+describe("5. Turnstile Key Placeholder Validation", () => {
+  it("rejects empty, short, and template placeholder Turnstile keys", () => {
+    expect(isValidTurnstileKey("")).toBe(false);
+    expect(isValidTurnstileKey(undefined)).toBe(false);
+    expect(isValidTurnstileKey(null)).toBe(false);
+    expect(isValidTurnstileKey("short")).toBe(false);
+    expect(isValidTurnstileKey("your-turnstile-site-key")).toBe(false);
+    expect(isValidTurnstileKey("your-turnstile-secret-key")).toBe(false);
+    expect(isValidTurnstileKey("my-placeholder-key-123")).toBe(false);
+    expect(isValidTurnstileKey("dummy-key-value-123")).toBe(false);
+  });
+
+  it("accepts real Cloudflare Turnstile keys", () => {
+    expect(isValidTurnstileKey("0x4AAAAAAA_real_site_key_value")).toBe(true);
+    expect(isValidTurnstileKey("1x00000000000000000000AA")).toBe(true);
   });
 });

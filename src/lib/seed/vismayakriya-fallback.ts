@@ -271,16 +271,17 @@ export const FALLBACK_DINAS: PublicDinas[] = [
     nama: "Audit & Kesekretariatan",
     nama_singkat: "Audkes",
     jenis: "Biro",
-    subjudul:
-      "Mengelola tata kelola administrasi surat-menyurat, pengarsipan digital kabinet, dan audit internal demi transparansi.",
-    deskripsi:
-      "Biro Audit Internal dan Kestari berperan dalam menjaga ketertiban, administrasi, dan keberlangsungan internal BEM KM FTI UNAND.",
-    visi: "Menjadi biro yang profesional, transparan, dan akuntabel dalam pengelolaan administrasi serta pengawasan internal.",
+    subjudul: "Mengelola tata kelola administrasi surat-menyurat, pengarsipan digital kabinet, dan audit internal demi transparansi.",
+    deskripsi: "Biro Audit Internal dan Kestari berperan dalam menjaga ketertiban, administrasi, dan keberlangsungan internal BEM KM FTI UNAND. Kestari mengelola administrasi, arsip, inventaris, serta sekretariat, sementara Audit Internal memantau dan mengevaluasi kinerja pengurus dan program kerja. Keduanya bersinergi menciptakan organisasi yang tertib, transparan, efisien, dan harmonis.",
+    visi: "Menjadi biro yang profesional, transparan, dan akuntabel dalam pengelolaan administrasi serta pengawasan internal, guna mendukung kinerja organisasi BEM KM FTI yang efektif, tertib, dan berintegritas.",
     misi: [
       "Membangun lingkungan organisasi yang solid dan harmonis.",
       "Menjalankan monitoring dan evaluasi secara konsisten.",
-      "Memastikan setiap pengurus memahami peran dan tanggung jawabnya.",
-    ],
+      "Menghadirkan program inovatif yang mendorong partisipasi pengurus.",
+      "Menanamkan nilai kebersamaan, kepedulian, dan sinergi.",
+      "Membangun komunikasi yang terbuka dan konstruktif.",
+      "Memastikan setiap pengurus memahami peran dan tanggung jawabnya."
+],
     ikon_url: "/vismayakriya/dinasvismayakriya/logo/Audkes.png",
     banner_url: "/vismayakriya/dinasvismayakriya/Foto bersama Press Release/Foto Press Release AUDKES.webp",
     ketua_nama: "Equilibrilio Adilia",
@@ -622,101 +623,1779 @@ export const FALLBACK_STAFF: PublicStaff[] = [
 
 export const FALLBACK_PROGRAMS: PublicProgram[] = [
   {
-    id: "p-1",
-    dinas_id: "d-audkes",
-    dinas_nama: "Biro Audkes",
-    dinas_slug: "audkes",
-    nama: "Maternal (Manajemen Kinerja Internal)",
-    slug: "maternal",
-    deskripsi:
-      "Menjaga kebersihan dan kerapian sekretariat serta penyusunan SOP dan PAP guna menciptakan lingkungan kerja yang teratur.",
-    tanggal: "Selama Kepengurusan",
-    lokasi: "Sekretariat BEM KM FTI UNAND",
-    status: "Berjalan",
-    dokumentasi_url: "",
-    is_featured: true,
-    is_published: true,
+    "id": "p-1",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "Maternal (Manajemen Kinerja Internal)",
+    "slug": "maternal",
+    "kategori": "Administrasi & Internal",
+    "deskripsi": "Menjaga kebersihan dan kerapian sekretariat melalui sistem piket rutin serta penyusunan SOP dan PAP guna menciptakan lingkungan kerja yang nyaman dan teratur.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "Sekretariat BEM KM FTI UNAND",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Piket",
+      "SOP",
+      "PAP",
+      "Disiplin"
+    ],
+    "objectives": [
+      "Program rutin pemeliharaan kebersihan dan kerapian ruang kesekretariatan BEM KM FTI UNAND sebagai penunjang kenyamanan dan produktivitas kerja pengurus."
+    ],
+    "activity_format": "Menetapkan jadwal piket dan sistem absensi, melakukan pemantauan serta evaluasi, pemberian sanksi bagi yang tidak melaksanakan tugas, serta penyusunan dan distribusi SOP dan PAP sebagai pedoman kerja pengurus, terdapat juga sistem poin untuk setiap pengurus BEM KM FTI UNAND.",
+    "target_audience": "Pengurus BEM KM FTI UNAND 2025/2026",
+    "is_featured": false,
+    "is_published": true
   },
   {
-    id: "p-2",
-    dinas_id: "d-audkes",
-    dinas_nama: "Biro Audkes",
-    dinas_slug: "audkes",
-    nama: "Harmoni Vismayakriya",
-    slug: "harmoni-vismayakriya",
-    deskripsi:
-      "Sarana refreshing dan penguatan solidaritas antar seluruh pengurus BEM KM FTI UNAND.",
-    tanggal: "Juni 2026",
-    lokasi: "Padang",
-    status: "Terlaksana",
-    dokumentasi_url: "",
-    is_featured: true,
-    is_published: true,
+    "id": "p-2",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "Sentra Arsip",
+    "slug": "sentra-arsip",
+    "kategori": "Administrasi",
+    "deskripsi": "Mengelola surat masuk dan surat keluar serta inventaris BEM KM FTI UNAND secara tertib. Program ini juga mencakup pengelolaan seluruh barang inventaris BEM KM FTI UNAND secara rapi dan terdata.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "Sekretariat BEM KM FTI UNAND",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Arsip",
+      "Surat",
+      "Inventaris"
+    ],
+    "objectives": [
+      "Program pengelolaan administrasi surat masuk dan keluar serta inventaris BEM KM FTI UNAND secara tertib dan terorganisir selama masa kepengurusan."
+    ],
+    "activity_format": "Melakukan pencatatan dan pengarsipan surat masuk–keluar menggunakan Microsoft Excel, berkoordinasi dengan pengurus terkait administrasi surat, melakukan pelabelan dan pengelolaan inventaris secara tertib dan terorganisir, termasuk dalam hal pengadaan barang, serta pemeliharaan barang yang ada pada inventaris BEM KM FTI UNAND.",
+    "target_audience": "Surat-surat dan inventaris di dalam Sekretariat BEM KM FTI UNAND 2025/2026",
+    "is_featured": false,
+    "is_published": true
   },
   {
-    id: "p-3",
-    dinas_id: "d-adkesma",
-    dinas_nama: "Dinas Adkesma",
-    dinas_slug: "adkesma",
-    nama: "Advotalk & Pengawalan Aspirasi",
-    slug: "advotalk",
-    deskripsi:
-      "Forum dialog terbuka mahasiswa bersama pimpinan fakultas untuk membahas isu akademik, UKT, dan fasilitas kampus.",
-    tanggal: "September 2026",
-    lokasi: "Aula FTI UNAND",
-    status: "Berjalan",
-    dokumentasi_url: "",
-    is_featured: true,
-    is_published: true,
+    "id": "p-3",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "Internal Performance Review",
+    "slug": "internal-performance-review",
+    "kategori": "Evaluasi & Audit",
+    "deskripsi": "Memberikan evaluasi menyeluruh terhadap progress program kerja yang telah terlaksana dari setiap dinas dan biro dalam BEM KM FTI UNAND 2025/2026.",
+    "tanggal": "3x Selama Kepengurusan",
+    "lokasi": "Ruangan Kelas & Online Meeting",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Evaluasi",
+      "Audit",
+      "Kinerja"
+    ],
+    "objectives": [
+      "Program evaluasi berkala terhadap progress program kerja dan kendala yang dihadapi setiap dinas dan biro dalam BEM KM FTI UNAND 2025/2026."
+    ],
+    "activity_format": "Evaluasi pengurus dilaksanakan melalui pertemuan seluruh pengurus BEM KM FTI UNAND 2025/2026. Pertemuan ini mencakup evaluasi pelaksanaan program kerja setiap dinas dan biro, serta penilaian kinerja seluruh pengurus sebagai bentuk pengukuran pencapaian selama kepengurusan berlangsung.",
+    "target_audience": "Pengurus BEM KM FTI UNAND 2025/2026",
+    "is_featured": false,
+    "is_published": true
   },
   {
-    id: "p-4",
-    dinas_id: "d-internal",
-    dinas_nama: "Dinas Internal",
-    dinas_slug: "internal",
-    nama: "BAKTI FTI & Kalibrasi Ormawa",
-    slug: "bakti-fti",
-    deskripsi:
-      "Penyambutan mahasiswa baru FTI serta penguatan kolaborasi antara BEM, Himpunan, dan UKMF di lingkungan FTI.",
-    tanggal: "Agustus 2026",
-    lokasi: "Kampus Limau Manis UNAND",
-    status: "Terlaksana",
-    dokumentasi_url: "",
-    is_featured: true,
-    is_published: true,
+    "id": "p-4",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "Harmoni Vismayakriya",
+    "slug": "harmoni-vismayakriya",
+    "kategori": "Internal & Keakraban",
+    "deskripsi": "Sebagai sarana refreshing sekaligus mempererat kebersamaan dan kedekatan antar seluruh pengurus BEM KM FTI UNAND 2025/2026.",
+    "tanggal": "2x Selama Kepengurusan",
+    "lokasi": "Lapangan Golf, Pantai, dll.",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Refreshing",
+      "Kebersamaan",
+      "Soliditas"
+    ],
+    "objectives": [
+      "Program kegiatan nonformal sebagai sarana refreshing sekaligus mempererat kebersamaan dan hubungan antar seluruh pengurus BEM KM FTI UNAND 2025/2026."
+    ],
+    "activity_format": "Penyelenggaraan kegiatan pertemuan seluruh pengurus BEM KM FTI UNAND 2025/2026 dalam suasana nonformal sebagai sarana membangun komunikasi yang baik, mempererat kebersamaan, dan memperkuat soliditas antar pengurus melalui rangkaian kegiatan yang bersifat rekreatif dan menyenangkan.",
+    "target_audience": "Pengurus BEM KM FTI UNAND 2025/2026",
+    "is_featured": false,
+    "is_published": true
   },
   {
-    id: "p-5",
-    dinas_id: "d-ristek",
-    dinas_nama: "Dinas Ristek",
-    dinas_slug: "ristek",
-    nama: "FTI Hackathon & Techcorner",
-    slug: "fti-hackathon",
-    deskripsi:
-      "Kompetisi pengembangan solusi teknologi inovatif dan publikasi riset mahasiswa FTI.",
-    tanggal: "Oktober 2026",
-    lokasi: "FTI UNAND",
-    status: "Akan Datang",
-    dokumentasi_url: "",
-    is_featured: true,
-    is_published: true,
+    "id": "p-5",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "Staff of The Month",
+    "slug": "sotm",
+    "kategori": "Apresiasi",
+    "deskripsi": "Program apresiasi bulanan bagi pengurus BEM KM FTI UNAND 2025/2026 yang menunjukkan kinerja dan dedikasi terbaik selama masa kepengurusan.",
+    "tanggal": "1x Setiap Bulan",
+    "lokasi": "Akun Instagram BEM KM FTI & Mading Sekretariat",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Apresiasi",
+      "Reward",
+      "Motivasi"
+    ],
+    "objectives": [
+      "Program apresiasi yang bertujuan menghargai pencapaian dan menumbuhkan semangat serta motivasi seluruh pengurus BEM KM FTI UNAND 2025/2026 dalam menjalankan tanggung jawabnya."
+    ],
+    "activity_format": "Program Staff of the Month merupakan bentuk apresiasi bagi satu pengurus terpilih yang menunjukkan kinerja terbaik, dengan penghargaan berupa publikasi pada Instagram dan mading FTI serta uang tunai atas kesepakatan bersama.",
+    "target_audience": "Pengurus BEM KM FTI UNAND 2025/2026",
+    "is_featured": false,
+    "is_published": true
   },
   {
-    id: "p-6",
-    dinas_id: "d-sosmasling",
-    dinas_nama: "Dinas Sosmasling",
-    dinas_slug: "sosmasling",
-    nama: "FTI Lentera Cakrawala & Bina Desa",
-    slug: "bina-desa",
-    deskripsi:
-      "Program pengabdian masyarakat, edukasi literasi digital, dan aksi pelestarian lingkungan bersama warga desa mitra.",
-    tanggal: "November 2026",
-    lokasi: "Desa Mitra Sumatera Barat",
-    status: "Akan Datang",
-    dokumentasi_url: "",
-    is_featured: true,
-    is_published: true,
+    "id": "p-6",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "Ornament (Organizational Development)",
+    "slug": "ornament",
+    "kategori": "Pengembangan Organisasi",
+    "deskripsi": "Meningkatkan mutu dan pemahaman organisasi bagi seluruh pengurus BEM KM FTI UNAND 2025/2026, sekaligus membangun kesadaran akan peran dan tanggung jawab dalam kepengurusan.",
+    "tanggal": "Agustus 2026",
+    "lokasi": "Ruang Seminar",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Wawasan",
+      "Organisasi",
+      "Upgrade"
+    ],
+    "objectives": [
+      "Meningkatkan pemahaman, wawasan, dan kemampuan organisasi pengurus BEM KM FTI UNAND, serta menumbuhkan kesadaran, tanggung jawab, dan semangat dalam menjalankan kepengurusan secara optimal."
+    ],
+    "activity_format": "Kegiatan ini dilaksanakan dalam bentuk pertemuan seluruh pengurus BEM KM FTI UNAND 2025/2026 yang bersifat semi formal, menghadirkan pemateri berpengalaman guna meningkatkan wawasan, kemampuan organisasi, dan membangun semangat kepengurusan secara menyeluruh.",
+    "target_audience": "Pengurus BEM KM FTI UNAND 2025/2026",
+    "is_featured": false,
+    "is_published": true
   },
+  {
+    "id": "p-7",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "Jejak Pengabdian",
+    "slug": "jejak-pengabdian",
+    "kategori": "Penutupan Kepengurusan",
+    "deskripsi": "Program penutup kepengurusan sebagai bentuk apresiasi dan kenangan bersama atas dedikasi seluruh pengurus BEM KM FTI UNAND 2025/2026 selama menjalankan amanah kepengurusan.",
+    "tanggal": "Di Akhir Kepengurusan",
+    "lokasi": "Convention Hall",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Perpisahan",
+      "Apresiasi",
+      "Kenangan"
+    ],
+    "objectives": [
+      "Program penutup kepengurusan sebagai ungkapan terima kasih dan apresiasi kepada seluruh pengurus BEM KM FTI UNAND 2025/2026 atas dedikasi yang telah diberikan selama masa kepengurusan."
+    ],
+    "activity_format": "Rangkaian kegiatan sebagai bentuk perayaan dan ungkapan terima kasih kepada seluruh pengurus BEM KM FTI UNAND 2025/2026 atas dedikasi dan amanah yang telah dijalankan selama masa kepengurusan.",
+    "target_audience": "Pengurus BEM KM FTI UNAND 2025/2026",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-8",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "Certificate of Service",
+    "slug": "certificate-of-service",
+    "kategori": "Penghargaan Resmi",
+    "deskripsi": "Program pemberian sertifikat kepada seluruh pengurus aktif BEM KM FTI UNAND 2025/2026 sebagai bukti pengakuan atas kontribusi dan dedikasi selama masa kepengurusan.",
+    "tanggal": "Di Akhir Kepengurusan",
+    "lokasi": "Sekretariat BEM KM FTI UNAND",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Sertifikat",
+      "Penghargaan",
+      "Legalitas"
+    ],
+    "objectives": [
+      "Program pemberian sertifikat sebagai bentuk penghargaan resmi kepada seluruh pengurus BEM KM FTI UNAND 2025/2026 atas kinerja dan kontribusi selama masa kepengurusan."
+    ],
+    "activity_format": "Melakukan pendataan seluruh pengurus BEM KM FTI UNAND beserta dinas/biro dan jabatannya, dilanjutkan dengan pencetakan dan pembagian sertifikat kepada seluruh anggota aktif pada akhir masa kepengurusan.",
+    "target_audience": "Pengurus BEM KM FTI UNAND 2025/2026",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-9",
+    "dinas_id": "d-audkes",
+    "dinas_nama": "Biro Audkes",
+    "dinas_slug": "audkes",
+    "nama": "VisMart",
+    "slug": "vismart",
+    "kategori": "Usaha Mandiri",
+    "deskripsi": "Kegiatan penjualan kebutuhan KM FTI UNAND secara offline di sekretariat guna memudahkan seluruh KM FTI UNAND dalam memenuhi kebutuhannya.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "Sekretariat BEM KM FTI UNAND",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Audkes",
+      "Kantin",
+      "Offline",
+      "Layanan"
+    ],
+    "objectives": [
+      "Mempermudah pemenuhan kebutuhan KM FTI UNAND melalui penyediaan barang secara langsung di sekretariat dengan sistem yang terorganisir dan efisien."
+    ],
+    "activity_format": "Menyediakan makanan ringan dan minuman bagi mahasiswa FTI UNAND, dengan pengecekan dan penambahan produk setiap minggu, pencatatan pengeluaran dan pemasukan, stok produk, serta akumulasi untung rugi secara berkala.",
+    "target_audience": "Mahasiswa Fakultas Teknologi Informasi",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-10",
+    "dinas_id": "d-kso",
+    "dinas_nama": "Biro KSO",
+    "dinas_slug": "kso",
+    "nama": "RUKES (Ruang Kesenian)",
+    "slug": "rukes",
+    "kategori": "Seni & Seni Tari",
+    "deskripsi": "Ruang Kegiatan Seni (RUKES) merupakan program kerja Bidang Kesenian dan Olahraga (KSO) yang menjadi wadah bagi mahasiswa FTI untuk menyalurkan dan mengembangkan minat serta bakat di bidang seni, khususnya seni tari. Kegiatan ini berfokus pada latihan rutin dan persiapan penampilan untuk mendukung berbagai acara fakultas maupun kegiatan BEM.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "PKM Fakultas Teknologi Informasi",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "KSO",
+      "Seni",
+      "Tari",
+      "Penampilan"
+    ],
+    "objectives": [
+      "Menjadi wadah bagi mahasiswa FTI dalam mengembangkan minat dan bakat di bidang seni tari, serta menyediakan pengisi acara yang menarik yang dapat memeriahkan suatu acara fakultas."
+    ],
+    "activity_format": "Melaksanakan latihan intensif sebulan sebelum penampilan (3-4 minggu), disertai pemantauan dan pengontrolan latihan melalui absensi, serta menampilkan pertunjukan pada acara besar Fakultas maupun event BEM.",
+    "target_audience": "Seluruh mahasiswa Fakultas Teknologi Informasi",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-11",
+    "dinas_id": "d-kso",
+    "dinas_nama": "Biro KSO",
+    "dinas_slug": "kso",
+    "nama": "RUKO (Ruang Kegiatan Olahraga)",
+    "slug": "ruko",
+    "kategori": "Olahraga",
+    "deskripsi": "Ruang Kegiatan Olahraga merupakan wadah bagi mahasiswa FTI untuk menyalurkan minat di bidang olahraga, khususnya basket dan futsal. Kegiatan ini dilakukan secara rutin, dalam rangka mempersiapkan untuk lomba atau turnamen yang melibatkan perwakilan fakultas.",
+    "tanggal": "Basket: Setiap Kamis | Futsal: Setiap Rabu",
+    "lokasi": "Basket: Ampang Arena Basketball / HBT | Futsal: KM Futsal / 777 Futsal",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "KSO",
+      "Basket",
+      "Futsal",
+      "Latihan"
+    ],
+    "objectives": [
+      "Menjadi wadah bagi mahasiswa FTI di bidang olahraga."
+    ],
+    "activity_format": "Latihan Rutin.",
+    "target_audience": "Mahasiswa Fakultas Teknologi Informasi",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-12",
+    "dinas_id": "d-kso",
+    "dinas_nama": "Biro KSO",
+    "dinas_slug": "kso",
+    "nama": "FTI CUP",
+    "slug": "fti-cup",
+    "kategori": "Turnamen Olahraga",
+    "deskripsi": "Turnamen futsal dan basket antar perwakilan angkatan dan jurusan di FTI, yang bertujuan sebagai wadah kompetisi dan kebersamaan antar mahasiswa.",
+    "tanggal": "November 2026",
+    "lokasi": "Menyesuaikan",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "KSO",
+      "Turnamen",
+      "Futsal",
+      "Basket"
+    ],
+    "objectives": [
+      "Meningkatkan sportivitas dan semangat kompetisi mahasiswa, mempererat hubungan antar mahasiswa FTI, serta menjadi sarana penyaluran minat dan bakat di bidang olahraga."
+    ],
+    "activity_format": "Turnamen futsal dan basket antar mahasiswa FTI",
+    "target_audience": "Mahasiswa FTI",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-13",
+    "dinas_id": "d-kso",
+    "dinas_nama": "Biro KSO",
+    "dinas_slug": "kso",
+    "nama": "FTI SPORT",
+    "slug": "fti-sport",
+    "kategori": "Olahraga Pengurus",
+    "deskripsi": "FTI sport merupakan kegiatan olahraga yang diselenggarakan untuk mahasiswa BEM FTI sebagai sarana menyalurkan minat dan bakat di bidang olahraga. Kegiatan ini juga bertujuan untuk mempererat hubungan antara anggota BEM KM FTI melalui aktivitas yang sehat dan kebersamaan.",
+    "tanggal": "2 bulan sekali (Juni, Agustus, Oktober, November)",
+    "lokasi": "Lapangan Queen",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "KSO",
+      "Olahraga",
+      "Sehat",
+      "Kebersamaan"
+    ],
+    "objectives": [
+      "Menyalurkan minat dan bakat pengurus BEM FTI di bidang olahraga.",
+      "Meningkatkan kebersamaan dan solidaritas antar pengurus BEM KM FTI UNAND.",
+      "Mendorong gaya hidup sehat di lingkungan BEM KM FTI."
+    ],
+    "activity_format": "Kegiatan olahraga bersama.",
+    "target_audience": "Pengurus BEM KM FTI UNAND",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-14",
+    "dinas_id": "d-adkesma",
+    "dinas_nama": "Dinas Adkesma",
+    "dinas_slug": "adkesma",
+    "nama": "DataBase",
+    "slug": "database",
+    "kategori": "Data & Pendataan",
+    "deskripsi": "Sebagai media layanan dalam menampung data (permasalahan UKT, KIP-K, Magang dan beasiswa ) mahasiswa FTI).",
+    "tanggal": "Selama Masa Kepengurusan",
+    "lokasi": "Google Form, Google Drive.",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Adkesma",
+      "Database",
+      "Survei",
+      "UKT"
+    ],
+    "objectives": [
+      "Data digunakan sebagai alat pembantu untuk menyelesaikan permasalahan di KM FTI."
+    ],
+    "activity_format": "Pelaksanaan survei kepada KM FTI guna mengumpulkan data.",
+    "target_audience": "KM FTI.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-15",
+    "dinas_id": "d-adkesma",
+    "dinas_nama": "Dinas Adkesma",
+    "dinas_slug": "adkesma",
+    "nama": "Sekawan",
+    "slug": "sekawan",
+    "kategori": "Seminar Kemahasiswaan",
+    "deskripsi": "Kegiatan seminar yang dilakukan untuk mahasiswa FTI terkait persiapan mengikuti program beasiswa dan seminar terkait prospek kerja lulusan FTI serta menyebar informasi seminar seputar kemahasiswaan.",
+    "tanggal": "Juni & Oktober",
+    "lokasi": "Seminar F Universitas Andalas, Via Gmeet/Zoom",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Adkesma",
+      "Seminar",
+      "Beasiswa",
+      "Magang"
+    ],
+    "objectives": [
+      "Pengenalan lembaga penyedia beasiswa serta perusahaan target tempat magang agar meningkatkan persentase kemungkinan diterimanya KM FTI dalam beasiswa dan company tempat magang terkait."
+    ],
+    "activity_format": "Pelaksanaan seminar dengan tema prospek kerja dan beasiswa.",
+    "target_audience": "Mahasiswa Fakultas Teknologi Informasi.",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-16",
+    "dinas_id": "d-adkesma",
+    "dinas_nama": "Dinas Adkesma",
+    "dinas_slug": "adkesma",
+    "nama": "Interscholar",
+    "slug": "interscholar",
+    "kategori": "Informasi Beasiswa",
+    "deskripsi": "Membagikan dan mensosialisasikan Info-info terkait beasiswa dan magang baik dari dalam maupun luar universitas, negeri maupun swasta.",
+    "tanggal": "Selama Masa Kepengurusan.",
+    "lokasi": "Instagram, WhatsApp.",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Adkesma",
+      "Beasiswa",
+      "Magang",
+      "Info"
+    ],
+    "objectives": [
+      "Mempercepat penyebaran informasi terhadap KM FTI"
+    ],
+    "activity_format": "Membagikan dan mensosialisasikan Info-info terkait beasiswa dan magang baik dari dalam maupun luar universitas, negeri maupun swasta.",
+    "target_audience": "Mahasiswa KM FTI.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-17",
+    "dinas_id": "d-adkesma",
+    "dinas_nama": "Dinas Adkesma",
+    "dinas_slug": "adkesma",
+    "nama": "IPK+",
+    "slug": "ipk-plus",
+    "kategori": "Akademik & Belajar",
+    "deskripsi": "Sebagai sarana penyimpanan soal-soal ujian, e-book, cheatsheet, dan materi untuk membantu mahasiswa FTI dalam perkuliahan.",
+    "tanggal": "H-5 UTS/UAS",
+    "lokasi": "Google Drive",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Adkesma",
+      "Bank Soal",
+      "E-Book",
+      "Materi"
+    ],
+    "objectives": [
+      "Membantu mahasiswa KM FTI mendapatkan akses lebih mudah kepada bahan belajar yang dapat meningkatkan nilai akademik."
+    ],
+    "activity_format": "Pengumpulan e-book, soal-soal latihan, UTS dan UAS dalam satu database open access untuk seluruh mahasiswa KM FTI.",
+    "target_audience": "Mahasiswa Fakultas Teknologi Informasi.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-18",
+    "dinas_id": "d-adkesma",
+    "dinas_nama": "Dinas Adkesma",
+    "dinas_slug": "adkesma",
+    "nama": "Sahabat FTI",
+    "slug": "sahabat-fti",
+    "kategori": "Advokasi & Layanan",
+    "deskripsi": "Sebagai layanan untuk mahasiswa FTI bisa menyampaikan permasalahan atau keluh kesah yang menghambat perkuliahan.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "WhatsApp",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Adkesma",
+      "Advokasi",
+      "Keluh Kesah",
+      "Aspirasi"
+    ],
+    "objectives": [
+      "ADKESMA menjadi sarana penampungan aspirasi dan keluh kesah mahasiswa sehingga permasalahan di lingkungan KM FTI"
+    ],
+    "activity_format": "ADKESMA menjadi pusat aduan mahasiswa KM FTI untuk menyampaikan aspirasi serta permasalahan yang dirasa menghambat selama masa perkuliahan.",
+    "target_audience": "Mahasiswa KM FTI.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-19",
+    "dinas_id": "d-adkesma",
+    "dinas_nama": "Dinas Adkesma",
+    "dinas_slug": "adkesma",
+    "nama": "Mabacare",
+    "slug": "mabacare",
+    "kategori": "Layanan Mahasiswa Baru",
+    "deskripsi": "Sebagai media layanan dengan melakukan pendataan mahasiswa baru dan memberikan bantuan serta edukasi mengenai hal-hal yang berkaitan dengan Fakultas Teknologi Informasi kepada mahasiswa baru",
+    "tanggal": "Minggu ke 1 April s/d Minggu ke 1 September",
+    "lokasi": "Instagram, WhatsApp Group.",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Adkesma",
+      "Maba",
+      "Pendataan",
+      "Edukasi"
+    ],
+    "objectives": [
+      "Mempercepat alur informasi kepada mahasiswa baru dan meminimalisir misinformasi."
+    ],
+    "activity_format": "Media layanan dengan melakukan pendataan mahasiswa baru, dan memberikan bantuan serta edukasi mengenai hal-hal yang berkaitan dengan Fakultas Teknologi Informasi kepada Mahasiswa Baru.",
+    "target_audience": "Mahasiswa Baru  FTI.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-20",
+    "dinas_id": "d-adkesma",
+    "dinas_nama": "Dinas Adkesma",
+    "dinas_slug": "adkesma",
+    "nama": "Advotalk",
+    "slug": "advotalk",
+    "kategori": "Audiensi Akademik",
+    "deskripsi": "Sarana advokasi permasalahan mahasiswa dan audiensi terkait informasi-informasi akademik yang akan disampaikan kepada mahasiswa Teknologi Informasi.",
+    "tanggal": "Selama Masa Kepengurusan",
+    "lokasi": "Fakultas Teknologi Informasi",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Adkesma",
+      "Advotalk",
+      "Audiensi",
+      "Akademik"
+    ],
+    "objectives": [
+      "Bentuk cepat tanggap ADKESMA dalam penyelesaian masalah di lingkungan KM FTI sebelum diselesaikan di tingkat lebih serius."
+    ],
+    "activity_format": "Bincang singkat secara semi-formal dengan para petinggi di lingkungan KM FTI dalam rangka mendiskusikan permasalahan ringan di lingkungan KM FTI.",
+    "target_audience": "Mahasiswa KM FTI.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-21",
+    "dinas_id": "d-adkesma",
+    "dinas_nama": "Dinas Adkesma",
+    "dinas_slug": "adkesma",
+    "nama": "Vismacare",
+    "slug": "vismacare",
+    "kategori": "Bantuan Finansial",
+    "deskripsi": "Sebagai sarana untuk menyalurkan sumbangan untuk mahasiswa yang terkendala UKT",
+    "tanggal": "1x Dalam Masa Kepengurusan (Mendekati Pembayaran UKT)",
+    "lokasi": "Whatsapp, Instagram",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Adkesma",
+      "UKT",
+      "Donasi",
+      "Sumbangan"
+    ],
+    "objectives": [
+      "Membantu menyelesaikan permasalah UKT bagi KM FTI yang terkendala."
+    ],
+    "activity_format": "Mengadakan open donasi dan menyalurkan hasil donasi kepada Mahasiswa KM FTI yang terkendala dalam permasalahan UKT.",
+    "target_audience": "Mahasiswa KM FTI.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-22",
+    "dinas_id": "d-eksternal",
+    "dinas_nama": "Dinas Eksternal",
+    "dinas_slug": "eksternal",
+    "nama": "BEM Visit",
+    "slug": "bem-visit",
+    "kategori": "Diplomasi & Relasi",
+    "deskripsi": "Memperkenalkan FTI serta menjalin silaturahmi dengan BEM KM Fakultas lain maupun organisasi, baik di lingkungan UNAND maupun di luar UNAND",
+    "tanggal": "April 2026 - September 2026",
+    "lokasi": "Universitas Andalas",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Eksternal",
+      "Diplomasi",
+      "BEM Visit",
+      "Silaturahmi"
+    ],
+    "objectives": [
+      "Memperkenalkan FTI, menjalin silaturahmi dan melakukan sharing session dengan BEM KM Fakultas lain/organisasi, baik yang didalam UNAND maupun diluar UNAND."
+    ],
+    "activity_format": "Melakukan kegiatan mengunjungi dan dikunjungi oleh BEM KM FTI ke BEM KM lain/organisasi yang ada di kampus maupun luar kampus dan melakukan diskusi untuk mempererat hubungan kedepannya.",
+    "target_audience": "BEM Fakultas/Organisasi di UNAND atau diluar UNAND",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-23",
+    "dinas_id": "d-eksternal",
+    "dinas_nama": "Dinas Eksternal",
+    "dinas_slug": "eksternal",
+    "nama": "Explore FTI",
+    "slug": "explore-fti",
+    "kategori": "Promosi & Sosialisasi",
+    "deskripsi": "Memperkenalkan FTI kepada siswa sekolah dari akademis sampai non-akademis dan Memotivasi siswa untuk mau melanjutkan pendidikan ke jenjang berikutnya.",
+    "tanggal": "Agustus-September 2026",
+    "lokasi": "SMA 2 Padang, SMA 3 Padang, SMA 1 Pariaman (Opsional)",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "Eksternal",
+      "SMA",
+      "Promosi",
+      "Jurusan"
+    ],
+    "objectives": [
+      "Memperkenalkan FTI kepada siswa sekolah serta menarik minat mereka untuk melanjutkan pendidikan di bidang terkait."
+    ],
+    "activity_format": "Memberikan edukasi kepada siswa dan siswi kelas XII terkait pentingnya peran teknologi dan mempromosikan Fakultas Teknologi Informasi serta ketiga jurusan didalamnya.",
+    "target_audience": "Siswa/i SLTA Sederajat",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-24",
+    "dinas_id": "d-eksternal",
+    "dinas_nama": "Dinas Eksternal",
+    "dinas_slug": "eksternal",
+    "nama": "Media Partner",
+    "slug": "media-partner",
+    "kategori": "Kemitraan",
+    "deskripsi": "Media partner merupakan kegiatan yang mempromosikan suatu kegiatan yang diadakan oleh FTI dan lembaga lain sebagai bentuk kerjasama sesuai dengan kesepakatan yang di buat serta mencari mitra kerjasama (partnership) untuk mendapatkan keuntungan bagi BEM KM FTI",
+    "tanggal": "Selama periode kepengurusan.",
+    "lokasi": "Universitas Andalas",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Eksternal",
+      "Media Partner",
+      "Kerjasama",
+      "Partnership"
+    ],
+    "objectives": [
+      "Membangun kerja sama strategis dengan berbagai pihak guna mendukung keberlangsungan dan pengembangan kegiatan FTI."
+    ],
+    "activity_format": "Media partner merupakan kegiatan yang mempromosikan suatu kegiatan yang diadakan oleh FTI dan lembaga lain sebagai bentuk kerjasama sesuai dengan kesepakatan yang dibuat.",
+    "target_audience": "Pihak partnership dan sosial media BEM.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-25",
+    "dinas_id": "d-eksternal",
+    "dinas_nama": "Dinas Eksternal",
+    "dinas_slug": "eksternal",
+    "nama": "FTI Reconnect",
+    "slug": "fti-reconnect",
+    "kategori": "Alumni Insight",
+    "deskripsi": "Menjalin tali silaturahmi bersama alumni serta mendapat insight baru mengenai dunia kerja/ kehidupan setelah menamatkan perkuliahan.",
+    "tanggal": "Oktober 2026",
+    "lokasi": "Gedung seminar/gedung kelas Universtas Andalas",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "Eksternal",
+      "Alumni",
+      "IKA FTI",
+      "Dunia Kerja"
+    ],
+    "objectives": [
+      "Memperkuat relasi dengan alumni dan memberikan perspektif mengenai dunia kerja setelah perkuliahan."
+    ],
+    "activity_format": "Mengadakan temu ramah/forum diskusi bersama alumni. Dengan ditetapkannya sebuah tema dari acara “Alumni Insight” hingga dapat menjalin hubungan baik melalui seminar dengan mengundang IKA FTI.",
+    "target_audience": "IKA FTI UNAND dan KM FTI",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-26",
+    "dinas_id": "d-eksternal",
+    "dinas_nama": "Dinas Eksternal",
+    "dinas_slug": "eksternal",
+    "nama": "FTI FutureLink",
+    "slug": "fti-futurelink",
+    "kategori": "Kunjungan Industri",
+    "deskripsi": "Memperkenalkan FTI serta menjalin silaturahmi dan kerjasama serta mendapat gambaran mengenai perusahaan, budaya kerja perusahaan dan rekrutmen karyawan terutama untuk lulusan FTI.",
+    "tanggal": "Oktober 2026",
+    "lokasi": "Kominfo, PT. Semen Padang",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "Eksternal",
+      "Industri",
+      "Perusahaan",
+      "Rekrutmen"
+    ],
+    "objectives": [
+      "Membangun hubungan dengan pihak industri sekaligus memberikan wawasan mengenai dunia kerja, budaya perusahaan, dan peluang karir bagi lulusan FTI."
+    ],
+    "activity_format": "Melakukan kunjungan ke Perusahaan yang memanfaatkan teknologi informasi untuk menambah relasi, pengalaman dan pengetahuan terkait dunia kerja.",
+    "target_audience": "Perusahaan atau start up yang memanfaatkan teknologi informasi.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-27",
+    "dinas_id": "d-eksternal",
+    "dinas_nama": "Dinas Eksternal",
+    "dinas_slug": "eksternal",
+    "nama": "Delegasi",
+    "slug": "delegasi",
+    "kategori": "Representasi BEM",
+    "deskripsi": "Mewakili serta memenuhi undangan dari pihak eksternal, seperti organisasi mahasiswa, instansi, maupun lembaga lainnya, sebagai bentuk representasi BEM untuk menjalin komunikasi, memperluas relasi, serta menjaga citra FTI di lingkungan eksternal.",
+    "tanggal": "Selama masa kepengurusan.",
+    "lokasi": "Fleksibel sesuai dengan lokasi yang diselenggarakan oleh pihak pengundang.",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Eksternal",
+      "Delegasi",
+      "Representasi",
+      "Undangan"
+    ],
+    "objectives": [
+      "Mewakili BEM dalam menjalin komunikasi, memperluas relasi, serta mengikuti berbagai agenda yang diselenggarakan oleh pihak pengundang."
+    ],
+    "activity_format": "Mengirim perwakilan untuk menghadiri berbagai agenda eksternal yang dilaksanakan di lingkungan universitas andalas maupun di luar kampus sesuai lokasi yang ditentukan.",
+    "target_audience": "Pihak - pihak yang mengundang BEM KM FTI, baik dari dalam maupun luar lingkungan Universitas Andalas.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-28",
+    "dinas_id": "d-internal",
+    "dinas_nama": "Dinas Internal",
+    "dinas_slug": "internal",
+    "nama": "Bakti FTI",
+    "slug": "bakti-fti",
+    "kategori": "Orientasi Kampus",
+    "deskripsi": "Kegiatan untuk memperkenalkan hal terkait kemahasiswaan, organisasi, maupun lingkungan belajar di Fakultas Teknologi Informasi kepada mahasiswa baru.",
+    "tanggal": "14 & 17 Agustus 2026",
+    "lokasi": "Seminar E, F dan Aula Pasca Sarjana (Hari 1) | Gedung Serbaguna Hukum (Hari 2)",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Internal",
+      "Bakti",
+      "Maba",
+      "Orientasi"
+    ],
+    "objectives": [
+      "Untuk memperkenalkan hal terkait kemahasiswaan, organisasi, maupun lingkungan belajar di Fakultas Teknologi Informasi kepada mahasiswa baru."
+    ],
+    "activity_format": "Pembentukan panitia Bakti FTI 2026, koordinasi rutin dengan panitia, dan mengawasi jalannya kegiatan BAKTI FTI yang dilaksanakan oleh kepanitian angkatan 2024.",
+    "target_audience": "Mahasiswa baru FTI angkatan 2026",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-29",
+    "dinas_id": "d-internal",
+    "dinas_nama": "Dinas Internal",
+    "dinas_slug": "internal",
+    "nama": "VisGo",
+    "slug": "visgo",
+    "kategori": "Gotong Royong",
+    "deskripsi": "Melaksanakan kegiatan gotong royong dalam menjaga PKM yang dilaksanakan bersama oleh lembaga-lembaga di lingkungan FTI. Kegiatan ini dilakukan melalui pembersihan PKM secara bersama-sama sebagai bentuk kerja bersama dalam merawat ruang kegiatan mahasiswa.",
+    "tanggal": "VisGo 1: 9 September 2026",
+    "lokasi": "PKM FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Internal",
+      "VisGo",
+      "Goro",
+      "PKM"
+    ],
+    "objectives": [
+      "Mewujudkan lingkungan PKM FTI yang bersih dan nyaman serta mempererat kerja sama antar anggota BEM KM FTI dengan lembaga dan UKMF di FTI."
+    ],
+    "activity_format": "Membersihkan PKM FTI secara gotong royong serta memastikan goro terlaksana secara kekeluargaan dan saling tolong menolong.",
+    "target_audience": "BEM KM FTI dan lembaga atau UKMF di FTI.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-30",
+    "dinas_id": "d-internal",
+    "dinas_nama": "Dinas Internal",
+    "dinas_slug": "internal",
+    "nama": "FTI Parade",
+    "slug": "fti-parade",
+    "kategori": "Selebrasi Wisuda",
+    "deskripsi": "Kegiatan arak-arak dengan menggabungkan ketiga himpunan dan membawa nama FTI untuk menyambut wisudawan FTI sekaligus menjadi sarana mempererat rasa kebersamaan antar KM FTI.",
+    "tanggal": "Wisuda II - V Selama masa Kepengurusan",
+    "lokasi": "Auditorium menuju FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Internal",
+      "Parade",
+      "Wisuda",
+      "Kebersamaan"
+    ],
+    "objectives": [
+      "Untuk melepas wisudawan dan sebagai sarana silaturahmi antara KM FTI dan wisudawan yang akan dilepas."
+    ],
+    "activity_format": "Melepas wisudawan dengan mengantarkan wisudawan dari Auditorium menuju FTI serta memeriahkan wisuda FTI oleh KM FTI.",
+    "target_audience": "KM FTI",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-31",
+    "dinas_id": "d-internal",
+    "dinas_nama": "Dinas Internal",
+    "dinas_slug": "internal",
+    "nama": "InKor",
+    "slug": "inkor",
+    "kategori": "Koordinasi Ormawa",
+    "deskripsi": "Sebuah forum yang mewadahi ORMAWA di FTI untuk berdiskusi dan berkoordinasi terkait isu, saran, rencana terkait permasalahan yang ada di lingkungan FTI.",
+    "tanggal": "InKor 1: Kamis, 23 April 2026 | InKor 2: Kamis, 20 Agustus 2026",
+    "lokasi": "Ruang Rapat FTI",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Internal",
+      "InKor",
+      "Ormawa",
+      "Diskusi"
+    ],
+    "objectives": [
+      "Menjalin komunikasi dan koordinasi antar lembaga yang ada di FTI."
+    ],
+    "activity_format": "Melakukan diskusi terkait isu/permasalahan, menemukan solusi antar lembaga, dan mewadahi setiap aspirasi lembaga di lingkup FTI.",
+    "target_audience": "Lembaga yang ada di FTI",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-32",
+    "dinas_id": "d-internal",
+    "dinas_nama": "Dinas Internal",
+    "dinas_slug": "internal",
+    "nama": "Kalender FTI",
+    "slug": "kalender-fti",
+    "kategori": "Informasi Ormawa",
+    "deskripsi": "Penyusunan dan pendataan kegiatan ormawa dalam bentuk kalender bulanan. Kalender ini akan dipublikasikan pada sosial media BEM KM FTI dan berfungsi sebagai media informasi terkait jadwal kegiatan ormawa serta mudah diakses oleh KM FTI.",
+    "tanggal": "Awal setiap bulan selama masa kepengurusan",
+    "lokasi": "Instagram BEM KM FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Internal",
+      "Kalender",
+      "Agenda",
+      "Medsos"
+    ],
+    "objectives": [
+      "Menyediakan informasi jadwal kegiatan ormawa FTI yang terstruktur dan mudah diakses guna meningkatkan keteraturan serta koordinasi antar lembaga."
+    ],
+    "activity_format": "Melakukan pendataan jadwal proker, follow up pembaruan jadwal bulanan, serta koordinasi potensi bentrokan jadwal kegiatan.",
+    "target_audience": "Lembaga di FTI",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-33",
+    "dinas_id": "d-internal",
+    "dinas_nama": "Dinas Internal",
+    "dinas_slug": "internal",
+    "nama": "Graduation Needs",
+    "slug": "graduation-needs",
+    "kategori": "Layanan Wisuda",
+    "deskripsi": "Kegiatan yang dilakukan untuk penyediaan barang berupa pembelian salempang dan medali untuk wisudawan/ti FTI dengan tujuan memudahkan wisudawan/ti mempersiapkan acara wisudanya.",
+    "tanggal": "Wisuda II-V selama kepengurusan.",
+    "lokasi": "Fakultas Teknologi Informasi",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Internal",
+      "Wisuda",
+      "Selempang",
+      "Medali"
+    ],
+    "objectives": [
+      "Menyediakan kebutuhan wisuda, seperti selempang dan medali untuk wisudawan/ti Fakultas Teknologi Informasi."
+    ],
+    "activity_format": "Menyediakan selempang dan medali serta penyerahan kepada wisudawan/ti Fakultas Teknologi Informasi.",
+    "target_audience": "Wisudawan/ti Fakultas Teknologi Informasi.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-34",
+    "dinas_id": "d-internal",
+    "dinas_nama": "Dinas Internal",
+    "dinas_slug": "internal",
+    "nama": "SaMawa",
+    "slug": "samawa",
+    "kategori": "Kunjungan Internal",
+    "deskripsi": "Kegiatan kunjungan BEM KM FTI ke HIMA dan UKMF di lingkungan FTI untuk mengenal struktur organisasi serta program kerja yang dijalankan, sekaligus sebagai sarana menjalin silaturahmi dan mempererat hubungan antar lembaga di FTI.",
+    "tanggal": "SaMawa 1: 31 Agustus 2026 | SaMawa 2: 10 September 2026",
+    "lokasi": "SaMawa 1: Seminar DSI | SaMawa 2: Ruang G 1.3",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Internal",
+      "SaMawa",
+      "Hima",
+      "UKM"
+    ],
+    "objectives": [
+      "Untuk menjalin silaturahmi antara BEM KM FTI dengan lembaga yang ada di FTI."
+    ],
+    "activity_format": "Membahas proker masing-masing lembaga, mewadahi aspirasi dan kendala, serta melaksanakan Forum Group Discussion (FGD).",
+    "target_audience": "Lembaga yang ada di FTI",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-35",
+    "dinas_id": "d-kastrat",
+    "dinas_nama": "Dinas Kastrat",
+    "dinas_slug": "kastrat",
+    "nama": "Diskusi Strategis",
+    "slug": "diskusi-strategis",
+    "kategori": "Kajian & FGD",
+    "deskripsi": "Diskusi Strategis adalah wadah diskusi yang menggunakan metode Focus Group Discussion (FGD) untuk mengawal berbagai isu yang sedang terjadi. Kegiatan ini mencakup diskusi internal melalui BBK (Berpikir Bersama Kastrat), diskusi terbuka bersama warga BEM KM dan Pejabat FTI melalui NOSTALGIA, serta kolaborasi eksternal bersama BEM KM UNAND melalui NOTIS.",
+    "tanggal": "April - November 2026",
+    "lokasi": "PKM FTI dan PKM UNAND",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Kastrat",
+      "FGD",
+      "Diskusi",
+      "Isu Kampus"
+    ],
+    "objectives": [
+      "Berdiskusi dengan Metode Focus Group Discussion untuk mengawal isu-isu yang terjadi"
+    ],
+    "activity_format": "Internal: BBK (Berpikir Bersama Kastrat) | Bersama: NOSTALGIA (Nongkrong Bareng Rakyat) | Eksternal: NOTIS (Nongkrong Kritis bersama BEM KM UNAND & Fakultas lain).",
+    "target_audience": "BEM KM UNAND, KM FTI, KASTRAT BEM KM FTI dan Masyarakat Umum",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-36",
+    "dinas_id": "d-kastrat",
+    "dinas_nama": "Dinas Kastrat",
+    "dinas_slug": "kastrat",
+    "nama": "KPK",
+    "slug": "kpk",
+    "kategori": "Pengawasan & Artikel",
+    "deskripsi": "KPK atau Kertas Putih Kastrat berfokus pada pengawasan penuh dan pemantauan secara real-time terhadap tokoh atau permasalahan penting yang memiliki indikasi untuk masuk dalam daftar putih Kastrat. Hasil dari kegiatan ini berupa catatan penting dalam bentuk artikel yang dipublikasikan secara daring melalui Instagram.",
+    "tanggal": "Ketika terdapat isu-isu di lingkungan universitas maupun negara",
+    "lokasi": "Online Artikel (Linktree & Instagram BEM KM FTI)",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Kastrat",
+      "KPK",
+      "Kertas Putih",
+      "Artikel"
+    ],
+    "objectives": [
+      "Melakukan pengawasan penuh terhadap tokoh/permasalahan yang sedang terjadi secara real time untuk menentukan jalan keluar dari permasalahan tersebut.",
+      "Menjadi kunci berkesinambungan untuk pergerakan selanjutnya baik dari kepengurusan kastrat sekarang maupun kepengurusan kastrat selanjutnya."
+    ],
+    "activity_format": "Memonitoring berbagai tokoh/permasalahan dan membuat catatan penting dalam artikel yang dipublikasikan via Linktree & Instagram BEM KM FTI.",
+    "target_audience": "Berbagai tokoh dan isu-isu penting dari lingkup fakultas, universitas, hingga pemerintah pusat.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-37",
+    "dinas_id": "d-kastrat",
+    "dinas_nama": "Dinas Kastrat",
+    "dinas_slug": "kastrat",
+    "nama": "Kajian Strategis",
+    "slug": "kajian-strategis",
+    "kategori": "Propaganda & Podcast",
+    "deskripsi": "Kajian Strategis bertujuan untuk menumbuhkan pemahaman dan kepedulian terhadap isu politik serta teknologi informasi di kalangan mahasiswa dan masyarakat umum melalui media digital (KASTHINK & KASTALK).",
+    "tanggal": "Selama Periode kepengurusan",
+    "lokasi": "Instagram & Media Digital BEM KM FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Kastrat",
+      "Kasthink",
+      "Kastalk",
+      "Podcast"
+    ],
+    "objectives": [
+      "Memberikan pemahaman dan kepedulian terhadap isu politik yang ada disekitar maupun di masyarakat yang lebih luas.",
+      "Memberikan pemahaman dan kepedulian terhadap isu yang berkaitan dengan teknologi informasi."
+    ],
+    "activity_format": "KASTHINK: Membuat Kajian dan propaganda isu ke sosial media | KASTALK: Membuat podcast terkait isu terkini.",
+    "target_audience": "Mahasiswa dan khalayak umum.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-38",
+    "dinas_id": "d-kastrat",
+    "dinas_nama": "Dinas Kastrat",
+    "dinas_slug": "kastrat",
+    "nama": "Kastrat Hypothetica",
+    "slug": "kastrat-hypothetica",
+    "kategori": "Edukasi Kritis",
+    "deskripsi": "Kastrat Hypothetica merupakan program yang menelaah berbagai skenario alternatif dari peristiwa faktual untuk menganalisis dampak yang mungkin terjadi jika isu tersebut mengambil arah yang berbeda.",
+    "tanggal": "Selama Periode kepengurusan",
+    "lokasi": "Instagram BEM KM FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Kastrat",
+      "Skenario",
+      "Sejarah",
+      "Teknologi"
+    ],
+    "objectives": [
+      "Memberikan pemahaman dan kepedulian terhadap peristiwa sejarah Indonesia dan Dunia serta isu politik melalui penelaahan skenario alternatif.",
+      "Memberikan pemahaman dan kepedulian terhadap isu teknologi informasi serta dinamika sosial lainnya."
+    ],
+    "activity_format": "Menyusun kajian strategis skenario alternatif dari peristiwa faktual dan mempublikasikannya melalui media sosial Instagram.",
+    "target_audience": "Mahasiswa dan khalayak umum.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-39",
+    "dinas_id": "d-kastrat",
+    "dinas_nama": "Dinas Kastrat",
+    "dinas_slug": "kastrat",
+    "nama": "RESTART (Regeneration of Strategic Studies)",
+    "slug": "restart",
+    "kategori": "Pelatihan Pergerakan",
+    "deskripsi": "RESTART adalah kegiatan pelatihan intensif yang bertujuan memicu semangat literasi, sikap kritis, dan kepedulian mahasiswa FTI terhadap isu-isu strategis. Program ini terdiri dari Kastrat Academy dan Sospol Day (Simulasi demo).",
+    "tanggal": "September - November",
+    "lokasi": "PKM FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Kastrat",
+      "Restart",
+      "Academy",
+      "Simulasi Demo"
+    ],
+    "objectives": [
+      "Kegiatan pelatihan intensif yang bertujuan memicu semangat literasi, Sikap kritis, dan peduli terhadap isu strategis kepada KM FTI"
+    ],
+    "activity_format": "KASTRAT ACADEMY: Pertemuan pembekalan materi Kajian & Aksi | SOSPOL DAY: Simulasi demonstrasi yang baik dan benar.",
+    "target_audience": "Mahasiswa FTI dan peserta magang BEM KM FTI (Nexus Muda) 2026 (Wajib).",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-40",
+    "dinas_id": "d-kastrat",
+    "dinas_nama": "Dinas Kastrat",
+    "dinas_slug": "kastrat",
+    "nama": "Pergerakan dan Pemberdayaan Perempuan",
+    "slug": "women-care",
+    "kategori": "Ruang Aman & Gender",
+    "deskripsi": "Program ini difokuskan untuk meningkatkan kesadaran terkait isu perempuan sekaligus menciptakan ruang aman yang inklusif di lingkungan FTI. Kegiatannya meliputi Women Care Center, Women’s Corner, dan Women Speak.",
+    "tanggal": "Selama periode kepengurusan",
+    "lokasi": "Instagram BEM KM FTI UNAND",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Kastrat",
+      "Women Care",
+      "Gender",
+      "Ruang Aman"
+    ],
+    "objectives": [
+      "Mengajak semua perempuan untuk terus maju, inovatif, dan percaya diri, serta meningkatkan kesadaran tentang isu-isu perempuan dan menciptakan ruang aman."
+    ],
+    "activity_format": "Women Care Center (Tempat pengaduan) | Women's Corner (Kajian/Edukasi Medsos) | Women Speak (Forum terbuka ruang aman).",
+    "target_audience": "Perempuan FTI",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-41",
+    "dinas_id": "d-medinkraf",
+    "dinas_nama": "Dinas Medinkraf",
+    "dinas_slug": "medinkraf",
+    "nama": "FTI Spotlight",
+    "slug": "fti-spotlight",
+    "kategori": "Dokumentasi",
+    "deskripsi": "Mendokumentasikan seluruh kegiatan fakultas atau BEM KM FTI yang telah terkoordinasi dengan Dinas Medinkraf, baik acara formal maupun nonformal, dalam bentuk foto dan video, untuk diarsipkan secara rapi.",
+    "tanggal": "Selama periode kepengurusan",
+    "lokasi": "Menyesuaikan lokasi kegiatan & Google Drive",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Medinkraf",
+      "Dokumentasi",
+      "Foto",
+      "Video"
+    ],
+    "objectives": [
+      "Mengarsipkan seluruh kegiatan BEM KM FTI secara rapi dan terstruktur serta memastikan ketersediaan bahan visual (foto/video) untuk kebutuhan organisasi."
+    ],
+    "activity_format": "Melakukan pengambilan foto & video pada setiap kegiatan BEM KM FTI dan mengarsipkan ke penyimpanan Google Drive terstruktur.",
+    "target_audience": "BEM KM FTI UNAND",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-42",
+    "dinas_id": "d-medinkraf",
+    "dinas_nama": "Dinas Medinkraf",
+    "dinas_slug": "medinkraf",
+    "nama": "Lensa Vismaya",
+    "slug": "lensa-vismaya",
+    "kategori": "Publikasi Kreatif",
+    "deskripsi": "Mempublikasikan informasi terkait kegiatan atau program dari dinas BEM KM FTI melalui konten kreatif berupa foto, video, dan video perkenalan, sekaligus menyajikan rangkuman kegiatan serta membuat buku tahunan pengurus.",
+    "tanggal": "Selama periode kepengurusan",
+    "lokasi": "Instagram & Media BEM",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Medinkraf",
+      "Lensa",
+      "Recap",
+      "Buku Tahunan"
+    ],
+    "objectives": [
+      "Meningkatkan keterjangkauan informasi BEM KM FTI kepada audiens internal maupun eksternal, serta menyediakan platform informasi yang interaktif."
+    ],
+    "activity_format": "Mempublikasikan konten kreatif proker, refleksi & evaluasi kegiatan, serta pembuatan buku tahunan pengurus BEM KM FTI.",
+    "target_audience": "KM FTI UNAND dan Masyarakat Umum",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-43",
+    "dinas_id": "d-medinkraf",
+    "dinas_nama": "Dinas Medinkraf",
+    "dinas_slug": "medinkraf",
+    "nama": "Visma Creative Studio",
+    "slug": "visma-creative-studio",
+    "kategori": "Desain Grafis",
+    "deskripsi": "Membuat desain visual sebagai sarana komunikasi dan penyebaran informasi kegiatan BEM KM FTI, serta mendukung kebutuhan desain kabinet Vismayakriya selama periode kepengurusan.",
+    "tanggal": "Selama periode kepengurusan",
+    "lokasi": "Aplikasi Desain",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Medinkraf",
+      "Desain",
+      "Visual",
+      "Branding"
+    ],
+    "objectives": [
+      "Membantu branding BEM KM FTI melalui desain kreatif serta mempermudah penyebaran informasi melalui visual yang menarik."
+    ],
+    "activity_format": "Membuat desain visual sebagai sarana komunikasi dan penyebaran informasi kegiatan BEM KM FTI.",
+    "target_audience": "KM FTI UNAND dan Masyarakat Umum",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-44",
+    "dinas_id": "d-medinkraf",
+    "dinas_nama": "Dinas Medinkraf",
+    "dinas_slug": "medinkraf",
+    "nama": "FTI Active Media",
+    "slug": "fti-active-media",
+    "kategori": "Manajemen Medsos",
+    "deskripsi": "Mengelola platform media informasi milik BEM KM FTI agar dapat menjadi pusat informasi yang interaktif, terstruktur, dan relevan bagi KM FTI serta lembaga internal fakultas.",
+    "tanggal": "Selama periode kepengurusan",
+    "lokasi": "Akun Instagram & YouTube BEM FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Medinkraf",
+      "Medsos",
+      "Instagram",
+      "YouTube"
+    ],
+    "objectives": [
+      "Menjadikan media sosial BEM KM FTI sebagai pusat informasi terpercaya serta meningkatkan engagement dengan KM FTI melalui konten yang menarik."
+    ],
+    "activity_format": "Mengelola Instagram & YouTube BEM FTI, mengunggah berbagai konten publikasi, serta pembaruan story dan peninjauan pesan.",
+    "target_audience": "KM FTI UNAND dan Masyarakat Umum",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-45",
+    "dinas_id": "d-medinkraf",
+    "dinas_nama": "Dinas Medinkraf",
+    "dinas_slug": "medinkraf",
+    "nama": "FTI Media Connect",
+    "slug": "fti-media-connect",
+    "kategori": "Jejaring Media",
+    "deskripsi": "Melakukan kunjungan dan menjalin kolaborasi publikasi dengan Dinas/Kementerian Media dari BEM fakultas lain untuk memperluas jejaring informasi BEM KM FTI.",
+    "tanggal": "Minimal 1 kali dalam kepengurusan",
+    "lokasi": "Offline / Zoom Meeting",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "Medinkraf",
+      "Connect",
+      "Kolaborasi",
+      "Kominfo"
+    ],
+    "objectives": [
+      "Meningkatkan eksposur BEM KM FTI di media luar kampus dan menjalin relasi dengan media sebagai mitra strategis dalam penyebaran berita."
+    ],
+    "activity_format": "Melakukan kunjungan dan kolaborasi dengan media fakultas lain untuk memperluas jejaring informasi.",
+    "target_audience": "Kominfo dari BEM",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-46",
+    "dinas_id": "d-medinkraf",
+    "dinas_nama": "Dinas Medinkraf",
+    "dinas_slug": "medinkraf",
+    "nama": "VisID",
+    "slug": "visid",
+    "kategori": "Identitas Visual Pengurus",
+    "deskripsi": "Melakukan pengadaan identitas visual resmi pengurus BEM KM FTI Kabinet Vismayakriya. Mulai dari proses perancangan desain baju kerja, ID card, dan lanyard, hingga pencarian vendor konveksi dan pendataan pengurus.",
+    "tanggal": "Awal periode kepengurusan BEM KM FTI Kabinet Vismayakriya.",
+    "lokasi": "Aplikasi Desain",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Medinkraf",
+      "VisID",
+      "Baker",
+      "ID Card"
+    ],
+    "objectives": [
+      "Pendistribusian baju kerja dan ID card kepada seluruh pengurus BEM KM FTI Kabinet Vismayakriya sebagai identitas resmi selama periode kepengurusan 2025/2026."
+    ],
+    "activity_format": "Membuat desain baju kerja, ID card, lanyard, memilih vendor/konveksi, pendataan pengurus, dan pembagian atribut.",
+    "target_audience": "Pengurus BEM KM FTI periode 2025/2026 Kabinet Vismayakriya.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-47",
+    "dinas_id": "d-medinkraf",
+    "dinas_nama": "Dinas Medinkraf",
+    "dinas_slug": "medinkraf",
+    "nama": "Merchandise",
+    "slug": "merchandise",
+    "kategori": "Produk Kreatif",
+    "deskripsi": "Membuat desain serta menyediakan merchandise berupa gelang, stiker, gantungan kunci, pin, tumblr, gift box, dan lainnya.",
+    "tanggal": "Selama periode kepengurusan",
+    "lokasi": "Aplikasi Desain dan Fakultas Teknologi Informasi",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Medinkraf",
+      "Merch",
+      "Stiker",
+      "Souvenir"
+    ],
+    "objectives": [
+      "Menyediakan merchandise dengan desain yang kreatif serta bernilai jual dan menemukan vendor yang sesuai dengan kualitas dan anggaran yang tersedia."
+    ],
+    "activity_format": "Membuat desain merchandise serta mencari vendor untuk melakukan pemesanan merchandise.",
+    "target_audience": "KM FTI UNAND",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-48",
+    "dinas_id": "d-psdm",
+    "dinas_nama": "Dinas PSDM",
+    "dinas_slug": "psdm",
+    "nama": "Vismuda (Vismaya Muda)",
+    "slug": "vismuda",
+    "kategori": "Kaderisasi & Magang",
+    "deskripsi": "Sekolah kepemimpinan untuk mahasiswa baru FTI agar bisa merasakan kehidupan berorganisasi di BEM KM FTI, dimana didalamnya terdapat serangkaian kegiatan: Pemberian materi, Simulasi, FGD serta magang di dinas masing-masing.",
+    "tanggal": "September - November 2026",
+    "lokasi": "Universitas Andalas",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "PSDM",
+      "VisMud",
+      "Magang",
+      "Kaderisasi"
+    ],
+    "objectives": [
+      "Membentuk mahasiswa baru FTI yang memiliki jiwa kepemimpinan dan integritas.",
+      "Menciptakan generasi penerus di kepengurusan BEM KM FTI berikutnya."
+    ],
+    "activity_format": "Open Recruitment VisMud, seleksi & penempatan dinas, materi kepemimpinan, pengerjaan Vis book & tugas besar dinas, proker pengabdian global VisMud, dan wisuda VisMud.",
+    "target_audience": "Mahasiswa/i baru FTI Angkatan 2026",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-49",
+    "dinas_id": "d-psdm",
+    "dinas_nama": "Dinas PSDM",
+    "dinas_slug": "psdm",
+    "nama": "LKMM-TD FTI 2026",
+    "slug": "lkmm-td-fti-2026",
+    "kategori": "Pelatihan Kepemimpinan",
+    "deskripsi": "Merupakan sebuah kegiatan untuk memberikan pembekalan dalam memahami prinsip-prinsip berorganisasi dan kepemimpinan, serta terampil dalam menyelenggarakan kegiatan kemahasiswaan secara sistematis.",
+    "tanggal": "Pembentukan Panitia: April–Mei 2026 | Pelaksanaan: September 2026",
+    "lokasi": "Universitas Andalas",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "PSDM",
+      "LKMMTD",
+      "Manajerial",
+      "Kepemimpinan"
+    ],
+    "objectives": [
+      "Memberikan pengetahuan dan menumbuhkan bibit kepemimpinan kepada KM FTI 2026.",
+      "Melatih jiwa kepemimpinan dan softskill berorganisasi."
+    ],
+    "activity_format": "Pembentukan panitia, koordinasi rutin, pengawasan kegiatan LKMM-TD oleh kepanitiaan angkatan 2025, dan implementasi panduan kaderisasi BEM KM UNAND.",
+    "target_audience": "Mahasiswa/i baru FTI Angkatan 2026",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-50",
+    "dinas_id": "d-psdm",
+    "dinas_nama": "Dinas PSDM",
+    "dinas_slug": "psdm",
+    "nama": "VisEdu (Vismaya Education) (COLLAB)",
+    "slug": "visedu",
+    "kategori": "Kolaborasi Karir & Beasiswa",
+    "deskripsi": "Vismaya Education (VisEdu) adalah program pengembangan kapasitas strategis yang dirancang melalui integrasi fungsi tiga dinas: PSDM, Adkesma, dan Eksternal berbentuk rangkaian pelatihan intensif persiapan karir industri dan studi pasca-sarjana (S2).",
+    "tanggal": "September-Oktober 2026",
+    "lokasi": "Universitas Andalas",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "PSDM",
+      "VisEdu",
+      "Karir",
+      "Beasiswa",
+      "Collab"
+    ],
+    "objectives": [
+      "Akselerasi Kompetensi: Pelatihan teknis/non-teknis persiapan kompetisi.",
+      "Bridging Industry-Academic & Penyaluran data beasiswa Adkesma dan jejaring industri Eksternal."
+    ],
+    "activity_format": "Pembentukan tim kerja 3 dinas, rapat koordinasi jobdesk, penyelenggaraan pelatihan & simulasi interaktif bersama pakar, serta evaluasi bersama.",
+    "target_audience": "Seluruh warga KM FTI Universitas Andalas",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-51",
+    "dinas_id": "d-psdm",
+    "dinas_nama": "Dinas PSDM",
+    "dinas_slug": "psdm",
+    "nama": "FTI AA (FTI Achievement Award)",
+    "slug": "fti-aa",
+    "kategori": "Apresiasi Prestasi",
+    "deskripsi": "Program penghargaan kepada mahasiswa FTI yang telah meraih prestasi, berupa pemberian sertifikat, hadiah, dan apresiasi publik melalui media sosial BEM KM FTI UNAND kepada 5 pemenang dari 5 kategori.",
+    "tanggal": "Pendataan: Sept 2026 | Seleksi: Okt 2026 | Pengumuman: Okt 2026 (Dies Natalis)",
+    "lokasi": "Online (via Instagram BEM KM FTI UNAND & pemberian langsung)",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "PSDM",
+      "FTIAA",
+      "Award",
+      "Prestasi"
+    ],
+    "objectives": [
+      "Memberikan pengakuan resmi atas usaha dan prestasi mahasiswa FTI dalam bidang akademik, penelitian, kompetisi, dan inovasi.",
+      "Menciptakan lingkungan akademik yang kompetitif dan inspiratif."
+    ],
+    "activity_format": "Pendataan prestasi mahasiswa FTI, penilaian & seleksi oleh PSDM, pemberian sertifikat & hadiah, serta pembuatan apresiasi post di Instagram.",
+    "target_audience": "Seluruh KM FTI yang memiliki prestasi, baik individu maupun tim.",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-52",
+    "dinas_id": "d-psdm",
+    "dinas_nama": "Dinas PSDM",
+    "dinas_slug": "psdm",
+    "nama": "BAK (Bintang Aktivis Kampus)",
+    "slug": "bak",
+    "kategori": "Apresiasi Wisuda",
+    "deskripsi": "Pemberian penghargaan kepada mahasiswa yang telah mengabdikan diri di bidang organisasi kampus melalui seleksi nama-nama calon bintang aktivis berdasarkan azas keterwakilan dari individu mahasiswa ataupun UKM.",
+    "tanggal": "Pada setiap periode wisuda FTI tahun 2026",
+    "lokasi": "Universitas Andalas",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "PSDM",
+      "BAK",
+      "Bintang Aktivis",
+      "Wisuda"
+    ],
+    "objectives": [
+      "Memberikan penghargaan kepada para wisudawan/wisudawati yang aktif di organisasi dan/atau berprestasi.",
+      "Memotivasi KM FTI untuk aktif berorganisasi dan berprestasi."
+    ],
+    "activity_format": "Pendataan Bintang Aktivis Kampus FTI setiap periode wisuda dan pengunggahan BAK post pada Instagram BEM KM FTI UNAND.",
+    "target_audience": "Seluruh Wisudawan/wisudawati FTI UNAND",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-53",
+    "dinas_id": "d-ristek",
+    "dinas_nama": "Dinas Ristek",
+    "dinas_slug": "ristek",
+    "nama": "FOSI",
+    "slug": "fosi",
+    "kategori": "Inovasi Software",
+    "deskripsi": "FTI Open Source Initiative (FOSI) adalah sebuah gerakan kolaborasi digital di internal BEM KM FTI yang bertujuan untuk membangun berbagai sistem atau aplikasi sederhana untuk mempermudah pekerjaan setiap dinas.",
+    "tanggal": "Bulan Mei – November",
+    "lokasi": "Github",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Ristek",
+      "FOSI",
+      "OpenSource",
+      "GitHub"
+    ],
+    "objectives": [
+      "Melalui wadah ini, seluruh pengurus BEM bisa belajar cara bekerja sama secara daring dalam satu proyek yang sama, sehingga hasil kerja tiap dinas/biro menjadi lebih rapi dan transparan."
+    ],
+    "activity_format": "Sosialisasi poster FOSI, konsultasi ide proyek digital tiap dinas, eksekusi kolaborasi tim via GitHub, pembuatan file README panduan, penilaian praktisi ahli, dan awarding proyek terbaik.",
+    "target_audience": "Pengurus  BEM KM FTI",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-54",
+    "dinas_id": "d-ristek",
+    "dinas_nama": "Dinas Ristek",
+    "dinas_slug": "ristek",
+    "nama": "IT Development",
+    "slug": "it-development",
+    "kategori": "Pengembangan Website",
+    "deskripsi": "Pengembangan dan pengelolaan website resmi BEM KM FTI sebagai pusat informasi digital yang informatif dan mudah diakses oleh mahasiswa. Website ini akan menjadi media utama dalam menyampaikan informasi kegiatan dan transparansi kinerja.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "Portal Web BEM KM FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Ristek",
+      "Website",
+      "Portal",
+      "Digitalisasi"
+    ],
+    "objectives": [
+      "Meningkatkan transparansi dan publikasi kegiatan BEM KM FTI.",
+      "Mendukung digitalisasi dan meningkatkan citra profesional BEM KM FTI."
+    ],
+    "activity_format": "Pengembangan web bertahap (UI/UX, frontend/backend, keamanan) dan pengelolaan isi serta performa website secara berkala.",
+    "target_audience": "Pengurus BEM & Mahasiswa",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-55",
+    "dinas_id": "d-ristek",
+    "dinas_nama": "Dinas Ristek",
+    "dinas_slug": "ristek",
+    "nama": "IT Competition Hub",
+    "slug": "it-competition-hub",
+    "kategori": "Pusat Info Lomba",
+    "deskripsi": "IT Competition Hub merupakan program kerja yang berfokus pada penyampaian informasi mengenai berbagai lomba di bidang teknologi informasi kepada mahasiswa FTI (Programming, Hackathon, UI/UX, Data Science, Cyber Security, Web/Mobile App).",
+    "tanggal": "Selama kepengurusan",
+    "lokasi": "Instagram BEM KM FTI",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Ristek",
+      "Lomba",
+      "IT",
+      "Kompetisi"
+    ],
+    "objectives": [
+      "Memberikan informasi lomba IT yang cepat, akurat, dan terpercaya kepada mahasiswa FTI.",
+      "Meningkatkan minat, partisipasi, dan prestasi mahasiswa FTI dalam kompetisi IT."
+    ],
+    "activity_format": "Monitoring & pencarian info lomba IT, validasi keakuratan timeline & persyaratan, serta publikasi poster di Instagram BEM KM FTI.",
+    "target_audience": "Seluruh mahasiswa Fakultas Teknologi Informasi (FTI)",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-56",
+    "dinas_id": "d-ristek",
+    "dinas_nama": "Dinas Ristek",
+    "dinas_slug": "ristek",
+    "nama": "HACKTHON",
+    "slug": "hackthon",
+    "kategori": "Kompetisi Coding",
+    "deskripsi": "Sebuah acara atau kompetisi yang melibatkan para programmer, pengembang perangkat lunak, desainer, dan individu lain yang memiliki keahlian terkait teknologi untuk bekerja sama dalam tim.",
+    "tanggal": "Menyesuaikan Dies Natalis",
+    "lokasi": "Colab dengan FIRETACH",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "Ristek",
+      "Hackathon",
+      "Coding",
+      "Developer"
+    ],
+    "objectives": [
+      "Meningkatkan kemampuan peserta terutama mahasiswa FTI UNAND dalam pengembangan teknologi.",
+      "Memotivasi mahasiswa FTI UNAND untuk aktif berpartisipasi dalam pengembangan riset dan teknologi."
+    ],
+    "activity_format": "Acara atau kompetisi di bidang IT untuk mengembangkan kemampuan mahasiswa.",
+    "target_audience": "KM FTI & Luar FTI Tingkat Mahasiswa",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-57",
+    "dinas_id": "d-ristek",
+    "dinas_nama": "Dinas Ristek",
+    "dinas_slug": "ristek",
+    "nama": "Techcorner",
+    "slug": "techcorner",
+    "kategori": "Edukasi & Riset IT",
+    "deskripsi": "Techcorner hadir sebagai program kerja publikasi riset populer yang mengulas isu teknologi terkini secara kritis, informatif, dan bertanggung jawab dalam bentuk konten instagram.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "Instagram BEM KM FTI, Instagram Ristek",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Ristek",
+      "Techcorner",
+      "Riset",
+      "Konten IT"
+    ],
+    "objectives": [
+      "Menyediakan sumber informasi yang relevan dan terpercaya bagi KM FTI.",
+      "Meningkatkan budaya literasi riset dan berpikir kritis terhadap perkembangan teknologi."
+    ],
+    "activity_format": "Pencarian isu teknologi terkini, pengolahan riset menjadi konten ringan (infografis/video pendek), dan publikasi di Instagram BEM KM FTI.",
+    "target_audience": "Seluruh Mahasiswa FTI,  Masyarakat Umum",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-58",
+    "dinas_id": "d-ristek",
+    "dinas_nama": "Dinas Ristek",
+    "dinas_slug": "ristek",
+    "nama": "Codevora",
+    "slug": "codevora",
+    "kategori": "Workshop Web Dev",
+    "deskripsi": "Codevora adalah program kerja dari Dinas Ristek yang bertujuan untuk memberikan wadah bagi mahasiswa FTI dalam mempelajari proses pengembangan web secara langsung melalui kegiatan praktik (HTML, CSS, JavaScript).",
+    "tanggal": "Selama Kepengurusan, 4 kali pertemuan",
+    "lokasi": "Lab, Gedung Perkuliahan",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Ristek",
+      "Codevora",
+      "Workshop",
+      "HTML",
+      "CSS",
+      "JS"
+    ],
+    "objectives": [
+      "Meningkatkan pemahaman dan keterampilan mahasiswa FTI dalam proses pembuatan website sederhana secara praktis.",
+      "Memberikan pengalaman langsung dalam development web dari perancangan hingga implementasi."
+    ],
+    "activity_format": "Workshop Web Development, Hands-on Practice (Praktik langsung), Mini Project Website, Mentoring Session, dan Presentasi Demo Project.",
+    "target_audience": "Seluruh mahasiswa Fakultas Teknologi Informasi (FTI)",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-59",
+    "dinas_id": "d-sosmasling",
+    "dinas_nama": "Dinas Sosmasling",
+    "dinas_slug": "sosmasling",
+    "nama": "FTI Sosial Aid",
+    "slug": "fti-sosial-aid",
+    "kategori": "Aksi Kemanusiaan",
+    "deskripsi": "FTI Social Aid adalah program kerja yang bertujuan meningkatkan kepedulian sosial mahasiswa FTI dalam merespons duka dan musibah, serta menjadi wadah untuk saling membantu dan berempati.",
+    "tanggal": "Selama Kepengurusan | Jumat Berkah: 12 Juni, 21 Agustus, 2 Oktober 2026",
+    "lokasi": "Menyesuaikan",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Sosmasling",
+      "Donasi",
+      "Jumat Berkah",
+      "Sosial"
+    ],
+    "objectives": [
+      "Meningkatkan kepedulian dan empati mahasiswa FTI melalui penggalangan serta penyaluran bantuan kepada pihak yang membutuhkan."
+    ],
+    "activity_format": "Kegiatan meliputi aksi berbagi melalui Jumat Berkah, serta penggalangan dan penyaluran donasi untuk membantu pihak yang mengalami musibah.",
+    "target_audience": "KM FTI yang kemalangan dan masyarakat yang membutuhkan",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-60",
+    "dinas_id": "d-sosmasling",
+    "dinas_nama": "Dinas Sosmasling",
+    "dinas_slug": "sosmasling",
+    "nama": "RABA FTI",
+    "slug": "raba-fti",
+    "kategori": "Sosial Ramadhan",
+    "deskripsi": "Ramadhan Berbagi Asa merupakan program sosial yang dilaksanakan pada bulan Ramadhan sebagai bentuk kepedulian mahasiswa FTI melalui penyaluran bantuan kepada masyarakat.",
+    "tanggal": "Rabu, 11 Maret 2026",
+    "lokasi": "Simpang Lampu Merah Masjid Raya Sumbar",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Sosmasling",
+      "RABA",
+      "Ramadhan",
+      "Takjil"
+    ],
+    "objectives": [
+      "Menumbuhkan kepedulian dan semangat berbagi mahasiswa FTI di bulan Ramadhan melalui pemberian takjil kepada masyarakat."
+    ],
+    "activity_format": "Kegiatan yang dilaksanakan di bulan Ramadhan melalui pembagian takjil kepada masyarakat sebagai bentuk kepedulian dan kontribusi nyata.",
+    "target_audience": "Masyarakat Umum",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-61",
+    "dinas_id": "d-sosmasling",
+    "dinas_nama": "Dinas Sosmasling",
+    "dinas_slug": "sosmasling",
+    "nama": "ON THIS DAY",
+    "slug": "on-this-day",
+    "kategori": "Awareness Media",
+    "deskripsi": "Meningkatkan kesadaran mahasiswa terhadap isu sosial dan lingkungan melalui konten edukatif di media sosial BEM KM FTI, sehingga menumbuhkan kepedulian dan kepekaan terhadap lingkungan sekitar.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "Instagram",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Sosmasling",
+      "Hari Besar",
+      "Lingkungan",
+      "Edukasi"
+    ],
+    "objectives": [
+      "Meningkatkan kesadaran mahasiswa terhadap isu sosial dan lingkungan melalui penyebaran konten edukatif."
+    ],
+    "activity_format": "Pembuatan konten informatif singkat mengenai hari-hari besar serta isu sosial dan lingkungan yang relevan.",
+    "target_audience": "KM FTI dan Masyarakat Umum",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-62",
+    "dinas_id": "d-sosmasling",
+    "dinas_nama": "Dinas Sosmasling",
+    "dinas_slug": "sosmasling",
+    "nama": "Social Connect",
+    "slug": "social-connect",
+    "kategori": "Jejaring Sosmas",
+    "deskripsi": "Program ini menjadi penghubung Sosmasling FTI dengan pihak internal dan eksternal untuk memperluas kerja sama serta memperkuat peran BEM dalam kontribusi sosial.",
+    "tanggal": "Selama Kepengurusan",
+    "lokasi": "Sumatera Barat",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Sosmasling",
+      "Connect",
+      "Kolaborasi",
+      "Komunitas"
+    ],
+    "objectives": [
+      "Memperluas jaringan kerja sama serta memperkuat relasi BEM KM FTI dengan pihak internal dan eksternal."
+    ],
+    "activity_format": "Kegiatannya berupa kolaborasi dengan BEM KM Sosmas Fakultas di dalam maupun luar UNAND serta kunjungan ke dinas sosmas lain.",
+    "target_audience": "Lembaga, Komunitas, dan orang berpengalaman di bidang sosial",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-63",
+    "dinas_id": "d-sosmasling",
+    "dinas_nama": "Dinas Sosmasling",
+    "dinas_slug": "sosmasling",
+    "nama": "Sosgreen FTI",
+    "slug": "sosgreen-fti",
+    "kategori": "Aksi Lingkungan",
+    "deskripsi": "Program yang berfokus pada kepedulian dan aksi nyata dalam pelestarian lingkungan, dengan tujuan meningkatkan kesadaran mahasiswa dan masyarakat untuk menjaga kebersihan serta keberlanjutan lingkungan.",
+    "tanggal": "30 Mei 2026",
+    "lokasi": "Pasia Nan Tigo",
+    "status": "Terlaksana",
+    "dokumentasi_url": "",
+    "tags": [
+      "Sosmasling",
+      "Mangrove",
+      "Bersih Pantai",
+      "Lingkungan"
+    ],
+    "objectives": [
+      "Meningkatkan kepedulian dan partisipasi mahasiswa dalam menjaga serta melestarikan lingkungan."
+    ],
+    "activity_format": "Bentuk aksi berupa kegiatan bersih-bersih pantai dan penanaman bibit mangrove di kawasan pantai.",
+    "target_audience": "Lingkungan Sekitar",
+    "is_featured": true,
+    "is_published": true
+  },
+  {
+    "id": "p-64",
+    "dinas_id": "d-sosmasling",
+    "dinas_nama": "Dinas Sosmasling",
+    "dinas_slug": "sosmasling",
+    "nama": "FTI Lenca",
+    "slug": "fti-lenca",
+    "kategori": "Pengabdian Pendidikan",
+    "deskripsi": "Program kerja di bidang pendidikan, khususnya teknologi, yang berfokus pada pengajaran anak SD untuk meningkatkan minat belajar, pemahaman dasar, serta membangun karakter melalui pembelajaran yang interaktif.",
+    "tanggal": "Akhir Agustus s/d Awal September",
+    "lokasi": "SDN 04 Pasar Ambacang",
+    "status": "Berjalan",
+    "dokumentasi_url": "",
+    "tags": [
+      "Sosmasling",
+      "Lenca",
+      "Pendidikan",
+      "SD"
+    ],
+    "objectives": [
+      "Meningkatkan minat belajar dan pemahaman dasar teknologi pada siswa SD melalui pembelajaran interaktif."
+    ],
+    "activity_format": "Kegiatan dilaksanakan selama 3 hari melalui penyampaian materi interaktif, permainan edukatif, dan praktik sederhana.",
+    "target_audience": "Anak-anak kelompok belajar atau Sekolah Dasar",
+    "is_featured": false,
+    "is_published": true
+  },
+  {
+    "id": "p-65",
+    "dinas_id": "d-sosmasling",
+    "dinas_nama": "Dinas Sosmasling",
+    "dinas_slug": "sosmasling",
+    "nama": "Bina Desa",
+    "slug": "bina-desa",
+    "kategori": "Pemberdayaan Desa",
+    "deskripsi": "Program ini direncanakan sebagai salah satu perwujudan Tri Dharma perguruan tinggi, yaitu pengabdian kepada masyarakat. Program berfokus pada bidang IT, Pendidikan dan Pemberdayaan Masyarakat.",
+    "tanggal": "7-8, 14-15, 21-22, 28-29 November 2026",
+    "lokasi": "Kelurahan Bukit Gado Gado",
+    "status": "Akan Datang",
+    "dokumentasi_url": "",
+    "tags": [
+      "Sosmasling",
+      "Bina Desa",
+      "Pengabdian",
+      "IT Desa"
+    ],
+    "objectives": [
+      "Mendorong kontribusi nyata mahasiswa dalam pengembangan dan pemberdayaan masyarakat desa secara berkelanjutan."
+    ],
+    "activity_format": "Minggu 1: Perkenalan & materi IT ke sekolah alam | Minggu 2: Eksplorasi wisata Bukit Gado-Gado | Minggu 3: Gotong royong kebersihan | Minggu 4: Workshop & Penutupan.",
+    "target_audience": "Lembaga, Komunitas, dan orang berpengalaman di bidang sosial.",
+    "is_featured": true,
+    "is_published": true
+  }
 ];
 
 export const FALLBACK_GALLERY: PublicGalleryAlbum[] = [

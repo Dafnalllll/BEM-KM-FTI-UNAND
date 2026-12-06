@@ -1,3 +1,4 @@
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -431,7 +432,8 @@ export function KabinetHomeView({
 
         if (sec.key === "proker" || sec.key === "proker_preview") {
           return (
-            <section key={sec.key} className="section section-dark">
+            <React.Fragment key={sec.key}>
+              <section className="section section-dark">
               <div className="container">
                 <div className="section-header">
                   <div className="section-tag">Aksi &amp; Kontribusi</div>
@@ -467,6 +469,20 @@ export function KabinetHomeView({
                               color: "var(--vk-primary-dark)",
                             }}
                           >
+                            <svg
+                              width="32"
+                              height="32"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                              <circle cx="8.5" cy="8.5" r="1.5" />
+                              <polyline points="21 15 16 10 5 21" />
+                            </svg>
                             <span style={{ fontSize: "0.75rem", fontWeight: 600 }}>
                               Dokumentasi Segera Hadir
                             </span>
@@ -484,6 +500,9 @@ export function KabinetHomeView({
                           >
                             {p.status}
                           </span>
+                          {p.kategori && (
+                            <span className="tag-dept">{p.kategori}</span>
+                          )}
                         </div>
                       </div>
                       <div className="proker-body">
@@ -505,12 +524,138 @@ export function KabinetHomeView({
                 </div>
 
                 <div style={{ textAlign: "center", marginTop: "3rem" }}>
-                  <Link href="/program-kerja" className="btn btn-secondary btn-lg">
-                    <span>Lihat Seluruh Program Kerja</span>
+                  <Link href={`${basePath}/program-kerja`} className="btn btn-secondary btn-lg">
+                    <span>
+                      Lihat Seluruh {programs.length > 0 ? `${programs.length}+` : "40+"} Program Kerja
+                    </span>
                   </Link>
                 </div>
               </div>
             </section>
+
+            {/* LATEST NEWS & INFORMASI TERKINI */}
+            <section
+              key={`${sec.key}-news`}
+              className="section section-dark-alt"
+              style={{ background: "var(--vk-surface-alt)" }}
+            >
+              <div className="container">
+                <div className="section-header">
+                  <div className="section-tag">Warta Kampus</div>
+                  <h2 className="section-title">Informasi Terkini</h2>
+                  <p className="section-subtitle">
+                    Rilis pers, kabar pergerakan mahasiswa, dan pengumuman terbaru seputar Fakultas Teknologi Informasi.
+                  </p>
+                  <div className="section-divider" />
+                </div>
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+                    gap: "1.5rem",
+                  }}
+                >
+                  {[
+                    { id: "news-1", href: "/layanan/kalender" },
+                    { id: "news-2", href: "/program-kerja" },
+                    { id: "news-3", href: "/galeri" },
+                  ].map((item) => (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      className="card card-dark home-news-card"
+                      style={{ cursor: "pointer", display: "flex", flexDirection: "column" }}
+                    >
+                      <div
+                        style={{
+                          position: "relative",
+                          width: "100%",
+                          height: "210px",
+                          overflow: "hidden",
+                          background: "var(--vk-surface-alt)",
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: "0.5rem",
+                            background: "var(--vk-primary-light)",
+                            color: "var(--vk-primary-dark)",
+                          }}
+                        >
+                          <svg
+                            width="32"
+                            height="32"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <polyline points="21 15 16 10 5 21" />
+                          </svg>
+                          <span style={{ fontSize: "0.75rem", fontWeight: 600 }}>
+                            Informasi Segera Hadir
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        style={{
+                          padding: "1.5rem",
+                          display: "flex",
+                          flexDirection: "column",
+                          flexGrow: 1,
+                        }}
+                      >
+                        <h3
+                          style={{
+                            fontSize: "1.125rem",
+                            fontWeight: 600,
+                            color: "var(--vk-navy)",
+                            marginBottom: "0.65rem",
+                            lineHeight: 1.4,
+                          }}
+                        >
+                          Informasi Terkini
+                        </h3>
+                        <p
+                          style={{
+                            fontSize: "0.875rem",
+                            color: "var(--vk-body-text)",
+                            lineHeight: 1.65,
+                            marginBottom: "1.25rem",
+                            flexGrow: 1,
+                            fontWeight: 400,
+                          }}
+                        />
+                        <div
+                          style={{
+                            color: "var(--vk-primary-dark)",
+                            fontWeight: 600,
+                            fontSize: "0.875rem",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "4px",
+                          }}
+                        >
+                          Baca Selengkapnya &rarr;
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </React.Fragment>
           );
         }
 
