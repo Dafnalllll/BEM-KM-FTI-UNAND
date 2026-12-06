@@ -94,10 +94,10 @@ export function DinasDetailClient({
         className="department-full-view"
         style={{
           width: "100%",
-          minHeight: "85vh",
+          minHeight: "100vh",
           background: "var(--vk-surface)",
           color: "var(--vk-navy)",
-          paddingTop: "2.5rem",
+          paddingTop: "6.5rem",
           paddingBottom: "4rem",
         }}
       >

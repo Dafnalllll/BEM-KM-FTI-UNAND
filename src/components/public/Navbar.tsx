@@ -100,8 +100,6 @@ export function Navbar({
         className={`navbar ${isScrolled ? "scrolled" : "transparent"}`}
         id="main-navbar"
         style={{
-          position: "sticky",
-          top: 0,
           backgroundColor: isPrimaryNav ? "var(--vk-soft-blue)" : undefined,
           color: isPrimaryNav ? "#FFFFFF" : undefined,
         }}

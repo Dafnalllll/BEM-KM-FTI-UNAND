@@ -58,7 +58,7 @@ export const DEFAULT_SECTIONS_CONFIG: SectionConfigItem[] = [
 
 export const DEFAULT_THEME: CabinetTheme = {
   preset_name: "Biru Lembut",
-  color_primary: "#4F7CAC",
+  color_primary: "#4976A6",
   color_primary_dark: "#355C85",
   color_primary_light: "#DCE8F4",
   color_accent: "#E3B873",

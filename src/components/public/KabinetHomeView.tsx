@@ -1,49 +1,42 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  Sparkles,
-  Share2,
-  Cpu,
-  HeartHandshake,
-  MessageSquare,
-} from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import type { KabinetBundle } from "@/lib/queries/public";
+import type { PublicProgram } from "@/lib/seed/vismayakriya-fallback";
+import { ProgramModal } from "./ProgramModal";
 
 const CORE_VALUES = [
   {
     key: "inspirasi",
     title: "Inspiratif",
     desc: "Menjadi pemantik semangat berkarya, menebar nilai positif, dan menggerakkan perubahan nyata di kampus.",
-    icon: Sparkles,
   },
   {
     key: "kolaborasi",
     title: "Sinergis",
     desc: "Merajut potensi seluruh civitas akademika, ormawa, dan mitra eksternal dalam satu ikatan harmoni.",
-    icon: Share2,
   },
   {
     key: "inovasi",
     title: "Inovatif",
     desc: "Berani keluar dari zona nyaman, memanfaatkan teknologi mutakhir untuk efisiensi dan terobosan ke depan.",
-    icon: Cpu,
   },
   {
     key: "integritas",
     title: "Progresif",
     desc: "Bergerak maju secara konsisten, berlandaskan integritas moral, transparansi, dan empati sosial.",
-    icon: HeartHandshake,
   },
 ];
 
-const ORMAWA_LOGOS = [
-  { name: "HMIF", title: "Himpunan Mahasiswa Informatika", logo: "/vismayakriya/himpunan/hmif.webp" },
-  { name: "HMSI", title: "Himpunan Mahasiswa Sistem Informasi", logo: "/vismayakriya/himpunan/hmsi.webp" },
-  { name: "HIMATEKOM", title: "Himpunan Mahasiswa Teknik Komputer", logo: "/vismayakriya/himpunan/himatekom.webp" },
-  { name: "DPM FTI", title: "Dewan Perwakilan Mahasiswa FTI", logo: "/vismayakriya/ukm/dpm.webp" },
-  { name: "FSI FTI", title: "Forum Studi Islam FTI", logo: "/vismayakriya/ukm/fsi.webp" },
-  { name: "TECTONA", title: "Tectona FTI", logo: "/vismayakriya/ukm/tectona.webp" },
+const ORMAWA_FALLBACK = [
+  { slug: "hmif", name: "HMIF", title: "Himpunan Mahasiswa Informatika", logo: "/vismayakriya/himpunan/hmif.webp" },
+  { slug: "hmsi", name: "HMSI", title: "Himpunan Mahasiswa Sistem Informasi", logo: "/vismayakriya/himpunan/hmsi.webp" },
+  { slug: "himatekom", name: "HIMATEKOM", title: "Himpunan Mahasiswa Teknik Komputer", logo: "/vismayakriya/himpunan/himatekom.webp" },
+  { slug: "dpm", name: "DPM FTI", title: "Dewan Perwakilan Mahasiswa FTI", logo: "/vismayakriya/ukm/dpm.webp" },
+  { slug: "fsi", name: "FSI FTI", title: "Forum Studi Islam FTI", logo: "/vismayakriya/ukm/fsi.webp" },
+  { slug: "tectona", name: "TECTONA", title: "Tectona FTI", logo: "/vismayakriya/ukm/tectona.webp" },
 ];
 
 export function KabinetHomeView({
@@ -53,14 +46,29 @@ export function KabinetHomeView({
   bundle: KabinetBundle;
   basePath?: string;
 }) {
-  const { kabinet, theme, staff, programs, gallery } = bundle;
+  const { kabinet, theme, staff, programs, organisasi } = bundle;
+  const [selectedProker, setSelectedProker] = useState<PublicProgram | null>(null);
+  const [prokerModalOpen, setProkerModalOpen] = useState(false);
+
   const kabinetInti = staff.filter((s) => s.is_kabinet_inti);
   const governor = kabinetInti[0];
   const viceGovernor = kabinetInti[1];
   const featuredPrograms = programs.filter((p) => p.is_featured).slice(0, 4);
   const previewPrograms =
     featuredPrograms.length > 0 ? featuredPrograms : programs.slice(0, 4);
-  const previewPhotos = gallery.flatMap((g) => g.photos).slice(0, 6);
+  const isVismayakriya = kabinet.slug === "vismayakriya";
+  const heroSubtitle = isVismayakriya
+    ? "BEM KM FTI hadir sebagai episentrum kolaborasi, ruang bertukar aspirasi, pemantik inovasi teknologi, dan dedikasi kontribusi nyata bagi sivitas akademika Fakultas Teknologi Informasi Universitas Andalas."
+    : kabinet.deskripsi;
+  const ormawaList =
+    organisasi.length > 0
+      ? organisasi.map((o) => ({
+          slug: o.slug,
+          name: o.nama.replace(/\s+UNAND$/i, ""),
+          title: o.nama_lengkap || o.nama,
+          logo: o.logo_url,
+        }))
+      : ORMAWA_FALLBACK;
 
   const enabledSections = [...(theme.sections_config ?? [])]
     .filter((s) => s.enabled)
@@ -77,7 +85,7 @@ export function KabinetHomeView({
         id="hero"
         style={{
           position: "relative",
-          minHeight: "92vh",
+          minHeight: "100vh",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -117,8 +125,8 @@ export function KabinetHomeView({
             position: "relative",
             zIndex: 10,
             textAlign: "center",
-            paddingTop: "3.5rem",
-            paddingBottom: "3.5rem",
+            paddingTop: "6.5rem",
+            paddingBottom: "4rem",
           }}
         >
           <div
@@ -167,23 +175,49 @@ export function KabinetHomeView({
                 <div className="section-header">
                   <div className="section-tag">Nilai Pokok &amp; Karakter</div>
                   <h2 className="section-title">{kabinet.nama}</h2>
-                  <p className="section-subtitle">{kabinet.deskripsi}</p>
+                  <p className="section-subtitle">{heroSubtitle}</p>
                   <div className="section-divider" />
                 </div>
 
                 <div className="values-grid">
-                  {CORE_VALUES.map((val) => {
-                    const Icon = val.icon;
-                    return (
-                      <div key={val.key} className="value-card">
-                        <div className="value-icon-box">
-                          <Icon size={26} />
-                        </div>
-                        <h3 className="value-title">{val.title}</h3>
-                        <p className="value-desc">{val.desc}</p>
+                  {CORE_VALUES.map((val) => (
+                    <div key={val.key} className="value-card">
+                      <div className="value-icon-box">
+                        {val.key === "inspirasi" ? (
+                          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                          </svg>
+                        ) : val.key === "kolaborasi" ? (
+                          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="18" cy="5" r="3" />
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="19" r="3" />
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                          </svg>
+                        ) : val.key === "inovasi" ? (
+                          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
+                            <rect x="9" y="9" width="6" height="6" />
+                            <line x1="9" y1="1" x2="9" y2="4" />
+                            <line x1="15" y1="1" x2="15" y2="4" />
+                            <line x1="9" y1="20" x2="9" y2="23" />
+                            <line x1="15" y1="20" x2="15" y2="23" />
+                            <line x1="20" y1="9" x2="23" y2="9" />
+                            <line x1="20" y1="14" x2="23" y2="14" />
+                            <line x1="1" y1="9" x2="4" y2="9" />
+                            <line x1="1" y1="14" x2="4" y2="14" />
+                          </svg>
+                        ) : (
+                          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                          </svg>
+                        )}
                       </div>
-                    );
-                  })}
+                      <h3 className="value-title">{val.title}</h3>
+                      <p className="value-desc">{val.desc}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </section>
@@ -226,7 +260,7 @@ export function KabinetHomeView({
                   <div className="section-tag">PIMPINAN EKSEKUTIF</div>
                   <h2 className="section-title">Kata Sambutan Pimpinan</h2>
                   <p className="section-subtitle">
-                    Pesan dan komitmen pergerakan dari Gubernur dan Wakil Gubernur Mahasiswa BEM KM FTI UNAND Periode {kabinet.periode}.
+                    Pesan dan komitmen pergerakan dari Gubernur dan Wakil Gubernur Mahasiswa BEM KM FTI UNAND Periode {isVismayakriya ? "2026" : kabinet.periode}.
                   </p>
                   <div className="section-divider" />
                 </div>
@@ -306,7 +340,9 @@ export function KabinetHomeView({
                         &ldquo;Hidup FTI&rdquo;
                       </div>
                       <p style={{ fontSize: "1rem", color: "var(--vk-body-text)", lineHeight: 1.7, margin: 0 }}>
-                        {kabinet.visi}
+                        {isVismayakriya
+                          ? "Sebagai organisasi mahasiswa di fakultas berbasis teknologi terdepan, kita dituntut untuk tidak hanya menjadi pengguna teknologi, tetapi juga pembawa solusi atas problematika masyarakat."
+                          : kabinet.visi}
                       </p>
                     </div>
                     {governor.foto_url && (
@@ -401,7 +437,9 @@ export function KabinetHomeView({
                         &ldquo;Hidup FTI&rdquo;
                       </div>
                       <p style={{ fontSize: "1rem", color: "var(--vk-body-text)", lineHeight: 1.7, margin: 0 }}>
-                        {kabinet.misi[0]?.desc || kabinet.tagline}
+                        {isVismayakriya
+                          ? "Bersama Kabinet Vismayakriya, kami berkomitmen menjaga keterbukaan, memperkuat asas kekeluargaan, dan memastikan setiap suara mahasiswa FTI terdengar hingga tingkat rektorat."
+                          : kabinet.misi[0]?.desc || kabinet.tagline}
                       </p>
                     </div>
                     {viceGovernor.foto_url && (
@@ -442,7 +480,15 @@ export function KabinetHomeView({
 
                 <div className="programs-grid">
                   {previewPrograms.map((p) => (
-                    <div key={p.id} className="proker-card home-proker-card">
+                    <div
+                      key={p.id}
+                      className="proker-card home-proker-card"
+                      style={{ cursor: "pointer" }}
+                      onClick={() => {
+                        setSelectedProker(p);
+                        setProkerModalOpen(true);
+                      }}
+                    >
                       <div className="proker-thumb-wrap">
                         {p.dokumentasi_url ? (
                           <img
@@ -507,12 +553,17 @@ export function KabinetHomeView({
                         <p className="proker-desc">{p.deskripsi}</p>
                         <div className="proker-footer">
                           <span>{p.tanggal || "Jadwal menyusul"}</span>
-                          <Link
-                            href="/program-kerja"
-                            style={{ color: "var(--vk-primary-dark)", fontWeight: 600 }}
+                          <span
+                            style={{
+                              color: "var(--vk-primary-dark)",
+                              fontWeight: 600,
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "4px",
+                            }}
                           >
                             Detail &rarr;
-                          </Link>
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -656,50 +707,7 @@ export function KabinetHomeView({
         }
 
         if (sec.key === "galeri" || sec.key === "galeri_preview") {
-          if (previewPhotos.length === 0) return null;
-          return (
-            <section
-              key={sec.key}
-              className="section section-dark-alt"
-              style={{ background: "var(--vk-surface-alt)" }}
-            >
-              <div className="container">
-                <div className="section-header">
-                  <div className="section-tag">Dokumentasi</div>
-                  <h2 className="section-title">Galeri Kegiatan</h2>
-                  <p className="section-subtitle">
-                    Momen kebersamaan dan pengabdian mahasiswa FTI UNAND.
-                  </p>
-                  <div className="section-divider" />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {previewPhotos.map((photo) => (
-                    <div
-                      key={photo.id}
-                      className="card card-dark overflow-hidden"
-                      style={{ borderRadius: "12px", border: "1px solid var(--vk-border)" }}
-                    >
-                      <div className="relative aspect-[16/10] w-full">
-                        <Image
-                          src={photo.image_url}
-                          alt={photo.caption || "Dokumentasi BEM KM FTI"}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-                  <Link href="/galeri" className="btn btn-secondary btn-lg">
-                    <span>Buka Galeri Lengkap</span>
-                  </Link>
-                </div>
-              </div>
-            </section>
-          );
+          return null;
         }
 
         if (sec.key === "aspirasi" || sec.key === "layanan_cta") {
@@ -785,7 +793,7 @@ export function KabinetHomeView({
                     marginBottom: "2rem",
                   }}
                 >
-                  Sinergi Lembaga Kemahasiswaan Fakultas Teknologi Informasi
+                  Sinergi Lembaga Kemahasiswaan Fakultas Teknologi Informasi (Klik logo untuk profil)
                 </div>
                 <div
                   style={{
@@ -796,22 +804,26 @@ export function KabinetHomeView({
                     flexWrap: "wrap",
                   }}
                 >
-                  {ORMAWA_LOGOS.map((o) => (
-                    <div
-                      key={o.name}
+                  {ormawaList.map((o) => (
+                    <Link
+                      key={o.slug}
+                      href={`${basePath}/ormawa/${o.slug}`}
                       style={{
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
                         gap: "0.5rem",
+                        cursor: "pointer",
                       }}
                       title={o.title}
                     >
-                      <img
-                        src={o.logo}
-                        alt={o.title}
-                        style={{ height: "48px", objectFit: "contain" }}
-                      />
+                      {o.logo && (
+                        <img
+                          src={o.logo}
+                          alt={o.title}
+                          style={{ height: "48px", objectFit: "contain" }}
+                        />
+                      )}
                       <span
                         style={{
                           fontSize: "0.75rem",
@@ -821,7 +833,7 @@ export function KabinetHomeView({
                       >
                         {o.name}
                       </span>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -831,6 +843,15 @@ export function KabinetHomeView({
 
         return null;
       })}
+
+      <ProgramModal
+        proker={selectedProker}
+        isOpen={prokerModalOpen}
+        onClose={() => {
+          setProkerModalOpen(false);
+          setSelectedProker(null);
+        }}
+      />
     </div>
   );
 }
