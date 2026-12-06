@@ -139,10 +139,6 @@ export function KabinetHomeView({
             <span className="hero-title-gradient">{shortCabinetTitle}</span>
           </h1>
 
-          {kabinet.tagline && (
-            <p className="hero-tagline">{kabinet.tagline}</p>
-          )}
-
           <div
             className="hero-cta-group"
             style={{
