@@ -1,13 +1,28 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import FullCalendar from "@fullcalendar/react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import FullCalendar, { type CalendarRef } from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
 import listPlugin from "@fullcalendar/react/list";
+import classicTheme from "@fullcalendar/react/themes/classic";
 import idLocale from "@fullcalendar/react/locales/id";
+import "@fullcalendar/react/skeleton.css";
+import "@fullcalendar/react/themes/classic/theme.css";
+import "@fullcalendar/react/themes/classic/palette.css";
 import "@/styles/vismayakriya/calendar.css";
-import { Calendar, Download, ExternalLink, MapPin, X } from "lucide-react";
+import {
+  Calendar,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Columns3,
+  Download,
+  ExternalLink,
+  List,
+  MapPin,
+  X,
+} from "lucide-react";
 import type { PublicDinas, PublicEvent } from "@/lib/seed/vismayakriya-fallback";
 import {
   EVENT_CATEGORY_COLORS,
@@ -19,6 +34,19 @@ import { Card } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
+type CalendarViewType =
+  | "timeGridDay"
+  | "timeGridWeek"
+  | "dayGridMonth"
+  | "listWeek";
+
+const VIEW_TABS: { key: CalendarViewType; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { key: "timeGridDay", label: "Hari", icon: Calendar },
+  { key: "timeGridWeek", label: "Minggu", icon: Columns3 },
+  { key: "dayGridMonth", label: "Bulan", icon: CalendarDays },
+  { key: "listWeek", label: "Agenda", icon: List },
+];
+
 export function PublicCalendarView({
   events,
   dinas,
@@ -28,13 +56,20 @@ export function PublicCalendarView({
   dinas: PublicDinas[];
   cardStyle?: string;
 }) {
+  const calendarRef = useRef<CalendarRef>(null);
   const [selectedKategori, setSelectedKategori] = useState("ALL");
   const [selectedDinas, setSelectedDinas] = useState("ALL");
   const [activeEvent, setActiveEvent] = useState<PublicEvent | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [currentView, setCurrentView] = useState<CalendarViewType>("dayGridMonth");
+  const [currentTitle, setCurrentTitle] = useState("Kalender FTI");
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
+    const mobile = window.innerWidth < 768;
+    setIsMobile(mobile);
+    if (mobile) {
+      setCurrentView("listWeek");
+    }
   }, []);
 
   const dinasMap = useMemo(
@@ -71,6 +106,27 @@ export function PublicCalendarView({
     [filtered]
   );
 
+  const handlePrev = () => {
+    const api = calendarRef.current?.getApi();
+    api?.prev();
+  };
+
+  const handleNext = () => {
+    const api = calendarRef.current?.getApi();
+    api?.next();
+  };
+
+  const handleToday = () => {
+    const api = calendarRef.current?.getApi();
+    api?.today();
+  };
+
+  const handleChangeView = (view: CalendarViewType) => {
+    const api = calendarRef.current?.getApi();
+    api?.changeView(view);
+    setCurrentView(view);
+  };
+
   const handleDownloadIcs = (ev: PublicEvent) => {
     const ics = buildIcsContent(ev);
     const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
@@ -83,7 +139,7 @@ export function PublicCalendarView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 max-w-5xl mx-auto">
       {/* Filters & Legend */}
       <Card cardStyle={cardStyle} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -127,34 +183,88 @@ export function PublicCalendarView({
         </div>
       </Card>
 
-      {/* FullCalendar */}
+      {/* FullCalendar Card */}
       <div className="vk-calendar-shell">
-        <div className="vk-calendar-card overflow-x-auto">
-          <FullCalendar
-            key={isMobile ? "mobile-list" : "desktop-month"}
-            plugins={[dayGridPlugin, timeGridPlugin, listPlugin]}
-            initialView={isMobile ? "listWeek" : "dayGridMonth"}
-            locale={idLocale}
-            firstDay={0}
-            dayMaxEvents={3}
-            moreLinkText={(n) => `+${n} lebih`}
-            todayText="Hari ini"
-            dayText="Hari"
-            weekTextLong="Minggu"
-            monthText="Bulan"
-            listText="Agenda"
-            headerToolbar={{
-              left: "prev,next today",
-              center: "title",
-              right: "timeGridDay,timeGridWeek,dayGridMonth,listWeek",
-            }}
-            events={calendarEvents}
-            eventClick={(info) => {
-              const ev = info.event.extendedProps as PublicEvent;
-              setActiveEvent(ev);
-            }}
-            height="auto"
-          />
+        <div className="vk-calendar-outer">
+          <div className="vk-calendar-card overflow-x-auto">
+            {/* Toolbar Kustom */}
+            <div className="vk-cal-toolbar">
+              <div className="vk-cal-nav-group">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  className="vk-cal-nav-btn"
+                  aria-label="Periode Sebelumnya"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="vk-cal-nav-btn"
+                  aria-label="Periode Berikutnya"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleToday}
+                  className="vk-cal-nav-btn"
+                >
+                  Hari ini
+                </button>
+              </div>
+
+              <h2 className="vk-cal-title">{currentTitle}</h2>
+
+              <div className="vk-cal-view-group" role="tablist" aria-label="Tampilan Kalender">
+                {VIEW_TABS.map((tab) => {
+                  const Icon = tab.icon;
+                  const active = currentView === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => handleChangeView(tab.key)}
+                      className={`vk-cal-view-btn ${active ? "active" : ""}`}
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <FullCalendar
+              ref={calendarRef}
+              key={isMobile ? "mobile-list" : "desktop-month"}
+              plugins={[dayGridPlugin, timeGridPlugin, listPlugin, classicTheme]}
+              initialView={isMobile ? "listWeek" : "dayGridMonth"}
+              locale={idLocale}
+              firstDay={0}
+              dayMaxEvents={3}
+              moreLinkText={(n) => `+${n} lebih`}
+              todayText="Hari ini"
+              dayText="Hari"
+              weekTextLong="Minggu"
+              monthText="Bulan"
+              listText="Agenda"
+              headerToolbar={false}
+              datesSet={(info) => {
+                setCurrentTitle(info.view.title);
+                setCurrentView(info.view.type as CalendarViewType);
+              }}
+              events={calendarEvents}
+              eventClick={(info) => {
+                const ev = info.event.extendedProps as PublicEvent;
+                setActiveEvent(ev);
+              }}
+              height="auto"
+            />
+          </div>
         </div>
       </div>
 

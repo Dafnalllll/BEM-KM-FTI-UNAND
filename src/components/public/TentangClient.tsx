@@ -865,8 +865,8 @@ export function TentangClient({
                   {o.deskripsi}
                 </p>
                 <div style={{ marginTop: "auto", width: "100%" }}>
-                  <span className="btn btn-primary btn-sm" style={{ width: "100%" }}>
-                    <span>Lihat Profil &amp; Visi Misi</span>
+                  <span className="ormawa-cta-btn">
+                    Lihat Profil &amp; Visi Misi
                   </span>
                 </div>
               </Link>

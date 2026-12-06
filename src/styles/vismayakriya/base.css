@@ -96,10 +96,53 @@
   color: inherit;
 }
 
-.vismayakriya-page button:not(.btn):not(.cms-btn-primary):not(.cms-btn-outline):not(.fc-button) {
+:where(.vismayakriya-page) button {
   cursor: pointer;
   background: none;
   border: none;
+}
+
+.vismayakriya-page .pill-btn {
+  background: var(--vk-card);
+  color: var(--vk-navy);
+  border: 1px solid var(--vk-border);
+  border-radius: 8px;
+  padding: 0.5rem 1.05rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 180ms ease;
+}
+
+.vismayakriya-page .pill-btn:hover {
+  background: var(--vk-primary-light);
+  color: var(--vk-primary-dark);
+  border-color: var(--vk-soft-blue);
+}
+
+.vismayakriya-page .pill-btn.active {
+  background: var(--vk-soft-blue);
+  color: #ffffff;
+  border: 1px solid var(--vk-soft-blue);
+  font-weight: 600;
+}
+
+.vismayakriya-page .ormawa-interactive-card .ormawa-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--vk-navy);
+  background: transparent;
+  transition: all 180ms ease;
+}
+
+.vismayakriya-page .ormawa-interactive-card:hover .ormawa-cta-btn {
+  background: var(--vk-soft-blue);
+  color: #ffffff;
 }
 
 .vismayakriya-page .btn-primary,

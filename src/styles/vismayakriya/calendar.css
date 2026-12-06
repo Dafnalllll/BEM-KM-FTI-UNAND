@@ -1,49 +1,93 @@
 /* ============================================================================
    KALENDER FTI — Gaya Bersih & Modern (Referensi Kalender KBMU)
+   Memakai FullCalendar v7 Classic Theme + Toolbar Kustom Kotak Biru
    ============================================================================ */
+
+.vismayakriya-page .vk-calendar-shell {
+  --fc-classic-background: #ffffff;
+  --fc-classic-faint: rgba(15, 23, 42, 0.03);
+  --fc-classic-muted: rgba(15, 23, 42, 0.06);
+  --fc-classic-strong: rgba(15, 23, 42, 0.12);
+  --fc-classic-foreground: #1f3347;
+  --fc-classic-faint-foreground: #94a3b8;
+  --fc-classic-muted-foreground: #64748b;
+  --fc-classic-border: #e2e8f0;
+  --fc-classic-strong-border: #cbd5e1;
+  --fc-classic-today: rgba(254, 240, 138, 0.28);
+  --fc-classic-highlight: rgba(73, 118, 166, 0.12);
+  --fc-classic-primary: var(--vk-soft-blue, #4976a6);
+  --fc-classic-primary-foreground: #ffffff;
+  --fc-classic-event: var(--vk-soft-blue, #4976a6);
+  --fc-classic-event-contrast: #ffffff;
+}
+
+.vismayakriya-page .vk-calendar-shell .vk-calendar-outer {
+  background: #ffffff;
+  border: 1px solid var(--vk-border);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(31, 51, 71, 0.08);
+  padding: 1.5rem;
+}
 
 .vismayakriya-page .vk-calendar-shell .vk-calendar-card {
   background: #ffffff;
-  border: 1px solid var(--vk-border);
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(31, 51, 71, 0.08);
-  padding: 1.5rem 1.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
 }
 
 @media (max-width: 640px) {
+  .vismayakriya-page .vk-calendar-shell .vk-calendar-outer {
+    padding: 0.75rem;
+    border-radius: 14px;
+  }
   .vismayakriya-page .vk-calendar-shell .vk-calendar-card {
-    padding: 1rem;
-    border-radius: 12px;
+    padding: 0.85rem;
+    border-radius: 10px;
   }
 }
 
-.vismayakriya-page .vk-calendar-shell .fc {
-  font-family: var(--font-sans);
-  --fc-border-color: #e2e8f0;
-  --fc-today-bg-color: rgba(227, 184, 115, 0.16);
-  --fc-neutral-bg-color: #f8fafc;
-  --fc-page-bg-color: #ffffff;
-  --fc-list-event-hover-bg-color: #f1f5f9;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-header-toolbar {
+/* Toolbar Kustom */
+.vismayakriya-page .vk-cal-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1rem;
-  margin-bottom: 1.25rem !important;
+  margin-bottom: 1.25rem;
 }
 
-.vismayakriya-page .vk-calendar-shell .fc .fc-toolbar-chunk {
+.vismayakriya-page .vk-cal-nav-group {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
-.vismayakriya-page .vk-calendar-shell .fc .fc-toolbar-title {
+.vismayakriya-page .vk-cal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 0.65rem;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: var(--vk-navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.vismayakriya-page .vk-cal-nav-btn:hover {
+  background: #eef4fa;
+  border-color: #cbd5e1;
+  color: var(--vk-primary-dark);
+}
+
+.vismayakriya-page .vk-cal-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
   font-weight: 700;
   color: var(--vk-navy);
   text-transform: capitalize;
@@ -51,39 +95,7 @@
   margin: 0;
 }
 
-/* Tombol navigasi kiri (prev, next, Hari ini) */
-.vismayakriya-page .vk-calendar-shell .fc .fc-button {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: var(--vk-navy);
-  border-radius: 8px;
-  padding: 0.42rem 0.8rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.25;
-  box-shadow: none;
-  text-transform: none;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-button:hover:not(:disabled) {
-  background: #eef4fa;
-  border-color: #cbd5e1;
-  color: var(--vk-primary-dark);
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-button:focus-visible {
-  box-shadow: 0 0 0 2px rgba(79, 124, 172, 0.25);
-  outline: none;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* Segmented group (prev/next atau Hari | Minggu | Bulan | Agenda) */
-.vismayakriya-page .vk-calendar-shell .fc .fc-button-group {
+.vismayakriya-page .vk-cal-view-group {
   display: inline-flex;
   align-items: center;
   border-radius: 9px;
@@ -92,109 +104,54 @@
   background: #ffffff;
 }
 
-.vismayakriya-page .vk-calendar-shell .fc .fc-button-group > .fc-button {
+.vismayakriya-page .vk-cal-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
   background: #ffffff;
-  border: none;
-  border-right: 1px solid #e2e8f0;
-  border-radius: 0;
-  color: var(--vk-body-text);
+  color: var(--vk-navy);
+  font-size: 0.78rem;
   font-weight: 600;
-  font-size: 0.8rem;
-  padding: 0.44rem 0.9rem;
+  border-right: 1px solid #e2e8f0;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-.vismayakriya-page .vk-calendar-shell .fc .fc-button-group > .fc-button:last-child {
+.vismayakriya-page .vk-cal-view-btn:last-child {
   border-right: none;
 }
 
-.vismayakriya-page .vk-calendar-shell .fc .fc-button-group > .fc-button:hover {
+.vismayakriya-page .vk-cal-view-btn:hover {
   background: #f1f5f9;
-  color: var(--vk-navy);
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-button-primary.fc-button-active,
-.vismayakriya-page .vk-calendar-shell .fc .fc-button-group > .fc-button.fc-button-active {
-  background: var(--vk-primary-dark) !important;
-  color: #ffffff !important;
-  border-color: var(--vk-primary-dark) !important;
-}
-
-/* Header nama hari (Min - Sab) */
-.vismayakriya-page .vk-calendar-shell .fc .fc-col-header-cell {
-  background: #f8fafc;
-  padding: 0.6rem 0;
-  border-color: #e2e8f0;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-col-header-cell-cushion {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--vk-navy);
-  text-decoration: none;
-}
-
-/* Grid tanggal bulan */
-.vismayakriya-page .vk-calendar-shell .fc .fc-scrollgrid {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid #e2e8f0;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-daygrid-day-top {
-  justify-content: center;
-  padding: 0.35rem 0.35rem 0.15rem;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-daygrid-day-number {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--vk-navy);
-  padding: 0.15rem 0.4rem;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-day-other .fc-daygrid-day-number {
-  color: #94a3b8;
-  font-weight: 500;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-day-today {
-  background-color: rgba(227, 184, 115, 0.16) !important;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-daygrid-day-frame {
-  min-height: 92px;
-}
-
-/* Event bars */
-.vismayakriya-page .vk-calendar-shell .fc .fc-daygrid-event {
-  border-radius: 6px;
-  padding: 2px 7px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  border: none !important;
-  margin-top: 2px;
-  cursor: pointer;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-event-title,
-.vismayakriya-page .vk-calendar-shell .fc .fc-event-time {
-  font-weight: 600;
-}
-
-.vismayakriya-page .vk-calendar-shell .fc .fc-daygrid-more-link {
-  display: inline-block;
-  margin-top: 2px;
-  padding: 1px 6px;
-  font-size: 0.74rem;
-  font-weight: 700;
   color: var(--vk-primary-dark);
 }
 
-.vismayakriya-page .vk-calendar-shell .fc .fc-daygrid-more-link:hover {
-  text-decoration: underline;
+.vismayakriya-page .vk-cal-view-btn.active {
+  background: var(--vk-soft-blue, #4976a6);
+  color: #ffffff;
 }
 
-.vismayakriya-page .vk-calendar-shell .fc .fc-list-event-title a {
-  color: var(--vk-navy);
+.vismayakriya-page .vk-cal-view-btn.active:hover {
+  background: var(--vk-primary-dark, #355c85);
+  color: #ffffff;
+}
+
+/* Grid & Event Bar Polishing di FullCalendar v7 */
+.vismayakriya-page .vk-calendar-shell .fc-classic-n5m {
+  font-family: var(--font-sans);
+}
+
+.vismayakriya-page .vk-calendar-shell [data-fc-daygrid] td,
+.vismayakriya-page .vk-calendar-shell table {
+  border-color: #e2e8f0;
+}
+
+.vismayakriya-page .vk-calendar-shell .fc-classic-kmj {
+  border-radius: 6px;
+}
+
+.vismayakriya-page .vk-calendar-shell .fc-classic-d0j {
+  border-radius: 6px;
   font-weight: 600;
+  font-size: 0.76rem;
 }
