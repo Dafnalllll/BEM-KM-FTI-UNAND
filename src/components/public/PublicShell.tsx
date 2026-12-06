@@ -1,4 +1,10 @@
 import React from "react";
+import "@/styles/vismayakriya/variables.css";
+import "@/styles/vismayakriya/base.css";
+import "@/styles/vismayakriya/layout.css";
+import "@/styles/vismayakriya/components.css";
+import "@/styles/vismayakriya/animations.css";
+import "@/styles/vismayakriya/responsive.css";
 import { getActiveKabinetBundle, type KabinetBundle } from "@/lib/queries/public";
 import { getCurrentUserProfile } from "@/lib/auth/session";
 import { Navbar } from "./Navbar";
@@ -17,7 +23,7 @@ export async function PublicShell({
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="vismayakriya-page min-h-screen flex flex-col">
       <Navbar
         settings={bundle.settings}
         kabinet={bundle.kabinet}
@@ -25,7 +31,9 @@ export async function PublicShell({
         navbarStyle={bundle.theme.navbar_style}
         user={user}
       />
-      <main className="flex-1">{children}</main>
+      <main id="page-content" className="flex-1">
+        {children}
+      </main>
       <Footer settings={bundle.settings} kabinet={bundle.kabinet} />
     </div>
   );

@@ -1,0 +1,241 @@
+/** ==========================================================================
+   BASE & RESET STYLES - VISMAYAKRIYA ACADEMIC CALM
+   ========================================================================== */
+
+.vismayakriya-page {
+  font-family: var(--font-sans);
+  background-color: var(--vk-surface);
+  color: var(--vk-navy);
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.vismayakriya-page *,
+.vismayakriya-page *::before,
+.vismayakriya-page *::after {
+  box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+.vismayakriya-page ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.vismayakriya-page ::-webkit-scrollbar-track {
+  background: var(--vk-surface-alt);
+}
+
+.vismayakriya-page ::-webkit-scrollbar-thumb {
+  background: var(--vk-border-hover);
+  border-radius: var(--radius-sm);
+}
+
+.vismayakriya-page ::-webkit-scrollbar-thumb:hover {
+  background: var(--vk-soft-blue);
+}
+
+/* Text Selection */
+.vismayakriya-page ::selection {
+  background: var(--vk-primary-light);
+  color: var(--vk-navy);
+}
+
+/* Focus styles for keyboard accessibility */
+.vismayakriya-page :focus-visible {
+  outline: 2px solid var(--vk-soft-blue);
+  outline-offset: 2px;
+}
+
+/* Typography Hierarchy (Poppins) */
+.vismayakriya-page h1,
+.vismayakriya-page h2,
+.vismayakriya-page h3,
+.vismayakriya-page h4,
+.vismayakriya-page h5,
+.vismayakriya-page h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--vk-navy);
+}
+
+.vismayakriya-page p {
+  margin-bottom: 1rem;
+  color: var(--vk-body-text);
+}
+
+.vismayakriya-page p:last-child {
+  margin-bottom: 0;
+}
+
+.vismayakriya-page a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.vismayakriya-page img,
+.vismayakriya-page svg,
+.vismayakriya-page picture {
+  max-width: 100%;
+  display: block;
+  user-select: none;
+}
+
+.vismayakriya-page button,
+.vismayakriya-page input,
+.vismayakriya-page textarea,
+.vismayakriya-page select {
+  font: inherit;
+  color: inherit;
+}
+
+.vismayakriya-page button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.vismayakriya-page ul,
+.vismayakriya-page ol {
+  list-style: none;
+}
+
+/* Containers (Fixed-Max-Width Grid 1200px) */
+.vismayakriya-page .container {
+  width: 100%;
+  max-width: var(--max-width-site);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.vismayakriya-page .container-narrow {
+  width: 100%;
+  max-width: var(--max-width-prose);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Section Wrapper Base (80px desktop vertical rhythm) */
+.vismayakriya-page .section {
+  padding: 5rem 0;
+  position: relative;
+}
+
+.vismayakriya-page .section-dark {
+  background-color: var(--vk-surface);
+  color: var(--vk-navy);
+}
+
+.vismayakriya-page .section-dark-alt {
+  background-color: var(--vk-surface-alt);
+  color: var(--vk-navy);
+}
+
+.vismayakriya-page .section-light {
+  background-color: var(--vk-surface);
+  color: var(--vk-navy);
+}
+
+.vismayakriya-page .section-light-alt {
+  background-color: var(--vk-surface-alt);
+  color: var(--vk-navy);
+}
+
+/* Strictly disable cosmic glow blobs / particles */
+.cosmic-glow-blob,
+.hero-canvas,
+.footer-glow {
+  display: none !important;
+}
+
+/* Section Headers with Subtle Dot Pattern */
+.vismayakriya-page .section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 1.5rem 1rem 0.5rem;
+  position: relative;
+  background-image: radial-gradient(rgba(53, 92, 133, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-radius: var(--radius-md);
+}
+
+.vismayakriya-page .section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vk-primary-dark);
+  background: var(--vk-primary-light);
+  padding: 0.35rem 0.875rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--vk-border);
+  margin-bottom: 0.875rem;
+}
+
+.vismayakriya-page .section-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+  margin-bottom: 0.875rem;
+  color: var(--vk-navy);
+}
+
+.vismayakriya-page .section-subtitle {
+  font-size: 1.0625rem;
+  color: var(--vk-body-text);
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.vismayakriya-page .section-light .section-subtitle {
+  color: var(--vk-body-text);
+}
+
+/* Artisanal Thin Accent Line below Title (Soft Blue + Warm Sand) */
+.vismayakriya-page .section-divider {
+  width: 56px;
+  height: 3px;
+  background: var(--vk-soft-blue);
+  margin: 1.25rem auto 0;
+  border-radius: 2px;
+  position: relative;
+}
+
+.vismayakriya-page .section-divider::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: 0;
+  width: 8px;
+  height: 3px;
+  background: var(--vk-sand);
+  border-radius: 2px;
+}
+
+/* Sub-Hero Banner Utility */
+.vismayakriya-page .subhero-banner {
+  padding-top: 6.75rem;
+  padding-bottom: 3.25rem;
+  background-color: var(--vk-surface);
+  background-image: radial-gradient(rgba(53, 92, 133, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-bottom: 1px solid var(--vk-border);
+}
