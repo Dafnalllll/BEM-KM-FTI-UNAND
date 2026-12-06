@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { getActiveKabinetBundle } from "@/lib/queries/public";
 import { PublicShell } from "@/components/public/PublicShell";
 import { AspirasiForm } from "@/components/public/AspirasiForm";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
   title: "Sampaikan Aspirasi",
@@ -21,36 +19,74 @@ export default async function AspirasiPage() {
 
   return (
     <PublicShell bundleOverride={bundle}>
-      <section className="py-12 lg:py-16 bg-[var(--color-alt-bg)] border-b border-[var(--color-card-border)]">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <div>
-            <Badge variant="accent">Kanal Advokasi • {bundle.kabinet.nama}</Badge>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-bold text-[var(--color-heading)]">
+      <div className="aspiration-page">
+        <section className="section subhero-banner">
+          <div className="container text-center" style={{ textAlign: "center" }}>
+            <div className="section-tag">Kanal Aspirasi Terbuka</div>
+            <h1
+              className="section-title"
+              style={{
+                fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+                color: "var(--vk-navy)",
+              }}
+            >
               Sampaikan Aspirasi Mahasiswa
             </h1>
-            <p className="mt-2 max-w-2xl text-base text-[var(--color-body)]">
-              Suara Anda dijaga kerahasiaannya. Gunakan formulir ini untuk menyampaikan keluhan akademik, fasilitas, UKT, maupun saran kebijakan.
+            <p className="section-subtitle" style={{ color: "var(--vk-body-text)" }}>
+              Ruang aman dan transparan bagi civitas akademika FTI untuk menyampaikan keluhan fasilitas, kendala akademik, advokasi UKT, maupun ide pengembangan kampus.
             </p>
+            <div className="section-divider" />
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {STEPS.map((s) => (
-              <Card key={s.step} cardStyle={bundle.theme.card_style} className="p-4">
-                <p className="text-xs font-bold text-[var(--color-primary-dark)]">
-                  {s.step}
-                </p>
-                <p className="mt-1 text-xs text-[var(--color-body)]">{s.desc}</p>
-              </Card>
-            ))}
+        <section className="section section-dark-alt">
+          <div className="container" style={{ maxWidth: "860px" }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))",
+                gap: "0.75rem",
+                marginBottom: "1.75rem",
+              }}
+            >
+              {STEPS.map((s) => (
+                <div
+                  key={s.step}
+                  style={{
+                    background: "var(--vk-card)",
+                    border: "1px solid var(--vk-border)",
+                    borderRadius: "12px",
+                    padding: "1rem",
+                    boxShadow: "var(--shadow-sm)",
+                  }}
+                >
+                  <p
+                    style={{
+                      fontSize: "0.78rem",
+                      fontWeight: 700,
+                      color: "var(--vk-primary-dark)",
+                      marginBottom: "0.25rem",
+                    }}
+                  >
+                    {s.step}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: "0.8rem",
+                      color: "var(--vk-body-text)",
+                      margin: 0,
+                    }}
+                  >
+                    {s.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <AspirasiForm cardStyle={bundle.theme.card_style} />
           </div>
-        </div>
-      </section>
-
-      <section className="py-12 lg:py-14">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <AspirasiForm cardStyle={bundle.theme.card_style} />
-        </div>
-      </section>
+        </section>
+      </div>
     </PublicShell>
   );
 }
