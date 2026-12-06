@@ -54,10 +54,21 @@ export interface PublicDinas {
   misi: string[];
   ikon_url: string;
   banner_url: string;
+  cover_caption?: string;
+  cover_periode?: string;
   ketua_nama: string;
   wakil_nama: string;
   urutan: number;
   is_published: boolean;
+}
+
+export interface PublicDinasPhoto {
+  id: string;
+  dinas_id: string;
+  image_url: string;
+  caption: string;
+  periode_label: string;
+  urutan: number;
 }
 
 export interface PublicStaff {
@@ -66,11 +77,14 @@ export interface PublicStaff {
   nama: string;
   jabatan: string;
   jurusan: string;
+  prodi?: string;
   angkatan: string;
   foto_url: string;
   instagram_url: string;
   linkedin_url: string;
   is_kabinet_inti: boolean;
+  core_group?: string;
+  role_level?: "pimpinan" | "fungsionaris";
   urutan: number;
   is_published: boolean;
 }
@@ -82,11 +96,16 @@ export interface PublicProgram {
   dinas_slug: string;
   nama: string;
   slug: string;
+  kategori?: string;
   deskripsi: string;
   tanggal: string;
   lokasi: string;
   status: "Akan Datang" | "Berjalan" | "Terlaksana";
   dokumentasi_url: string;
+  tags?: string[];
+  objectives?: string[];
+  activity_format?: string;
+  target_audience?: string;
   is_featured: boolean;
   is_published: boolean;
 }
@@ -96,6 +115,7 @@ export interface PublicGalleryAlbum {
   dinas_id: string | null;
   judul: string;
   slug: string;
+  kategori?: string;
   deskripsi: string;
   cover_url: string;
   tanggal: string;
@@ -106,6 +126,30 @@ export interface PublicGalleryAlbum {
     caption: string;
     urutan: number;
   }[];
+}
+
+export interface PublicOrganisasi {
+  id: string;
+  slug: string;
+  tipe: "Himpunan" | "UKM";
+  nama: string;
+  nama_lengkap: string;
+  departemen: string;
+  deskripsi: string;
+  logo_url: string;
+  visi: string;
+  misi: string[];
+  instagram_url: string;
+  linkedin_url: string;
+  sort_order: number;
+  is_published: boolean;
+}
+
+export interface PublicFilosofi {
+  id: string;
+  judul: string;
+  isi: string;
+  sort_order: number;
 }
 
 export interface PublicEvent {
@@ -452,11 +496,14 @@ export const FALLBACK_STAFF: PublicStaff[] = [
     nama: "Mujahid Adlis Salam",
     jabatan: "Gubernur BEM KM FTI",
     jurusan: "Teknik Komputer",
+    prodi: "Teknik Komputer",
     angkatan: "2023",
-    foto_url: "/vismayakriya/dinasvismayakriya/press release/inti_Mujahid Adlis Salam.webp",
+    foto_url: "/vismayakriya/dinasvismayakriya/press release/Inti_Mujahid Adlis Salam.webp",
     instagram_url: "https://instagram.com",
     linkedin_url: "https://linkedin.com",
     is_kabinet_inti: true,
+    core_group: "gubernur",
+    role_level: "pimpinan",
     urutan: 1,
     is_published: true,
   },
@@ -466,11 +513,14 @@ export const FALLBACK_STAFF: PublicStaff[] = [
     nama: "Muhammad Farid Junaidi",
     jabatan: "Wakil Gubernur BEM KM FTI",
     jurusan: "Sistem Informasi",
+    prodi: "Sistem Informasi",
     angkatan: "2023",
-    foto_url: "/vismayakriya/dinasvismayakriya/press release/inti_Muhammad Farid Junaidi.webp",
+    foto_url: "/vismayakriya/dinasvismayakriya/press release/Inti_Muhammad Farid Junaidi.webp",
     instagram_url: "https://instagram.com",
     linkedin_url: "https://linkedin.com",
     is_kabinet_inti: true,
+    core_group: "wakil",
+    role_level: "pimpinan",
     urutan: 2,
     is_published: true,
   },
@@ -480,11 +530,14 @@ export const FALLBACK_STAFF: PublicStaff[] = [
     nama: "Alya Ananta Taufik",
     jabatan: "Sekretaris Daerah",
     jurusan: "Sistem Informasi",
+    prodi: "Sistem Informasi",
     angkatan: "2023",
-    foto_url: "/vismayakriya/dinasvismayakriya/press release/inti_Alya Ananta Taufik.webp",
+    foto_url: "/vismayakriya/dinasvismayakriya/press release/Inti_Alya Ananta Taufik.webp",
     instagram_url: "https://instagram.com",
     linkedin_url: "https://linkedin.com",
     is_kabinet_inti: true,
+    core_group: "sekretariat",
+    role_level: "pimpinan",
     urutan: 3,
     is_published: true,
   },
@@ -494,11 +547,14 @@ export const FALLBACK_STAFF: PublicStaff[] = [
     nama: "Ashyra Prasiwi",
     jabatan: "Bendahara Daerah",
     jurusan: "Sistem Informasi",
+    prodi: "Sistem Informasi",
     angkatan: "2024",
-    foto_url: "/vismayakriya/dinasvismayakriya/press release/inti_Ashyra Prasiwi.webp",
+    foto_url: "/vismayakriya/dinasvismayakriya/press release/Inti_Ashyra Prasiwi.webp",
     instagram_url: "https://instagram.com",
     linkedin_url: "https://linkedin.com",
     is_kabinet_inti: true,
+    core_group: "keuangan",
+    role_level: "pimpinan",
     urutan: 4,
     is_published: true,
   },
@@ -513,7 +569,23 @@ export const FALLBACK_STAFF: PublicStaff[] = [
     instagram_url: "https://instagram.com",
     linkedin_url: "",
     is_kabinet_inti: false,
+    role_level: "pimpinan",
     urutan: 1,
+    is_published: true,
+  },
+  {
+    id: "s-audkes-2",
+    dinas_id: "d-audkes",
+    nama: "Monica Cania",
+    jabatan: "Sekretaris Biro Audkes",
+    jurusan: "Teknik Komputer",
+    angkatan: "2024",
+    foto_url: "/vismayakriya/dinasvismayakriya/staff release/audkes/Audkes_Monica Cania.webp",
+    instagram_url: "https://instagram.com",
+    linkedin_url: "",
+    is_kabinet_inti: false,
+    role_level: "pimpinan",
+    urutan: 2,
     is_published: true,
   },
   {
@@ -523,10 +595,11 @@ export const FALLBACK_STAFF: PublicStaff[] = [
     jabatan: "Kepala Dinas Adkesma",
     jurusan: "Sistem Informasi",
     angkatan: "2024",
-    foto_url: "/vismayakriya/dinasvismayakriya/staff release/adkesma/adkesma_Ahmad Faiz Batubara.webp",
+    foto_url: "/vismayakriya/dinasvismayakriya/staff release/adkesma/Adkesma_Ahmad Faiz Batubara.webp",
     instagram_url: "https://instagram.com",
     linkedin_url: "",
     is_kabinet_inti: false,
+    role_level: "pimpinan",
     urutan: 1,
     is_published: true,
   },
@@ -537,10 +610,11 @@ export const FALLBACK_STAFF: PublicStaff[] = [
     jabatan: "Kepala Dinas Eksternal",
     jurusan: "Teknik Komputer",
     angkatan: "2024",
-    foto_url: "/vismayakriya/dinasvismayakriya/staff release/eksternal/Eksternal_Muhammad Farid Al Hafizh.webp",
+    foto_url: "/vismayakriya/dinasvismayakriya/staff release/Eksternal/Eksternal_Muhammad Farid Al Hafizh.webp",
     instagram_url: "https://instagram.com",
     linkedin_url: "",
     is_kabinet_inti: false,
+    role_level: "pimpinan",
     urutan: 1,
     is_published: true,
   },
@@ -755,3 +829,168 @@ export const FALLBACK_EVENTS: PublicEvent[] = [
     status: "Published",
   },
 ];
+
+export const FALLBACK_FILOSOFI: PublicFilosofi[] = [
+  {
+    id: "fil-1",
+    judul: "Bentuk Api",
+    isi: "Api melambangkan semangat, energi, dan tekad Kabinet Vismayakriya yang terus menyala. Api juga menjadi simbol transformasi dan perubahan positif, dengan harapan mampu menyalakan ide, menggerakkan mahasiswa, dan menghasilkan karya yang berdampak.",
+    sort_order: 1,
+  },
+  {
+    id: "fil-2",
+    judul: "4 Lapisan Api",
+    isi: "Empat lapis api melambangkan Visi, Inovasi, Kolaborasi, dan Eksekusi sebagai tahapan gerakan Kabinet Vismayakriya dalam mewujudkan perubahan yang progresif, solid, dan berdampak.",
+    sort_order: 2,
+  },
+  {
+    id: "fil-3",
+    judul: "5 Bintang (Spark)",
+    isi: "Lima bintang melambangkan tiga jurusan dan dua UKMF sebagai elemen utama FTI. Kelimanya mencerminkan semangat Kabinet Vismayakriya untuk merangkul seluruh elemen FTI dalam gerakan yang solid, kolaboratif, dan berdampak.",
+    sort_order: 3,
+  },
+  {
+    id: "fil-4",
+    judul: "Warna",
+    isi: "Warna biru melambangkan kepercayaan, profesionalisme, intelektualitas, dan kepemimpinan. Sebagai identitas FTI, biru juga merepresentasikan teknologi, inovasi, serta proses pertumbuhan menuju karya dan dampak nyata.",
+    sort_order: 4,
+  },
+];
+
+export const FALLBACK_ORGANISASI: PublicOrganisasi[] = [
+  {
+    id: "org-hmif",
+    slug: "hmif",
+    tipe: "Himpunan",
+    nama: "HMIF UNAND",
+    nama_lengkap: "Himpunan Mahasiswa Informatika",
+    departemen: "Departemen Informatika (S1 Teknik Informatika)",
+    deskripsi:
+      "Lembaga eksekutif mahasiswa tingkat jurusan yang menaungi seluruh mahasiswa Departemen Informatika FTI UNAND. Berfokus pada pengembangan nalar komputasi, keahlian rekayasa perangkat lunak, riset kecerdasan buatan, dan solidaritas keluarga besar HMIF.",
+    logo_url: "/vismayakriya/himpunan/hmif.webp",
+    visi: "Mewujudkan HMIF sebagai himpunan mahasiswa yang solutif, unggul di bidang teknologi informasi, berorientasi riset, dan menjunjung tinggi nilai kekeluargaan.",
+    misi: [
+      "Mengakselerasi pembinaan keahlian koding dan persiapan karir software engineering bagi mahasiswa Informatika.",
+      "Menyelenggarakan ruang kebersamaan dan konsolidasi aktif antar-angkatan mahasiswa Informatika.",
+      "Menjadi jembatan komunikasi yang responsif antara mahasiswa dengan dekanat & departemen.",
+    ],
+    instagram_url: "https://instagram.com/hmifunand",
+    linkedin_url: "",
+    sort_order: 1,
+    is_published: true,
+  },
+  {
+    id: "org-hmsi",
+    slug: "hmsi",
+    tipe: "Himpunan",
+    nama: "HMSI UNAND",
+    nama_lengkap: "Himpunan Mahasiswa Sistem Informasi",
+    departemen: "Departemen Sistem Informasi (S1 Sistem Informasi)",
+    deskripsi:
+      "Organisasi kemahasiswaan jurusan yang mewadahi mahasiswa Sistem Informasi. Menjadi katalisator pengembangan kompetensi arsitektur bisnis digital, manajemen proyek IT, analisis data, serta tata kelola teknologi informasi.",
+    logo_url: "/vismayakriya/himpunan/hmsi.webp",
+    visi: "Mewujudkan HMSI yang inovatif, profesional, berintegritas tinggi, dan berdaya saing global dalam integrasi bisnis dan teknologi.",
+    misi: [
+      "Meningkatkan kapasitas mahasiswa dalam analisis bisnis, UI/UX design, dan manajemen produk IT.",
+      "Membangun sinergi kolaboratif bersama alumni Sistem Informasi di dunia industri.",
+      "Menyediakan wadah penampung aspirasi serta pendampingan akademik mahasiswa Sistem Informasi.",
+    ],
+    instagram_url: "https://instagram.com/hmsiunand",
+    linkedin_url: "",
+    sort_order: 2,
+    is_published: true,
+  },
+  {
+    id: "org-himatekom",
+    slug: "himatekom",
+    tipe: "Himpunan",
+    nama: "HIMATEKOM UNAND",
+    nama_lengkap: "Himpunan Mahasiswa Teknik Komputer",
+    departemen: "Departemen Teknik Komputer (S1 Teknik Komputer)",
+    deskripsi:
+      "Himpunan mahasiswa yang menaungi civitas akademika Teknik Komputer. Berfokus pada penguasaan sistem terbenam (embedded systems), Internet of Things (IoT), jaringan komputer, keamanan siber, dan robotika.",
+    logo_url: "/vismayakriya/himpunan/himatekom.webp",
+    visi: "Menjadikan HIMATEKOM sebagai wadah pembentukan teknokrat muda yang solutif di bidang perangkat keras dan sistem jaringan komputer.",
+    misi: [
+      "Menyelenggarakan workshop dan riset terapan di bidang IoT, Robotika, dan Cybersecurity.",
+      "Mempererat rasa persaudaraan dan jiwa kebersamaan mahasiswa Teknik Komputer.",
+      "Mendorong partisipasi mahasiswa dalam ajang kompetisi teknologi nasional dan internasional.",
+    ],
+    instagram_url: "https://instagram.com/himatekomunand",
+    linkedin_url: "",
+    sort_order: 3,
+    is_published: true,
+  },
+  {
+    id: "org-dpm",
+    slug: "dpm",
+    tipe: "UKM",
+    nama: "DPM FTI UNAND",
+    nama_lengkap: "Dewan Perwakilan Mahasiswa FTI",
+    departemen: "Lembaga Legislatif & Pengawasan Mahasiswa FTI",
+    deskripsi:
+      "Lembaga tinggi kemahasiswaan di tingkat fakultas yang menjalankan fungsi perancangan undang-undang (legislasi), pengawasan kinerja BEM KM FTI, serta penganggaran dan penyaluran aspirasi resmi mahasiswa FTI.",
+    logo_url: "/vismayakriya/ukm/dpm.webp",
+    visi: "Mewujudkan DPM FTI yang independen, responsif, akuntabel, dan berwibawa dalam mengawal keadilan dan aspirasi KM FTI.",
+    misi: [
+      "Merumuskan dan memperbarui regulasi kelembagaan kemahasiswaan FTI yang relevan.",
+      "Mengawasi pelaksanaan anggaran dan program kerja BEM KM FTI secara obyektif.",
+      "Menjadi kanal penyaluran aspirasi hukum dan kelembagaan bagi mahasiswa.",
+    ],
+    instagram_url: "https://instagram.com/dpmftiunand",
+    linkedin_url: "",
+    sort_order: 4,
+    is_published: true,
+  },
+  {
+    id: "org-fsi",
+    slug: "fsi",
+    tipe: "UKM",
+    nama: "FSI FTI UNAND",
+    nama_lengkap: "Forum Studi Islam FTI",
+    departemen: "Unit Kegiatan Kerohanian Islam FTI",
+    deskripsi:
+      "Lembaga dakwah kampus di tingkat fakultas yang bergerak dalam pembinaan karakter spiritual, pembentukan moral keislaman, kajian keilmuan Islam, serta kegiatan sosial kemanusiaan bagi mahasiswa FTI.",
+    logo_url: "/vismayakriya/ukm/fsi.webp",
+    visi: "Menjadi pusat pembinaan karakter Islami yang menyeimbangkan kecerdasan intelektual teknologi dan spiritualitas.",
+    misi: [
+      "Menyelenggarakan kajian keislaman rutin yang relevan dengan tantangan etika teknologi modern.",
+      "Membina nilai-nilai persaudaraan ukhuwah islamiyah di lingkungan fakultas.",
+      "Melaksanakan aksi bakti sosial dan kemanusiaan berbasis nilai kepedulian Islam.",
+    ],
+    instagram_url: "https://instagram.com/fsiftiunand",
+    linkedin_url: "",
+    sort_order: 5,
+    is_published: true,
+  },
+  {
+    id: "org-tectona",
+    slug: "tectona",
+    tipe: "UKM",
+    nama: "TECTONA FTI",
+    nama_lengkap: "Tectona FTI UNAND",
+    departemen: "Unit Kegiatan Pecinta Alam & Kebencanaan",
+    deskripsi:
+      "Organisasi pecinta alam mahasiswa FTI yang berfokus pada kegiatan petualangan alam bebas, pendidikan konservasi lingkungan, serta pelatihan respon cepat penanggulangan bencana alam.",
+    logo_url: "/vismayakriya/ukm/tectona.webp",
+    visi: "Membentuk pribadi mahasiswa pecinta alam yang tangguh, peduli kelestarian lingkungan, dan siap dalam kemanusiaan.",
+    misi: [
+      "Mengadakan pendidikan dan latihan dasar kepecintaalaman bagi fungsionaris.",
+      "Mengkampanyekan konservasi lingkungan dan pengurangan jejak karbon kampus.",
+      "Terjun langsung dalam aksi tanggap darurat dan pencarian pertolongan (SAR) saat terjadi bencana.",
+    ],
+    instagram_url: "https://instagram.com/tectonaftiunand",
+    linkedin_url: "",
+    sort_order: 6,
+    is_published: true,
+  },
+];
+
+export const FALLBACK_DINAS_PHOTOS: PublicDinasPhoto[] = FALLBACK_DINAS.map((d, idx) => ({
+  id: `dp-${idx + 1}`,
+  dinas_id: d.id,
+  image_url: d.banner_url,
+  caption: `Foto Press Release Bersama Pengurus & Staf ${d.nama_singkat}`,
+  periode_label: "Periode 2026",
+  urutan: 1,
+}));

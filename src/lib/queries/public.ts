@@ -2,19 +2,25 @@ import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import {
   FALLBACK_DINAS,
+  FALLBACK_DINAS_PHOTOS,
   FALLBACK_EVENTS,
+  FALLBACK_FILOSOFI,
   FALLBACK_GALLERY,
   FALLBACK_KABINET,
   FALLBACK_MENU_ITEMS,
+  FALLBACK_ORGANISASI,
   FALLBACK_PROGRAMS,
   FALLBACK_SITE_SETTINGS,
   FALLBACK_STAFF,
   FALLBACK_THEME,
   type PublicDinas,
+  type PublicDinasPhoto,
   type PublicEvent,
+  type PublicFilosofi,
   type PublicGalleryAlbum,
   type PublicKabinet,
   type PublicMenuItem,
+  type PublicOrganisasi,
   type PublicProgram,
   type PublicSiteSettings,
   type PublicStaff,
@@ -36,24 +42,34 @@ export interface KabinetBundle {
   settings: PublicSiteSettings;
   menuItems: PublicMenuItem[];
   dinas: PublicDinas[];
+  dinasPhotos: PublicDinasPhoto[];
   staff: PublicStaff[];
   programs: PublicProgram[];
   gallery: PublicGalleryAlbum[];
+  organisasi: PublicOrganisasi[];
+  filosofi: PublicFilosofi[];
+}
+
+function buildFallbackBundle(): KabinetBundle {
+  return {
+    kabinet: FALLBACK_KABINET,
+    theme: FALLBACK_THEME,
+    settings: FALLBACK_SITE_SETTINGS,
+    menuItems: FALLBACK_MENU_ITEMS,
+    dinas: FALLBACK_DINAS,
+    dinasPhotos: FALLBACK_DINAS_PHOTOS,
+    staff: FALLBACK_STAFF,
+    programs: FALLBACK_PROGRAMS,
+    gallery: FALLBACK_GALLERY,
+    organisasi: FALLBACK_ORGANISASI,
+    filosofi: FALLBACK_FILOSOFI,
+  };
 }
 
 async function fetchActiveKabinetBundle(): Promise<KabinetBundle> {
   const supabase = getPublicClient();
   if (!supabase) {
-    return {
-      kabinet: FALLBACK_KABINET,
-      theme: FALLBACK_THEME,
-      settings: FALLBACK_SITE_SETTINGS,
-      menuItems: FALLBACK_MENU_ITEMS,
-      dinas: FALLBACK_DINAS,
-      staff: FALLBACK_STAFF,
-      programs: FALLBACK_PROGRAMS,
-      gallery: FALLBACK_GALLERY,
-    };
+    return buildFallbackBundle();
   }
 
   const { data: kabinetRow } = await supabase
@@ -63,16 +79,7 @@ async function fetchActiveKabinetBundle(): Promise<KabinetBundle> {
     .maybeSingle();
 
   if (!kabinetRow) {
-    return {
-      kabinet: FALLBACK_KABINET,
-      theme: FALLBACK_THEME,
-      settings: FALLBACK_SITE_SETTINGS,
-      menuItems: FALLBACK_MENU_ITEMS,
-      dinas: FALLBACK_DINAS,
-      staff: FALLBACK_STAFF,
-      programs: FALLBACK_PROGRAMS,
-      gallery: FALLBACK_GALLERY,
-    };
+    return buildFallbackBundle();
   }
 
   return fetchBundleForKabinetRow(supabase, kabinetRow);
@@ -89,10 +96,13 @@ async function fetchBundleForKabinetRow(
     settingsRes,
     menuRes,
     dinasRes,
+    dinasPhotosRes,
     staffRes,
     programsRes,
     albumsRes,
     photosRes,
+    organisasiRes,
+    filosofiRes,
   ] = await Promise.all([
     supabase.from("cabinet_themes").select("*").eq("kabinet_id", kabinetId).maybeSingle(),
     supabase.from("site_settings").select("*").eq("kabinet_id", kabinetId).maybeSingle(),
@@ -107,6 +117,11 @@ async function fetchBundleForKabinetRow(
       .select("*")
       .eq("kabinet_id", kabinetId)
       .eq("is_published", true)
+      .order("urutan", { ascending: true }),
+    supabase
+      .from("dinas_photos")
+      .select("*")
+      .eq("kabinet_id", kabinetId)
       .order("urutan", { ascending: true }),
     supabase
       .from("staff")
@@ -131,6 +146,17 @@ async function fetchBundleForKabinetRow(
       .select("*")
       .eq("kabinet_id", kabinetId)
       .order("urutan", { ascending: true }),
+    supabase
+      .from("organisasi")
+      .select("*")
+      .eq("kabinet_id", kabinetId)
+      .eq("is_published", true)
+      .order("sort_order", { ascending: true }),
+    supabase
+      .from("tentang_filosofi")
+      .select("*")
+      .eq("kabinet_id", kabinetId)
+      .order("sort_order", { ascending: true }),
   ]);
 
   const dinasList: PublicDinas[] = (dinasRes.data ?? []).map((d) => ({
@@ -145,6 +171,8 @@ async function fetchBundleForKabinetRow(
     misi: Array.isArray(d.misi) ? d.misi : [],
     ikon_url: d.ikon_url || "",
     banner_url: d.banner_url || "",
+    cover_caption: d.cover_caption || "",
+    cover_periode: d.cover_periode || "Periode 2026",
     ketua_nama: d.ketua_nama || "",
     wakil_nama: d.wakil_nama || "",
     urutan: d.urutan ?? 0,
@@ -152,6 +180,15 @@ async function fetchBundleForKabinetRow(
   }));
 
   const dinasMap = new Map(dinasList.map((d) => [d.id, d]));
+
+  const dinasPhotos: PublicDinasPhoto[] = (dinasPhotosRes.data ?? []).map((dp) => ({
+    id: dp.id,
+    dinas_id: dp.dinas_id,
+    image_url: dp.image_url,
+    caption: dp.caption || "",
+    periode_label: dp.periode_label || "Periode 2026",
+    urutan: dp.urutan ?? 0,
+  }));
 
   const programsList: PublicProgram[] = (programsRes.data ?? []).map((p) => {
     const d = p.dinas_id ? dinasMap.get(p.dinas_id) : undefined;
@@ -162,11 +199,16 @@ async function fetchBundleForKabinetRow(
       dinas_slug: d?.slug || "",
       nama: p.nama,
       slug: p.slug,
+      kategori: p.kategori || "Umum",
       deskripsi: p.deskripsi || "",
       tanggal: p.tanggal || "",
       lokasi: p.lokasi || "",
       status: p.status,
       dokumentasi_url: p.dokumentasi_url || "",
+      tags: Array.isArray(p.tags) ? p.tags : [],
+      objectives: Array.isArray(p.objectives) ? p.objectives : [],
+      activity_format: p.activity_format || "",
+      target_audience: p.target_audience || "",
       is_featured: Boolean(p.is_featured),
       is_published: Boolean(p.is_published),
     };
@@ -189,6 +231,7 @@ async function fetchBundleForKabinetRow(
     dinas_id: a.dinas_id,
     judul: a.judul,
     slug: a.slug,
+    kategori: a.kategori || "Kegiatan",
     deskripsi: a.deskripsi || "",
     cover_url: a.cover_url || photosByAlbum.get(a.id)?.[0]?.image_url || "",
     tanggal: a.tanggal || "",
@@ -255,28 +298,75 @@ async function fetchBundleForKabinetRow(
     stats: Array.isArray(kabinetRow.stats) ? kabinetRow.stats : FALLBACK_KABINET.stats,
   };
 
+  const organisasi: PublicOrganisasi[] =
+    organisasiRes.data && organisasiRes.data.length > 0
+      ? organisasiRes.data.map((o) => ({
+          id: o.id,
+          slug: o.slug,
+          tipe: o.tipe === "UKM" ? "UKM" : "Himpunan",
+          nama: o.nama,
+          nama_lengkap: o.nama_lengkap || o.nama,
+          departemen: o.departemen || "",
+          deskripsi: o.deskripsi || "",
+          logo_url: o.logo_url || "",
+          visi: o.visi || "",
+          misi: Array.isArray(o.misi) ? o.misi : [],
+          instagram_url: o.instagram_url || "",
+          linkedin_url: o.linkedin_url || "",
+          sort_order: o.sort_order ?? 0,
+          is_published: Boolean(o.is_published),
+        }))
+      : kabinet.slug === "vismayakriya"
+      ? FALLBACK_ORGANISASI
+      : [];
+
+  const filosofiFromTable: PublicFilosofi[] =
+    filosofiRes.data && filosofiRes.data.length > 0
+      ? filosofiRes.data.map((f) => ({
+          id: f.id,
+          judul: f.judul,
+          isi: f.isi || "",
+          sort_order: f.sort_order ?? 0,
+        }))
+      : kabinet.filosofi_detail.length > 0
+      ? kabinet.filosofi_detail.map((fd, i) => ({
+          id: `fd-${i}`,
+          judul: fd.element,
+          isi: fd.meaning,
+          sort_order: i + 1,
+        }))
+      : kabinet.slug === "vismayakriya"
+      ? FALLBACK_FILOSOFI
+      : [];
+
   return {
     kabinet,
     theme,
     settings,
     menuItems,
     dinas: dinasList,
+    dinasPhotos,
     staff: (staffRes.data ?? []).map((s) => ({
       id: s.id,
       dinas_id: s.dinas_id,
       nama: s.nama,
       jabatan: s.jabatan,
       jurusan: s.jurusan || "",
+      prodi: s.prodi || s.jurusan || "",
       angkatan: s.angkatan || "",
       foto_url: s.foto_url || "",
       instagram_url: s.instagram_url || "",
       linkedin_url: s.linkedin_url || "",
       is_kabinet_inti: Boolean(s.is_kabinet_inti),
+      core_group: s.core_group || "",
+      role_level: s.role_level === "pimpinan" ? "pimpinan" : "fungsionaris",
       urutan: s.urutan ?? 0,
       is_published: Boolean(s.is_published),
     })),
     programs: programsList,
     gallery: galleryList,
+    organisasi,
+    filosofi: filosofiFromTable,
   };
 }
 
@@ -326,16 +416,7 @@ export async function getKabinetBundleBySlug(
   const supabase = getPublicClient();
   if (!supabase) {
     if (slug === FALLBACK_KABINET.slug) {
-      return {
-        kabinet: FALLBACK_KABINET,
-        theme: FALLBACK_THEME,
-        settings: FALLBACK_SITE_SETTINGS,
-        menuItems: FALLBACK_MENU_ITEMS,
-        dinas: FALLBACK_DINAS,
-        staff: FALLBACK_STAFF,
-        programs: FALLBACK_PROGRAMS,
-        gallery: FALLBACK_GALLERY,
-      };
+      return buildFallbackBundle();
     }
     return null;
   }

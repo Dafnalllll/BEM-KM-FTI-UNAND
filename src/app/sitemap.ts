@@ -31,10 +31,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(),
   }));
 
+  const ormawaRoutes = bundle.organisasi.map((o) => ({
+    url: `${baseUrl}/ormawa/${o.slug}`,
+    lastModified: new Date(),
+  }));
+
   const kabinetRoutes = kabinets.map((k) => ({
     url: `${baseUrl}/kabinet/${k.slug}`,
     lastModified: new Date(),
   }));
 
-  return [...staticRoutes, ...dinasRoutes, ...kabinetRoutes];
+  return [...staticRoutes, ...dinasRoutes, ...ormawaRoutes, ...kabinetRoutes];
 }
