@@ -27,7 +27,7 @@ export async function PublicShell({
       <Navbar
         settings={bundle.settings}
         kabinet={bundle.kabinet}
-        menuItems={bundle.menuItems}
+        dinas={bundle.dinas}
         navbarStyle={bundle.theme.navbar_style}
         user={user}
       />

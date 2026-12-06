@@ -2,32 +2,28 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ChevronDown,
   Lock,
-  Menu,
-  X,
   LayoutDashboard,
   LogOut,
   Calendar,
   MessageSquarePlus,
 } from "lucide-react";
 import type {
-  PublicMenuItem,
+  PublicDinas,
   PublicSiteSettings,
   PublicKabinet,
 } from "@/lib/seed/vismayakriya-fallback";
 import type { UserProfile } from "@/lib/auth/roles";
 import { getRoleRedirectPath } from "@/lib/auth/roles";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
-import { cn } from "@/lib/utils";
 
 interface NavbarProps {
   settings: PublicSiteSettings;
   kabinet: PublicKabinet;
-  menuItems: PublicMenuItem[];
+  dinas: PublicDinas[];
   navbarStyle?: string;
   user: UserProfile | null;
 }
@@ -35,39 +31,40 @@ interface NavbarProps {
 export function Navbar({
   settings,
   kabinet,
-  menuItems,
+  dinas,
   navbarStyle = "Putih solid",
   user,
 }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [layananOpen, setLayananOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mobileTentangOpen, setMobileTentangOpen] = useState(false);
+  const [mobileDinasOpen, setMobileDinasOpen] = useState(false);
   const [mobileLayananOpen, setMobileLayananOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
   const isPrimaryNav = navbarStyle === "Warna utama";
+  const shortCabinet = kabinet.nama.replace(/^Kabinet\s+/i, "");
 
-  const topItems = menuItems.filter((m) => !m.parent_id && m.is_visible);
-  const getChildren = (parentId: string) =>
-    menuItems.filter((m) => m.parent_id === parentId && m.is_visible);
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setLayananOpen(false);
-      }
       if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
         setUserMenuOpen(false);
       }
     };
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setLayananOpen(false);
         setUserMenuOpen(false);
-        setMobileOpen(false);
+        setDrawerOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -79,8 +76,7 @@ export function Navbar({
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
-    setLayananOpen(false);
+    setDrawerOpen(false);
   }, [pathname]);
 
   const handleLogout = async () => {
@@ -93,307 +89,390 @@ export function Navbar({
     router.refresh();
   };
 
-  const isItemActive = (href: string) => {
+  const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
-    if (href === "/layanan") return pathname.startsWith("/layanan");
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 border-b transition-colors duration-200",
-        isPrimaryNav
-          ? "bg-[var(--color-primary)] border-[var(--color-primary-dark)] text-white"
-          : "bg-white/95 backdrop-blur-xs border-[var(--color-card-border)] text-[var(--color-heading)]"
-      )}
-    >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          {(kabinet.logo_url || settings.logo_url) && (
-            <Image
-              src={kabinet.logo_url || settings.logo_url}
-              alt={settings.nama_organisasi}
-              width={40}
-              height={40}
-              className="h-10 w-10 object-contain"
-            />
-          )}
-          <div className="leading-tight">
-            <span
-              className={cn(
-                "block text-base font-bold tracking-tight",
-                isPrimaryNav ? "text-white" : "text-[var(--color-heading)]"
-              )}
+    <>
+      <nav
+        className={`navbar ${isScrolled ? "scrolled" : "transparent"}`}
+        id="main-navbar"
+        style={{
+          position: "sticky",
+          top: 0,
+          backgroundColor: isPrimaryNav ? "var(--vk-soft-blue)" : undefined,
+          color: isPrimaryNav ? "#FFFFFF" : undefined,
+        }}
+      >
+        <div className="container navbar-container">
+          {/* Brand */}
+          <Link href="/" className="navbar-brand">
+            {(kabinet.logo_url || settings.logo_url) && (
+              <div className="navbar-logo-wrap">
+                <img
+                  src={kabinet.logo_url || settings.logo_url}
+                  alt={kabinet.nama}
+                  className="navbar-logo"
+                />
+              </div>
+            )}
+            <div className="navbar-brand-text">
+              <span
+                className="brand-title"
+                style={isPrimaryNav ? { color: "#FFFFFF" } : undefined}
+              >
+                BEM KM FTI
+              </span>
+              <span
+                className="brand-subtitle"
+                style={isPrimaryNav ? { color: "rgba(255,255,255,0.85)" } : undefined}
+              >
+                {shortCabinet}
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <div className="navbar-nav">
+            <Link
+              href="/"
+              className={`nav-link ${isActive("/") ? "active" : ""}`}
             >
-              BEM KM FTI
-            </span>
-            <span
-              className={cn(
-                "block text-[11px] font-semibold uppercase tracking-wider",
-                isPrimaryNav ? "text-white/85" : "text-[var(--color-primary-dark)]"
-              )}
+              Beranda
+            </Link>
+
+            {/* Dropdown Tentang */}
+            <div className="nav-dropdown">
+              <Link
+                href="/tentang"
+                className={`nav-link dropdown-toggle ${isActive("/tentang") ? "active" : ""}`}
+              >
+                <span>Tentang</span>
+                <ChevronDown size={14} />
+              </Link>
+              <div className="dropdown-menu dropdown-menu-narrow">
+                <Link href="/tentang" className="dropdown-item">
+                  <div className="dropdown-item-meta">
+                    <span
+                      className="dropdown-item-name"
+                      style={{ color: "var(--vk-navy)", fontWeight: 600 }}
+                    >
+                      Profil Kabinet
+                    </span>
+                  </div>
+                </Link>
+                <Link href="/tentang#ormawa-fti" className="dropdown-item">
+                  <div className="dropdown-item-meta">
+                    <span
+                      className="dropdown-item-name"
+                      style={{ color: "var(--vk-navy)", fontWeight: 600 }}
+                    >
+                      Himpunan &amp; UKM
+                    </span>
+                  </div>
+                </Link>
+              </div>
+            </div>
+
+            {/* Dropdown Dinas & Biro (2-column white panel) */}
+            <div className="nav-dropdown">
+              <Link
+                href="/dinas"
+                className={`nav-link dropdown-toggle ${isActive("/dinas") ? "active" : ""}`}
+              >
+                <span>Dinas &amp; Biro</span>
+                <ChevronDown size={14} />
+              </Link>
+              <div className="dropdown-menu">
+                {dinas.map((d) => (
+                  <Link
+                    key={d.id}
+                    href={`/dinas/${d.slug}`}
+                    className="dropdown-item"
+                  >
+                    {d.ikon_url && (
+                      <img src={d.ikon_url} alt={d.nama_singkat} loading="lazy" />
+                    )}
+                    <div className="dropdown-item-meta">
+                      <span className="dropdown-item-name">{d.nama_singkat}</span>
+                      <span className="dropdown-item-desc">
+                        {d.jenis} {d.nama_singkat}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <Link
+              href="/program-kerja"
+              className={`nav-link ${isActive("/program-kerja") ? "active" : ""}`}
             >
-              {kabinet.nama.replace(/^Kabinet\s+/i, "")}
-            </span>
+              Program Kerja
+            </Link>
+
+            {/* Dropdown Layanan Kami (between Program Kerja and Galeri) */}
+            <div className="nav-dropdown">
+              <Link
+                href="/layanan"
+                className={`nav-link dropdown-toggle ${isActive("/layanan") ? "active" : ""}`}
+              >
+                <span>Layanan Kami</span>
+                <ChevronDown size={14} />
+              </Link>
+              <div className="dropdown-menu dropdown-menu-narrow">
+                <Link href="/layanan/kalender" className="dropdown-item">
+                  <Calendar size={16} style={{ color: "var(--vk-soft-blue)" }} />
+                  <div className="dropdown-item-meta">
+                    <span
+                      className="dropdown-item-name"
+                      style={{ color: "var(--vk-navy)", fontWeight: 600 }}
+                    >
+                      Kalender FTI
+                    </span>
+                  </div>
+                </Link>
+                <Link href="/layanan/aspirasi" className="dropdown-item">
+                  <MessageSquarePlus size={16} style={{ color: "var(--vk-soft-blue)" }} />
+                  <div className="dropdown-item-meta">
+                    <span
+                      className="dropdown-item-name"
+                      style={{ color: "var(--vk-navy)", fontWeight: 600 }}
+                    >
+                      Sampaikan Aspirasi
+                    </span>
+                  </div>
+                </Link>
+              </div>
+            </div>
+
+            <Link
+              href="/galeri"
+              className={`nav-link ${isActive("/galeri") ? "active" : ""}`}
+            >
+              Galeri
+            </Link>
           </div>
+
+          {/* Right Action: Outlined Login Pengurus / User Menu (NO Aspirasi button here) */}
+          <div className="navbar-actions">
+            {user ? (
+              <div className="relative" ref={userMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setUserMenuOpen((prev) => !prev)}
+                  className="btn btn-outline btn-sm"
+                >
+                  <span style={{ maxWidth: "140px", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    {user.full_name}
+                  </span>
+                  <ChevronDown size={14} />
+                </button>
+                {userMenuOpen && (
+                  <div
+                    className="absolute right-0 top-full mt-2 w-48 z-50 p-1.5 shadow-lg"
+                    style={{
+                      background: "var(--vk-card)",
+                      border: "1px solid var(--vk-border)",
+                      borderRadius: "var(--radius-md)",
+                    }}
+                  >
+                    <Link
+                      href={getRoleRedirectPath(user.role)}
+                      className="dropdown-item"
+                    >
+                      <LayoutDashboard size={15} style={{ color: "var(--vk-soft-blue)" }} />
+                      <span className="dropdown-item-name">Dashboard</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="dropdown-item w-full text-left"
+                      style={{ color: "#B91C1C" }}
+                    >
+                      <LogOut size={15} />
+                      <span className="dropdown-item-name" style={{ color: "#B91C1C" }}>
+                        Keluar
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link href="/login" className="btn btn-outline btn-sm">
+                <Lock size={14} />
+                <span>Login Pengurus</span>
+              </Link>
+            )}
+
+            {/* Mobile Hamburger Button */}
+            <button
+              className="navbar-toggle"
+              id="mobile-menu-toggle"
+              aria-label="Buka Menu Navigasi"
+              type="button"
+              onClick={() => setDrawerOpen((prev) => !prev)}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer Navigation */}
+      <div
+        className={`mobile-drawer ${drawerOpen ? "open" : ""}`}
+        id="mobile-drawer"
+      >
+        <Link
+          href="/"
+          className={`mobile-nav-link ${isActive("/") ? "active" : ""}`}
+        >
+          Beranda
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1.5" aria-label="Navigasi Utama">
-          {topItems.map((item) => {
-            const children = getChildren(item.id);
-            const active = isItemActive(item.href);
-
-            if (children.length > 0) {
-              return (
-                <div
-                  key={item.id}
-                  ref={dropdownRef}
-                  className="relative"
-                  onMouseEnter={() => setLayananOpen(true)}
-                  onMouseLeave={() => setLayananOpen(false)}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setLayananOpen((prev) => !prev)}
-                    aria-expanded={layananOpen}
-                    aria-haspopup="menu"
-                    className={cn(
-                      "inline-flex items-center gap-1 rounded-[10px] px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 cursor-pointer",
-                      active
-                        ? isPrimaryNav
-                          ? "bg-white/15 text-white"
-                          : "bg-[var(--color-primary-light)] text-[var(--color-primary-dark)]"
-                        : isPrimaryNav
-                        ? "text-white/90 hover:bg-white/10 hover:text-white"
-                        : "text-[var(--color-body)] hover:bg-[var(--color-primary-light)]/60 hover:text-[var(--color-heading)]"
-                    )}
-                  >
-                    {item.label}
-                    <ChevronDown
-                      className={cn(
-                        "h-4 w-4 transition-transform duration-200",
-                        layananOpen && "rotate-180"
-                      )}
-                    />
-                  </button>
-
-                  {layananOpen && (
-                    <div
-                      role="menu"
-                      className="absolute left-0 top-full pt-1.5 w-60 z-50"
-                    >
-                      <div className="cms-card p-1.5 shadow-lg">
-                        {children.map((sub) => (
-                          <Link
-                            key={sub.id}
-                            href={sub.href}
-                            role="menuitem"
-                            className={cn(
-                              "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm transition-colors duration-200",
-                              pathname === sub.href
-                                ? "bg-[var(--color-primary-light)] text-[var(--color-primary-dark)] font-medium"
-                                : "text-[var(--color-heading)] hover:bg-[var(--color-page-bg)]"
-                            )}
-                          >
-                            {sub.href.includes("kalender") ? (
-                              <Calendar className="h-4 w-4 text-[var(--color-primary)]" />
-                            ) : (
-                              <MessageSquarePlus className="h-4 w-4 text-[var(--color-primary)]" />
-                            )}
-                            <span>{sub.label}</span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            }
-
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={cn(
-                  "rounded-[10px] px-3.5 py-2 text-[15px] font-medium transition-colors duration-200",
-                  active
-                    ? isPrimaryNav
-                      ? "bg-white/15 text-white"
-                      : "bg-[var(--color-primary-light)] text-[var(--color-primary-dark)]"
-                    : isPrimaryNav
-                    ? "text-white/90 hover:bg-white/10 hover:text-white"
-                    : "text-[var(--color-body)] hover:bg-[var(--color-primary-light)]/60 hover:text-[var(--color-heading)]"
-                )}
-              >
-                {item.label}
+        {/* Mobile Tentang Accordion */}
+        <div>
+          <button
+            type="button"
+            className={`mobile-nav-link w-full flex items-center justify-between ${
+              isActive("/tentang") ? "active" : ""
+            }`}
+            onClick={() => setMobileTentangOpen((prev) => !prev)}
+          >
+            <span>Tentang</span>
+            <ChevronDown
+              size={16}
+              style={{
+                transform: mobileTentangOpen ? "rotate(180deg)" : "none",
+                transition: "transform 200ms",
+              }}
+            />
+          </button>
+          {mobileTentangOpen && (
+            <div className="pl-4 space-y-1">
+              <Link href="/tentang" className="mobile-nav-link text-sm">
+                Profil Kabinet
               </Link>
-            );
-          })}
-        </nav>
+              <Link href="/tentang#ormawa-fti" className="mobile-nav-link text-sm">
+                Himpunan &amp; UKM
+              </Link>
+            </div>
+          )}
+        </div>
 
-        {/* Right Action: Login Pengurus / User Menu only */}
-        <div className="hidden lg:flex items-center gap-2.5">
+        {/* Mobile Dinas & Biro Accordion */}
+        <div>
+          <button
+            type="button"
+            className={`mobile-nav-link w-full flex items-center justify-between ${
+              isActive("/dinas") ? "active" : ""
+            }`}
+            onClick={() => setMobileDinasOpen((prev) => !prev)}
+          >
+            <span>Dinas &amp; Biro</span>
+            <ChevronDown
+              size={16}
+              style={{
+                transform: mobileDinasOpen ? "rotate(180deg)" : "none",
+                transition: "transform 200ms",
+              }}
+            />
+          </button>
+          {mobileDinasOpen && (
+            <div className="pl-4 space-y-1">
+              <Link href="/dinas" className="mobile-nav-link text-sm">
+                Semua Dinas &amp; Biro
+              </Link>
+              {dinas.map((d) => (
+                <Link
+                  key={d.id}
+                  href={`/dinas/${d.slug}`}
+                  className="mobile-nav-link text-sm"
+                >
+                  {d.jenis} {d.nama_singkat}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <Link
+          href="/program-kerja"
+          className={`mobile-nav-link ${isActive("/program-kerja") ? "active" : ""}`}
+        >
+          Program Kerja
+        </Link>
+
+        {/* Mobile Layanan Kami Accordion */}
+        <div>
+          <button
+            type="button"
+            className={`mobile-nav-link w-full flex items-center justify-between ${
+              isActive("/layanan") ? "active" : ""
+            }`}
+            onClick={() => setMobileLayananOpen((prev) => !prev)}
+          >
+            <span>Layanan Kami</span>
+            <ChevronDown
+              size={16}
+              style={{
+                transform: mobileLayananOpen ? "rotate(180deg)" : "none",
+                transition: "transform 200ms",
+              }}
+            />
+          </button>
+          {mobileLayananOpen && (
+            <div className="pl-4 space-y-1">
+              <Link href="/layanan/kalender" className="mobile-nav-link text-sm">
+                Kalender FTI
+              </Link>
+              <Link href="/layanan/aspirasi" className="mobile-nav-link text-sm">
+                Sampaikan Aspirasi
+              </Link>
+            </div>
+          )}
+        </div>
+
+        <Link
+          href="/galeri"
+          className={`mobile-nav-link ${isActive("/galeri") ? "active" : ""}`}
+        >
+          Galeri
+        </Link>
+
+        <div className="pt-4 border-t border-[var(--vk-border)] mt-3 space-y-2">
           {user ? (
-            <div className="relative" ref={userMenuRef}>
+            <>
+              <Link
+                href={getRoleRedirectPath(user.role)}
+                className="btn btn-outline w-full justify-center"
+              >
+                <LayoutDashboard size={16} />
+                <span>Dashboard</span>
+              </Link>
               <button
                 type="button"
-                onClick={() => setUserMenuOpen((prev) => !prev)}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-[10px] border px-3.5 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer",
-                  isPrimaryNav
-                    ? "border-white/40 text-white hover:bg-white/10"
-                    : "border-[var(--color-card-border)] text-[var(--color-heading)] hover:bg-[var(--color-primary-light)]/50"
-                )}
+                onClick={handleLogout}
+                className="btn btn-secondary w-full justify-center"
+                style={{ color: "#B91C1C" }}
               >
-                <span className="max-w-[140px] truncate">{user.full_name}</span>
-                <ChevronDown className="h-3.5 w-3.5" />
+                <LogOut size={16} />
+                <span>Keluar</span>
               </button>
-              {userMenuOpen && (
-                <div className="absolute right-0 top-full mt-1.5 w-48 z-50 cms-card p-1.5 shadow-lg">
-                  <Link
-                    href={getRoleRedirectPath(user.role)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--color-heading)] hover:bg-[var(--color-page-bg)]"
-                  >
-                    <LayoutDashboard className="h-4 w-4 text-[var(--color-primary)]" />
-                    Dashboard
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 cursor-pointer"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    Keluar
-                  </button>
-                </div>
-              )}
-            </div>
+            </>
           ) : (
-            <Link
-              href="/login"
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-[10px] border px-4 py-2 text-sm font-medium transition-colors duration-200",
-                isPrimaryNav
-                  ? "border-white/40 text-white hover:bg-white/10"
-                  : "border-[var(--color-card-border)] text-[var(--color-heading)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary-dark)] hover:bg-[var(--color-primary-light)]/40"
-              )}
-            >
-              <Lock className="h-3.5 w-3.5" />
-              Login Pengurus
+            <Link href="/login" className="btn btn-outline w-full justify-center">
+              <Lock size={16} />
+              <span>Login Pengurus</span>
             </Link>
           )}
         </div>
-
-        {/* Mobile Hamburger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
-          className={cn(
-            "lg:hidden rounded-lg p-2 transition-colors duration-200 cursor-pointer",
-            isPrimaryNav
-              ? "text-white hover:bg-white/10"
-              : "text-[var(--color-heading)] hover:bg-[var(--color-primary-light)]/50"
-          )}
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
       </div>
-
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--color-card-border)] bg-[var(--color-card-bg)] text-[var(--color-heading)] px-4 py-4 space-y-1.5">
-          {topItems.map((item) => {
-            const children = getChildren(item.id);
-            const active = isItemActive(item.href);
-
-            if (children.length > 0) {
-              return (
-                <div key={item.id} className="space-y-1">
-                  <button
-                    type="button"
-                    onClick={() => setMobileLayananOpen((prev) => !prev)}
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium cursor-pointer",
-                      active
-                        ? "bg-[var(--color-primary-light)] text-[var(--color-primary-dark)]"
-                        : "text-[var(--color-heading)] hover:bg-[var(--color-page-bg)]"
-                    )}
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={cn(
-                        "h-4 w-4 transition-transform duration-200",
-                        mobileLayananOpen && "rotate-180"
-                      )}
-                    />
-                  </button>
-                  {mobileLayananOpen && (
-                    <div className="pl-4 space-y-1 border-l-2 border-[var(--color-primary-light)] ml-3">
-                      {children.map((sub) => (
-                        <Link
-                          key={sub.id}
-                          href={sub.href}
-                          className="block rounded-lg px-3 py-2 text-sm text-[var(--color-body)] hover:bg-[var(--color-page-bg)] hover:text-[var(--color-heading)]"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            }
-
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={cn(
-                  "block rounded-lg px-3 py-2.5 text-sm font-medium",
-                  active
-                    ? "bg-[var(--color-primary-light)] text-[var(--color-primary-dark)]"
-                    : "text-[var(--color-heading)] hover:bg-[var(--color-page-bg)]"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-
-          <div className="pt-3 border-t border-[var(--color-card-border)] flex flex-col gap-2">
-            {user ? (
-              <>
-                <Link
-                  href={getRoleRedirectPath(user.role)}
-                  className="cms-btn-outline w-full py-2.5 text-center text-sm font-medium inline-flex items-center justify-center gap-2"
-                >
-                  <LayoutDashboard className="h-4 w-4" />
-                  Dashboard
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="w-full rounded-[10px] border border-red-200 py-2.5 text-center text-sm font-medium text-red-700 hover:bg-red-50 cursor-pointer"
-                >
-                  Keluar
-                </button>
-              </>
-            ) : (
-              <Link
-                href="/login"
-                className="cms-btn-outline w-full py-2.5 text-center text-sm font-medium inline-flex items-center justify-center gap-2"
-              >
-                <Lock className="h-4 w-4" />
-                Login Pengurus
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
-    </header>
+    </>
   );
 }

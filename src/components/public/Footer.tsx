@@ -15,22 +15,22 @@ export function Footer({ settings, kabinet }: FooterProps) {
           className="footer-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
             gap: "3rem",
           }}
         >
           {/* Col 1: Brand & Philosophy */}
           <div className="footer-brand">
             <div className="footer-logo-group">
-              {settings.logo_url && (
+              {(kabinet.logo_url || settings.logo_url) && (
                 <img
-                  src={settings.logo_url}
-                  alt={settings.nama_organisasi}
+                  src={kabinet.logo_url || settings.logo_url}
+                  alt={kabinet.nama}
                   className="footer-logo"
                 />
               )}
               <div>
-                <div className="footer-brand-name">{settings.nama_organisasi}</div>
+                <div className="footer-brand-name">BEM KM FTI</div>
                 <div className="footer-brand-sub">{kabinet.nama}</div>
               </div>
             </div>
@@ -67,59 +67,40 @@ export function Footer({ settings, kabinet }: FooterProps) {
                 <span>{settings.email}</span>
               </div>
             )}
-            <div style={{ marginTop: "1.25rem", display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+            <div
+              style={{
+                marginTop: "1.25rem",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "0.75rem",
+                alignItems: "center",
+              }}
+            >
               <span
                 className="badge badge-status-ongoing"
                 style={{ fontSize: "0.8rem", padding: "0.35rem 0.85rem" }}
               >
                 Periode Kepengurusan {kabinet.periode}
               </span>
+              <Link
+                href="/login"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.35rem",
+                  fontSize: "0.8125rem",
+                  fontWeight: 600,
+                  color: "var(--vk-primary-dark)",
+                }}
+              >
+                <Lock size={13} />
+                Login Pengurus
+              </Link>
             </div>
-          </div>
-
-          {/* Col 3: Layanan & Portal Pengurus */}
-          <div>
-            <h4 className="footer-heading">Layanan &amp; Akses</h4>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.65rem", fontSize: "0.9rem" }}>
-              <li>
-                <Link href="/layanan/kalender" style={{ color: "var(--vk-body-text)" }}>
-                  Kalender FTI
-                </Link>
-              </li>
-              <li>
-                <Link href="/layanan/aspirasi" style={{ color: "var(--vk-body-text)" }}>
-                  Sampaikan Aspirasi
-                </Link>
-              </li>
-              <li>
-                <Link href="/layanan/aspirasi/lacak" style={{ color: "var(--vk-body-text)" }}>
-                  Lacak Aspirasi
-                </Link>
-              </li>
-              <li>
-                <Link href="/kabinet" style={{ color: "var(--vk-body-text)" }}>
-                  Arsip Kabinet
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/login"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.4rem",
-                    fontWeight: 600,
-                    color: "var(--vk-primary-dark)",
-                  }}
-                >
-                  <Lock size={14} />
-                  Login Pengurus
-                </Link>
-              </li>
-            </ul>
           </div>
         </div>
 
+        {/* Bottom Bar */}
         <div
           className="footer-bottom"
           style={{ justifyContent: "center", textAlign: "center" }}
