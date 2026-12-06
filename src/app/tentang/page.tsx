@@ -3,8 +3,7 @@ import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { getActiveKabinetBundle } from "@/lib/queries/public";
 import { PublicShell } from "@/components/public/PublicShell";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { OrmawaSection } from "@/components/public/OrmawaSection";
 
 export const metadata: Metadata = {
   title: "Tentang Kabinet",
@@ -12,157 +11,194 @@ export const metadata: Metadata = {
 
 export default async function TentangPage() {
   const bundle = await getActiveKabinetBundle();
-  const { kabinet, theme, staff } = bundle;
+  const { kabinet, staff } = bundle;
   const kabinetInti = staff.filter((s) => s.is_kabinet_inti);
 
   return (
     <PublicShell bundleOverride={bundle}>
-      <section className="py-14 lg:py-20 bg-[var(--color-alt-bg)] border-b border-[var(--color-card-border)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <Badge variant="accent">Profil Kabinet • {kabinet.periode}</Badge>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[var(--color-heading)]">
-              {kabinet.nama}
-            </h1>
-            <p className="text-base text-[var(--color-body)] leading-relaxed">
-              {kabinet.deskripsi}
-            </p>
+      <section
+        className="section section-dark-alt"
+        style={{ background: "var(--vk-surface-alt)", padding: "4rem 0" }}
+      >
+        <div className="container">
+          <div className="section-header" style={{ marginBottom: 0 }}>
+            <div className="section-tag">Profil Kabinet &bull; {kabinet.periode}</div>
+            <h1 className="section-title">{kabinet.nama}</h1>
+            <p className="section-subtitle">{kabinet.deskripsi}</p>
+            <div className="section-divider" />
+          </div>
+        </div>
+      </section>
+
+      {/* Filosofi Vismayakriya (2-Column Screenshot Layout) */}
+      <section className="section section-dark" style={{ padding: "4.5rem 0" }}>
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {kabinet.logo_url && (
+              <div className="lg:col-span-5 flex flex-col items-center">
+                <div
+                  style={{
+                    background: "var(--vk-card)",
+                    border: "1px solid var(--vk-border)",
+                    borderRadius: "16px",
+                    padding: "3rem",
+                    boxShadow: "0 4px 16px rgba(31, 51, 71, 0.05)",
+                  }}
+                >
+                  <Image
+                    src={kabinet.logo_url}
+                    alt={`Logo Resmi ${kabinet.nama}`}
+                    width={190}
+                    height={190}
+                    className="object-contain"
+                  />
+                </div>
+                <p className="mt-3 text-sm font-semibold text-[var(--vk-navy)]">
+                  Logo Resmi {kabinet.nama}
+                </p>
+              </div>
+            )}
+
+            <div className="lg:col-span-7 space-y-5">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--vk-navy)]">
+                Filosofi {kabinet.nama.replace(/^Kabinet\s+/i, "")}
+              </h2>
+              <p className="text-base text-[var(--vk-body-text)] leading-relaxed">
+                {kabinet.filosofi_nama}
+              </p>
+
+              <div className="space-y-3">
+                {kabinet.filosofi_detail.map((item, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      background: "var(--vk-card)",
+                      border: "1px solid var(--vk-border)",
+                      borderRadius: "12px",
+                      padding: "1.25rem",
+                    }}
+                  >
+                    <h3 className="font-bold text-base text-[var(--vk-navy)] mb-1">
+                      {item.element}
+                    </h3>
+                    <p className="text-sm text-[var(--vk-body-text)] leading-relaxed">
+                      {item.meaning}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Visi & Misi */}
-      <section className="py-14 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-5">
-            <Card cardStyle={theme.card_style} className="h-full">
-              <Badge>Visi</Badge>
-              <h2 className="mt-3 text-xl font-bold text-[var(--color-heading)]">
-                Visi Kabinet
-              </h2>
-              <p className="mt-3 text-base text-[var(--color-body)] leading-relaxed">
-                &ldquo;{kabinet.visi}&rdquo;
-              </p>
-            </Card>
+      <section
+        className="section section-dark-alt"
+        style={{ background: "var(--vk-surface-alt)", padding: "4.5rem 0" }}
+      >
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div
+            className="lg:col-span-5"
+            style={{
+              background: "var(--vk-card)",
+              border: "1px solid var(--vk-border)",
+              borderRadius: "12px",
+              padding: "2rem",
+            }}
+          >
+            <span className="badge badge-status-ongoing">Visi Kabinet</span>
+            <h2 className="mt-3 text-xl font-bold text-[var(--vk-navy)]">
+              Arah Gerak
+            </h2>
+            <p className="mt-3 text-base text-[var(--vk-body-text)] leading-relaxed">
+              &ldquo;{kabinet.visi}&rdquo;
+            </p>
           </div>
           <div className="lg:col-span-7 space-y-4">
-            <h2 className="text-xl font-bold text-[var(--color-heading)]">
+            <h2 className="text-xl font-bold text-[var(--vk-navy)]">
               Misi Kabinet
             </h2>
             {kabinet.misi.map((m, i) => (
-              <Card key={i} cardStyle={theme.card_style} className="flex gap-3.5 items-start">
-                <CheckCircle2 className="h-5 w-5 text-[var(--color-primary)] shrink-0 mt-0.5" />
+              <div
+                key={i}
+                style={{
+                  background: "var(--vk-card)",
+                  border: "1px solid var(--vk-border)",
+                  borderRadius: "12px",
+                  padding: "1.25rem",
+                  display: "flex",
+                  gap: "0.85rem",
+                  alignItems: "flex-start",
+                }}
+              >
+                <CheckCircle2 className="h-5 w-5 text-[var(--vk-soft-blue)] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-semibold text-[var(--color-heading)]">{m.title}</h3>
-                  <p className="mt-1 text-sm text-[var(--color-body)]">{m.desc}</p>
+                  <h3 className="font-semibold text-[var(--vk-navy)]">{m.title}</h3>
+                  <p className="mt-1 text-sm text-[var(--vk-body-text)]">{m.desc}</p>
                 </div>
-              </Card>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Filosofi Nama & Lambang */}
-      <section className="py-14 lg:py-16 bg-[var(--color-alt-bg)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <Badge variant="accent">Filosofi &amp; Makna</Badge>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-heading)]">
-                Filosofi {kabinet.nama}
-              </h2>
-              <p className="text-base text-[var(--color-body)] leading-relaxed">
-                {kabinet.filosofi_nama}
-              </p>
+      {/* Pimpinan Inti */}
+      {kabinetInti.length > 0 && (
+        <section className="section section-dark" style={{ padding: "4.5rem 0" }}>
+          <div className="container space-y-8">
+            <div className="section-header" style={{ marginBottom: "2rem" }}>
+              <div className="section-tag">Pimpinan Harian</div>
+              <h2 className="section-title">Kabinet Inti</h2>
+              <div className="section-divider" />
             </div>
-            {kabinet.logo_url && (
-              <div className="lg:col-span-4 flex justify-center">
-                <Card cardStyle={theme.card_style} className="p-8 flex items-center justify-center">
-                  <Image
-                    src={kabinet.logo_url}
-                    alt={`Logo ${kabinet.nama}`}
-                    width={160}
-                    height={160}
-                    className="h-36 w-36 object-contain"
-                  />
-                </Card>
-              </div>
-            )}
-          </div>
 
-          {kabinet.filosofi_detail.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {kabinet.filosofi_detail.map((item, i) => (
-                <Card key={i} cardStyle={theme.card_style}>
-                  <h3 className="font-semibold text-[var(--color-heading)]">
-                    {item.element}
+              {kabinetInti.map((person) => (
+                <div
+                  key={person.id}
+                  style={{
+                    background: "var(--vk-card)",
+                    border: "1px solid var(--vk-border)",
+                    borderRadius: "12px",
+                    padding: "1.5rem",
+                    textAlign: "center",
+                  }}
+                >
+                  <div
+                    className="relative mx-auto h-24 w-24 overflow-hidden rounded-full mb-3"
+                    style={{
+                      border: "2px solid var(--vk-soft-blue)",
+                      background: "var(--vk-surface)",
+                    }}
+                  >
+                    {person.foto_url && (
+                      <Image
+                        src={person.foto_url}
+                        alt={person.nama}
+                        fill
+                        className="object-cover object-top"
+                      />
+                    )}
+                  </div>
+                  <h3 className="font-bold text-sm text-[var(--vk-navy)]">
+                    {person.nama}
                   </h3>
-                  <p className="mt-2 text-sm text-[var(--color-body)] leading-relaxed">
-                    {item.meaning}
+                  <p className="text-xs font-medium text-[var(--vk-primary-dark)] mt-1">
+                    {person.jabatan}
                   </p>
-                </Card>
+                  <p className="text-xs text-[var(--vk-body-text)] mt-0.5">
+                    {person.jurusan}
+                  </p>
+                </div>
               ))}
             </div>
-          )}
-        </div>
-      </section>
-
-      {/* Struktur Organisasi / Kabinet Inti */}
-      <section className="py-14 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div>
-            <h2 className="text-2xl font-bold text-[var(--color-heading)]">
-              Pimpinan Inti Kabinet
-            </h2>
-            <p className="text-sm text-[var(--color-body)]">
-              Gubernur, Wakil Gubernur, Sekretaris Daerah, dan Bendahara Daerah
-            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {kabinetInti.map((person) => (
-              <Card key={person.id} cardStyle={theme.card_style} className="p-4 text-center">
-                <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-xl bg-[var(--color-alt-bg)] mb-3">
-                  {person.foto_url && (
-                    <Image
-                      src={person.foto_url}
-                      alt={person.nama}
-                      fill
-                      className="object-cover object-top"
-                    />
-                  )}
-                </div>
-                <h3 className="font-semibold text-[var(--color-heading)]">
-                  {person.nama}
-                </h3>
-                <p className="text-xs font-medium text-[var(--color-primary-dark)] mt-0.5">
-                  {person.jabatan}
-                </p>
-                <p className="text-xs text-[var(--color-body)] mt-0.5">
-                  {person.jurusan} {person.angkatan ? `• ${person.angkatan}` : ""}
-                </p>
-              </Card>
-            ))}
-          </div>
+        </section>
+      )}
 
-          {kabinet.struktur_image_url && (
-            <div className="pt-6">
-              <h3 className="text-xl font-bold text-[var(--color-heading)] mb-4">
-                Bagan Struktur Organisasi
-              </h3>
-              <Card cardStyle={theme.card_style} className="p-4">
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
-                  <Image
-                    src={kabinet.struktur_image_url}
-                    alt={`Struktur Organisasi ${kabinet.nama}`}
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-              </Card>
-            </div>
-          )}
-        </div>
-      </section>
+      {/* Himpunan & UKM */}
+      <OrmawaSection />
     </PublicShell>
   );
 }
