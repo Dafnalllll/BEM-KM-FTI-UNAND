@@ -4,6 +4,8 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { AspirasiManager } from "@/components/admin/AspirasiManager";
 import type { PublicDinas } from "@/lib/seed/vismayakriya-fallback";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminAspirasiPage() {
   const ctx = await requireAdminContext("/admin/aspirasi");
   const supabase = await createSupabaseServerClient();

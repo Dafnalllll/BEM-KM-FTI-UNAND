@@ -3,6 +3,8 @@ import { getActiveKabinetBundle, getPublicCalendarEvents } from "@/lib/queries/p
 import { PublicShell } from "@/components/public/PublicShell";
 import { PublicCalendarView } from "@/components/public/PublicCalendarView";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Kalender FTI",
 };

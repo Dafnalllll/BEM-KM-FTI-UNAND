@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, ExternalLink, Save } from "lucide-react";
 import type { PublicDinas } from "@/lib/seed/vismayakriya-fallback";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -35,25 +34,38 @@ export function AspirasiManager({
   isReadOnly: boolean;
 }) {
   const router = useRouter();
+  const [items, setItems] = useState<AspirasiRow[]>(initialItems);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [selected, setSelected] = useState<AspirasiRow | null>(null);
   const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  useEffect(() => {
+    setItems(initialItems);
+  }, [initialItems]);
 
   const counts = useMemo(() => {
-    const map = { total: initialItems.length, Baru: 0, Diproses: 0, Ditindaklanjuti: 0, Selesai: 0 };
-    for (const item of initialItems) {
+    const map = {
+      total: items.length,
+      Baru: 0,
+      Diproses: 0,
+      Ditindaklanjuti: 0,
+      Selesai: 0,
+      Ditolak: 0,
+    };
+    for (const item of items) {
       if (item.status === "Baru") map.Baru++;
       else if (item.status === "Diproses") map.Diproses++;
       else if (item.status === "Ditindaklanjuti") map.Ditindaklanjuti++;
       else if (item.status === "Selesai") map.Selesai++;
+      else if (item.status === "Ditolak") map.Ditolak++;
     }
     return map;
-  }, [initialItems]);
+  }, [items]);
 
   const filtered = useMemo(() => {
-    return initialItems.filter((item) => {
+    return items.filter((item) => {
       const okQ =
         !query ||
         item.tracking_code.toLowerCase().includes(query.toLowerCase()) ||
@@ -61,7 +73,7 @@ export function AspirasiManager({
       const okS = statusFilter === "ALL" || item.status === statusFilter;
       return okQ && okS;
     });
-  }, [initialItems, query, statusFilter]);
+  }, [items, query, statusFilter]);
 
   const handleOpenAttachment = async (path: string) => {
     const res = await fetch(
@@ -79,24 +91,40 @@ export function AspirasiManager({
     setSaving(true);
     setMsg(null);
     try {
-      const supabase = createSupabaseBrowserClient();
-      const { error } = await supabase
-        .from("aspirations")
-        .update({
+      const res = await fetch("/api/admin/aspirations", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: selected.id,
           status: selected.status,
           assigned_dinas_id: selected.assigned_dinas_id || null,
           internal_notes: selected.internal_notes || "",
           public_reply: selected.public_reply || "",
-        })
-        .eq("id", selected.id);
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
 
-      if (error) {
-        setMsg(`Gagal memperbarui: ${error.message}`);
+      if (!res.ok || !data.aspiration) {
+        setMsg({
+          type: "error",
+          text: data.error || "Gagal memperbarui tindak lanjut aspirasi.",
+        });
         return;
       }
 
-      setMsg(`Aspirasi ${selected.tracking_code} berhasil diperbarui.`);
+      const updated = data.aspiration as AspirasiRow;
+      setItems((prev) => prev.map((it) => (it.id === updated.id ? updated : it)));
+      setSelected(updated);
+      setMsg({
+        type: "success",
+        text: `Aspirasi ${updated.tracking_code} berhasil diperbarui ke status "${updated.status}".`,
+      });
       router.refresh();
+    } catch {
+      setMsg({
+        type: "error",
+        text: "Terjadi kesalahan jaringan saat menyimpan tindak lanjut.",
+      });
     } finally {
       setSaving(false);
     }
@@ -114,13 +142,14 @@ export function AspirasiManager({
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
           ["Total", counts.total],
           ["Baru", counts.Baru],
           ["Diproses", counts.Diproses],
           ["Ditindaklanjuti", counts.Ditindaklanjuti],
           ["Selesai", counts.Selesai],
+          ["Ditolak", counts.Ditolak],
         ].map(([label, val]) => (
           <Card key={String(label)} className="p-4 text-center">
             <p className="text-2xl font-bold text-[var(--color-primary-dark)]">
@@ -132,8 +161,14 @@ export function AspirasiManager({
       </div>
 
       {msg && (
-        <div className="rounded-lg border border-[var(--color-card-border)] bg-[var(--color-primary-light)] px-4 py-3 text-sm text-[var(--color-primary-dark)]">
-          {msg}
+        <div
+          className={`rounded-lg border px-4 py-3 text-sm ${
+            msg.type === "error"
+              ? "border-red-300 bg-red-50 text-red-800"
+              : "border-[var(--color-card-border)] bg-[var(--color-primary-light)] text-[var(--color-primary-dark)]"
+          }`}
+        >
+          {msg.text}
         </div>
       )}
 

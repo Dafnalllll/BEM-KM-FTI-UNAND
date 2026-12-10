@@ -4,6 +4,8 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { KalenderManager } from "@/components/admin/KalenderManager";
 import type { PublicDinas } from "@/lib/seed/vismayakriya-fallback";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminKalenderPage() {
   const ctx = await requireAdminContext("/admin/kalender");
   const supabase = await createSupabaseServerClient();

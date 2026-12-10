@@ -230,31 +230,23 @@ CREATE POLICY "events_read" ON events
 
 CREATE POLICY "events_insert" ON events
   FOR INSERT WITH CHECK (
-    public.is_kabinet_writable(kabinet_id) AND (
-      public.get_my_role() = 'SUPER_ADMIN'
-      OR (public.get_my_role() = 'INTERNAL' AND dinas_id = public.get_my_dinas_id())
-    )
+    public.is_kabinet_writable(kabinet_id)
+    AND public.get_my_role() IN ('SUPER_ADMIN', 'INTERNAL')
   );
 
 CREATE POLICY "events_update" ON events
   FOR UPDATE USING (
-    public.is_kabinet_writable(kabinet_id) AND (
-      public.get_my_role() = 'SUPER_ADMIN'
-      OR (public.get_my_role() = 'INTERNAL' AND dinas_id = public.get_my_dinas_id())
-    )
+    public.is_kabinet_writable(kabinet_id)
+    AND public.get_my_role() IN ('SUPER_ADMIN', 'INTERNAL')
   ) WITH CHECK (
-    public.is_kabinet_writable(kabinet_id) AND (
-      public.get_my_role() = 'SUPER_ADMIN'
-      OR (public.get_my_role() = 'INTERNAL' AND dinas_id = public.get_my_dinas_id())
-    )
+    public.is_kabinet_writable(kabinet_id)
+    AND public.get_my_role() IN ('SUPER_ADMIN', 'INTERNAL')
   );
 
 CREATE POLICY "events_delete" ON events
   FOR DELETE USING (
-    public.is_kabinet_writable(kabinet_id) AND (
-      public.get_my_role() = 'SUPER_ADMIN'
-      OR (public.get_my_role() = 'INTERNAL' AND dinas_id = public.get_my_dinas_id())
-    )
+    public.is_kabinet_writable(kabinet_id)
+    AND public.get_my_role() IN ('SUPER_ADMIN', 'INTERNAL')
   );
 
 -- 5. ASPIRATIONS (NO anon SELECT/INSERT, hanya melalui API route service_role)

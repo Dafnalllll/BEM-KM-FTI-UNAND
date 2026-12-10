@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Pencil, Trash2, AlertTriangle, Lock, Globe } from "lucide-react";
 import type { PublicDinas } from "@/lib/seed/vismayakriya-fallback";
 import type { UserProfile } from "@/lib/auth/roles";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { findScheduleConflicts, type EventCategory } from "@/lib/calendar/utils";
 import { Card } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
@@ -50,25 +49,32 @@ export function KalenderManager({
   isReadOnly: boolean;
 }) {
   const router = useRouter();
+  const [events, setEvents] = useState<EventRow[]>(initialEvents);
   const [editing, setEditing] = useState<Partial<EventRow> | null>(null);
   const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  useEffect(() => {
+    setEvents(initialEvents);
+  }, [initialEvents]);
 
   const isSuperAdmin = profile.role === "SUPER_ADMIN";
-  const dinasMap = new Map(dinasList.map((d) => [d.id, d.nama_singkat]));
+  const dinasMap = useMemo(
+    () => new Map(dinasList.map((d) => [d.id, `${d.jenis} ${d.nama_singkat}`])),
+    [dinasList]
+  );
 
   const conflicts = useMemo(() => {
     if (!editing?.mulai || !editing?.selesai) return [];
     return findScheduleConflicts(
       { id: editing.id, mulai: editing.mulai, selesai: editing.selesai },
-      initialEvents
+      events
     );
-  }, [editing, initialEvents]);
+  }, [editing, events]);
 
-  const canModifyEvent = (ev: EventRow) => {
+  const canModifyEvent = () => {
     if (isReadOnly) return false;
-    if (isSuperAdmin) return true;
-    return profile.dinas_id !== null && ev.dinas_id === profile.dinas_id;
+    return isSuperAdmin || profile.role === "INTERNAL";
   };
 
   const openNew = () => {
@@ -79,10 +85,10 @@ export function KalenderManager({
       selesai: "",
       lokasi: "",
       kategori: "Kegiatan BEM",
-      dinas_id: isSuperAdmin ? dinasList[0]?.id ?? null : profile.dinas_id,
+      dinas_id: profile.dinas_id ?? null,
       link: "",
-      visibility: "Internal",
-      status: "Draft",
+      visibility: "Publik",
+      status: "Published",
     });
   };
 
@@ -92,35 +98,57 @@ export function KalenderManager({
     setSaving(true);
     setMsg(null);
     try {
-      const supabase = createSupabaseBrowserClient();
-      const payload = {
-        kabinet_id: kabinetId,
-        judul: (editing.judul || "").trim(),
-        deskripsi: (editing.deskripsi || "").trim(),
-        mulai: new Date(editing.mulai!).toISOString(),
-        selesai: new Date(editing.selesai!).toISOString(),
-        lokasi: (editing.lokasi || "").trim(),
-        kategori: editing.kategori || "Kegiatan BEM",
-        dinas_id: isSuperAdmin ? editing.dinas_id || null : profile.dinas_id,
-        link: (editing.link || "").trim(),
-        visibility: editing.visibility || "Internal",
-        status: editing.status || "Draft",
-        created_by: profile.id,
-      };
+      const isUpdate = Boolean(editing.id);
+      const res = await fetch("/api/admin/events", {
+        method: isUpdate ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...(isUpdate ? { id: editing.id } : { kabinet_id: kabinetId }),
+          judul: (editing.judul || "").trim(),
+          deskripsi: (editing.deskripsi || "").trim(),
+          mulai: editing.mulai || "",
+          selesai: editing.selesai || "",
+          lokasi: (editing.lokasi || "").trim(),
+          kategori: editing.kategori || "Kegiatan BEM",
+          dinas_id: editing.dinas_id || null,
+          link: (editing.link || "").trim(),
+          visibility: editing.visibility || "Publik",
+          status: editing.status || "Published",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
 
-      const { error } = editing.id
-        ? await supabase.from("events").update(payload).eq("id", editing.id)
-        : await supabase.from("events").insert(payload);
-
-      if (error) {
-        setMsg(`Gagal menyimpan kegiatan: ${error.message}`);
+      if (!res.ok || !data.event) {
+        setMsg({
+          type: "error",
+          text: data.error || "Gagal menyimpan kegiatan kalender.",
+        });
         return;
       }
 
-      await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
+      const saved = data.event as EventRow;
+      setEvents((prev) => {
+        const next = isUpdate
+          ? prev.map((ev) => (ev.id === saved.id ? saved : ev))
+          : [...prev, saved];
+        return [...next].sort(
+          (a, b) => new Date(a.mulai).getTime() - new Date(b.mulai).getTime()
+        );
+      });
       setEditing(null);
-      setMsg("Kegiatan kalender berhasil disimpan.");
+      setMsg({
+        type: "success",
+        text:
+          saved.visibility === "Publik" && saved.status === "Published"
+            ? `Kegiatan "${saved.judul}" berhasil disimpan dan langsung tayang di /layanan/kalender.`
+            : `Kegiatan "${saved.judul}" berhasil disimpan sebagai ${saved.visibility} (${saved.status}).`,
+      });
       router.refresh();
+    } catch {
+      setMsg({
+        type: "error",
+        text: "Terjadi kesalahan jaringan saat menyimpan kegiatan.",
+      });
     } finally {
       setSaving(false);
     }
@@ -128,10 +156,28 @@ export function KalenderManager({
 
   const handleDelete = async (id: string, judul: string) => {
     if (!confirm(`Hapus kegiatan "${judul}"?`)) return;
-    const supabase = createSupabaseBrowserClient();
-    await supabase.from("events").delete().eq("id", id);
-    await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
-    router.refresh();
+    setMsg(null);
+    try {
+      const res = await fetch(`/api/admin/events?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setMsg({
+          type: "error",
+          text: data.error || `Gagal menghapus kegiatan "${judul}".`,
+        });
+        return;
+      }
+      setEvents((prev) => prev.filter((ev) => ev.id !== id));
+      setMsg({ type: "success", text: `Kegiatan "${judul}" berhasil dihapus.` });
+      router.refresh();
+    } catch {
+      setMsg({
+        type: "error",
+        text: "Terjadi kesalahan jaringan saat menghapus kegiatan.",
+      });
+    }
   };
 
   return (
@@ -144,7 +190,7 @@ export function KalenderManager({
           <p className="text-sm text-[var(--color-body)]">
             {isSuperAdmin
               ? "Kelola seluruh kegiatan publik & internal fakultas."
-              : "Anda dapat melihat semua jadwal internal/publik dan mengelola jadwal dinas Anda."}
+              : "Kelola jadwal publik & internal kegiatan FTI serta tentukan dinas/biro penyelenggaranya."}
           </p>
         </div>
         {!isReadOnly && (
@@ -156,8 +202,14 @@ export function KalenderManager({
       </div>
 
       {msg && (
-        <div className="rounded-lg border border-[var(--color-card-border)] bg-[var(--color-primary-light)] px-4 py-3 text-sm text-[var(--color-primary-dark)]">
-          {msg}
+        <div
+          className={`rounded-lg border px-4 py-3 text-sm ${
+            msg.type === "error"
+              ? "border-red-300 bg-red-50 text-red-800"
+              : "border-[var(--color-card-border)] bg-[var(--color-primary-light)] text-[var(--color-primary-dark)]"
+          }`}
+        >
+          {msg.text}
         </div>
       )}
 
@@ -248,28 +300,26 @@ export function KalenderManager({
                   }
                 />
               </div>
-              {isSuperAdmin && (
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Dinas Penyelenggara</label>
-                  <Select
-                    value={editing.dinas_id || ""}
-                    onChange={(e) =>
-                      setEditing({ ...editing, dinas_id: e.target.value || null })
-                    }
-                  >
-                    <option value="">Umum / Fakultas</option>
-                    {dinasList.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {d.jenis} {d.nama_singkat}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-              )}
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">Dinas / Biro Penyelenggara</label>
+                <Select
+                  value={editing.dinas_id || ""}
+                  onChange={(e) =>
+                    setEditing({ ...editing, dinas_id: e.target.value || null })
+                  }
+                >
+                  <option value="">Umum / Fakultas</option>
+                  {dinasList.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.jenis} {d.nama_singkat}
+                    </option>
+                  ))}
+                </Select>
+              </div>
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">Visibilitas</label>
                 <Select
-                  value={editing.visibility || "Internal"}
+                  value={editing.visibility || "Publik"}
                   onChange={(e) =>
                     setEditing({
                       ...editing,
@@ -277,14 +327,14 @@ export function KalenderManager({
                     })
                   }
                 >
-                  <option value="Internal">Internal (Hanya Pengurus)</option>
                   <option value="Publik">Publik (Tampil di Kalender FTI)</option>
+                  <option value="Internal">Internal (Hanya Pengurus)</option>
                 </Select>
               </div>
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">Status</label>
                 <Select
-                  value={editing.status || "Draft"}
+                  value={editing.status || "Published"}
                   onChange={(e) =>
                     setEditing({
                       ...editing,
@@ -292,11 +342,16 @@ export function KalenderManager({
                     })
                   }
                 >
-                  <option value="Draft">Draft</option>
                   <option value="Published">Published</option>
+                  <option value="Draft">Draft</option>
                 </Select>
               </div>
             </div>
+
+            <p className="text-xs text-[var(--color-body)]">
+              Agar tampil di halaman publik Kalender FTI (/layanan/kalender), pastikan{" "}
+              <strong>Visibilitas = Publik</strong> dan <strong>Status = Published</strong>.
+            </p>
 
             <Textarea
               rows={3}
@@ -324,7 +379,7 @@ export function KalenderManager({
       )}
 
       <div className="space-y-3">
-        {initialEvents.map((ev) => (
+        {events.map((ev) => (
           <Card key={ev.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -341,11 +396,9 @@ export function KalenderManager({
                   )}
                 </Badge>
                 <Badge variant="outline">{ev.status}</Badge>
-                {ev.dinas_id && (
-                  <Badge variant="outline">
-                    {dinasMap.get(ev.dinas_id) ?? "Dinas"}
-                  </Badge>
-                )}
+                <Badge variant="outline">
+                  {ev.dinas_id ? dinasMap.get(ev.dinas_id) ?? "Dinas" : "Umum / Fakultas"}
+                </Badge>
               </div>
               <h3 className="font-semibold text-[var(--color-heading)]">
                 {ev.judul}
@@ -358,7 +411,7 @@ export function KalenderManager({
                 {ev.lokasi ? `• ${ev.lokasi}` : ""}
               </p>
             </div>
-            {canModifyEvent(ev) && (
+            {canModifyEvent() && (
               <div className="flex gap-1.5 shrink-0">
                 <Button
                   size="sm"
