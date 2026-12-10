@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: kabinet.tagline || kabinet.deskripsi,
     icons: settings.favicon_url
       ? { icon: settings.favicon_url }
-      : undefined,
+      : { icon: "/BEM.webp" },
   };
 }
 
@@ -36,7 +36,7 @@ export default async function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&family=Nunito:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka+One&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&family=Montserrat:wght@700;800;900&family=Nunito:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Titan+One&display=swap"
         />
       </head>
       <body className="min-h-screen flex flex-col antialiased">

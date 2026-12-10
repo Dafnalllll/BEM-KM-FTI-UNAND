@@ -228,7 +228,7 @@ export function AdminShell({
             </p>
           </div>
           <Link
-            href="/"
+            href="/vismayakriya"
             className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[var(--color-body)] hover:bg-[var(--color-page-bg)] hover:text-[var(--color-heading)]"
           >
             <ExternalLink className="h-3.5 w-3.5" />

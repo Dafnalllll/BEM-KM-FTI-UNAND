@@ -1,13 +1,10 @@
-import { getActiveKabinetBundle } from "@/lib/queries/public";
-import { PublicShell } from "@/components/public/PublicShell";
-import { KabinetHomeView } from "@/components/public/KabinetHomeView";
+import type { Metadata } from "next";
+import { LegacySpaMount } from "@/components/legacy/LegacySpaMount";
 
-export default async function HomePage() {
-  const bundle = await getActiveKabinetBundle();
+export const metadata: Metadata = {
+  title: "BEM KM FTI UNAND",
+};
 
-  return (
-    <PublicShell bundleOverride={bundle}>
-      <KabinetHomeView bundle={bundle} />
-    </PublicShell>
-  );
+export default function HomePage() {
+  return <LegacySpaMount />;
 }

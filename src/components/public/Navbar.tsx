@@ -90,6 +90,7 @@ export function Navbar({
   };
 
   const isActive = (href: string) => {
+    if (href === "/vismayakriya") return pathname === "/vismayakriya";
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
@@ -106,7 +107,7 @@ export function Navbar({
       >
         <div className="container navbar-container">
           {/* Brand */}
-          <Link href="/" className="navbar-brand">
+          <Link href="/vismayakriya" className="navbar-brand">
             {(kabinet.logo_url || settings.logo_url) && (
               <div className="navbar-logo-wrap">
                 <img
@@ -135,8 +136,8 @@ export function Navbar({
           {/* Desktop Navigation Links */}
           <div className="navbar-nav">
             <Link
-              href="/"
-              className={`nav-link ${isActive("/") ? "active" : ""}`}
+              href="/vismayakriya"
+              className={`nav-link ${isActive("/vismayakriya") ? "active" : ""}`}
             >
               Beranda
             </Link>
@@ -327,8 +328,8 @@ export function Navbar({
         id="mobile-drawer"
       >
         <Link
-          href="/"
-          className={`mobile-nav-link ${isActive("/") ? "active" : ""}`}
+          href="/vismayakriya"
+          className={`mobile-nav-link ${isActive("/vismayakriya") ? "active" : ""}`}
         >
           Beranda
         </Link>

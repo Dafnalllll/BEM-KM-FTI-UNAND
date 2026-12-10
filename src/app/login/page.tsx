@@ -121,7 +121,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 bg-[var(--color-page-bg)]">
       <div className="w-full max-w-md space-y-6">
         <Link
-          href="/"
+          href="/vismayakriya"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-primary-dark)] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />

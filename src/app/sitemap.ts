@@ -12,6 +12,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes = [
     "",
+    "/kabinet",
+    "/kabinet/arsip",
+    "/sinergi",
+    "/nexus",
+    "/vismayakriya",
     "/tentang",
     "/dinas",
     "/program-kerja",
@@ -20,7 +25,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/layanan/kalender",
     "/layanan/aspirasi",
     "/layanan/aspirasi/lacak",
-    "/kabinet",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
