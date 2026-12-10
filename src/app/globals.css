@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #4F7CAC;
+  --color-primary-dark: #355C85;
+  --color-primary-light: #DCE8F4;
+  --color-accent: #E3B873;
+  --color-page-bg: #F3F6FA;
+  --color-alt-bg: #E8EEF5;
+  --color-card-bg: #FBFCFE;
+  --color-card-border: #D5DFEA;
+  --color-footer-bg: #DCE8F4;
+  --color-heading: #1F3347;
+  --color-body: #3D5166;
+  --radius-base: 0.75rem;
+  --radius-btn: 0.625rem;
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-heading: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-size-base: 16px;
+  --hero-overlay-opacity: 0.55;
+}
+
+@layer base {
+  html {
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-page-bg);
+    color: var(--color-body);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+  }
+}
+
+.cms-card {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-card-border);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.cms-card[data-card-style="Bayangan lembut"] {
+  border-color: transparent;
+  box-shadow: 0 4px 20px rgba(31, 51, 71, 0.07);
+}
+
+.cms-btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius-btn);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.cms-btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.cms-btn-outline {
+  background-color: transparent;
+  color: var(--color-heading);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-btn);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.cms-btn-outline:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out forwards;
+}
